@@ -101,20 +101,6 @@
           <span class="cat-dot dot-media"></span><span data-i18n="catMedia">Media &amp; Audio</span><span class="rail-badge" id="cntMedia">19</span>
         </button>
 
-        <div class="rail-section-label" data-i18n="secUse">By Use Case</div>
-        <button class="rail-item" data-nav="use-students" type="button">
-          <span class="rail-ico">🎓</span><span data-i18n="ucStudents">For Students</span><span class="rail-badge" id="cntUseStudents">15</span>
-        </button>
-        <button class="rail-item" data-nav="use-corporate" type="button">
-          <span class="rail-ico">💼</span><span data-i18n="ucCorp">For Corporate</span><span class="rail-badge" id="cntUseCorporate">18</span>
-        </button>
-        <button class="rail-item" data-nav="use-engineering" type="button">
-          <span class="rail-ico">👷</span><span data-i18n="ucEng">Field / Petrochem / Civil</span><span class="rail-badge" id="cntUseEngineering">18</span>
-        </button>
-        <button class="rail-item" data-nav="use-govt" type="button">
-          <span class="rail-ico">🏛️</span><span data-i18n="ucGovt">For Govt &amp; Official</span><span class="rail-badge" id="cntUseGovt">16</span>
-        </button>
-
         <div id="railRecentWrap" class="hidden">
           <div class="rail-section-label" data-i18n="secRecent">Recent</div>
           <div id="railRecentList" class="rail-recent-list"></div>
@@ -125,6 +111,12 @@
         <a id="coffeeRailBtn" class="coffee-btn" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">
           ☕ <span data-i18n="coffee">Buy me a coffee</span>
         </a>
+        <div class="rail-page-links">
+          <button class="footer-btn" data-page="about" type="button" data-i18n="about">About</button>
+          <button class="footer-btn" data-page="privacy" type="button" data-i18n="privacy">Privacy</button>
+          <button class="footer-btn" data-page="terms" type="button" data-i18n="terms">Terms</button>
+          <button class="footer-btn" data-page="settings" type="button" data-i18n="settings">Settings</button>
+        </div>
         <div class="privacy-card">
           <div class="privacy-row">
             <span class="privacy-dot"></span>
@@ -176,6 +168,7 @@
         <main id="homeView" class="home-view">
           <section class="hero-compact">
             <div class="hero-copy">
+              <span class="hero-eyebrow">⚡ 100% PRIVATE · ZERO UPLOADS · FREE FOREVER</span>
               <h1 data-i18n="hero">Unmess your files in seconds.</h1>
               <p><strong id="heroCountText">331</strong> <span data-i18n="heroSub">free, ad-free browser tools across 12 categories. Unlimited tasks, zero sign-ups, zero server uploads.</span></p>
             </div>
@@ -198,26 +191,6 @@
             </div>
             <div id="handoffActions" class="handoff-actions"></div>
             <button id="handoffClear" class="icon-btn btn-xs" type="button" title="Clear file">✕</button>
-          </section>
-
-          <!-- Browse by Use Case Strip -->
-          <section class="usecase-strip" aria-label="Browse tools by use case">
-            <button class="usecase-card" data-use="use-students" type="button">
-              <span class="uc-ico">🎓</span>
-              <div><strong data-i18n="ucStudents">For Students</strong><span data-i18n="ucStudentsSub">Exams, 20–50KB photos, notes, typing &amp; Pomodoro</span></div>
-            </button>
-            <button class="usecase-card" data-use="use-corporate" type="button">
-              <span class="uc-ico">💼</span>
-              <div><strong data-i18n="ucCorp">For Corporate</strong><span data-i18n="ucCorpSub">Excel cleanup, No-VLOOKUP, PDFs, invoices &amp; salary</span></div>
-            </button>
-            <button class="usecase-card" data-use="use-engineering" type="button">
-              <span class="uc-ico">👷</span>
-              <div><strong data-i18n="ucEng">Field / Petrochem / Civil</strong><span data-i18n="ucEngSub">Site photos, bar/psi/area units, BOQ sheets &amp; drawings</span></div>
-            </button>
-            <button class="usecase-card" data-use="use-govt" type="button">
-              <span class="uc-ico">🏛️</span>
-              <div><strong data-i18n="ucGovt">For Govt &amp; Official</strong><span data-i18n="ucGovtSub">Aadhaar/ID merger, passport sheet, Bates &amp; portal KB limits</span></div>
-            </button>
           </section>
 
           <section class="directory-controls">
