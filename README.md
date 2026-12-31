@@ -6,7 +6,7 @@ I built **SheetClean** because I kept seeing the same daily headache: broken CSV
 
 So I made a **100% free, zero-signup tool** that cleans your entire file in **one click**—and runs completely inside your browser so **your financial or client data never leaves your device**.
 
-👉 **[Use SheetClean Free Live](https://zafarspective.github.io/sheetclean/)** *(No login. No file limits. Click **"Load Messy Sample"** to see it work in 2 seconds.)*
+👉 **[Use SheetClean Free Live](https://byzafar.github.io/sheetclean/)** *(No login. No file limits. Click **"Load Messy Sample"** to see it work in 2 seconds.)*
 
 ---
 
@@ -45,7 +45,7 @@ If you live inside Google Sheets, I also included two free, copy-paste scripts y
 ## 💻 Want to Run It Offline on Your Own Computer?
 
 You don't need to install anything:
-1. Download or clone this repo (`git clone https://github.com/zafarspective/sheetclean.git`).
+1. Download or clone this repo (`git clone https://github.com/byzafar/sheetclean.git`).
 2. Double-click `index.html` to open it in Chrome, Brave, Edge, or Safari—it works offline too.
 
 ---
@@ -59,4 +59,4 @@ You don't need to install anything:
 ---
 
 ### 💬 Help Me Make This Better
-If SheetClean saved you time today, **give this repo a ⭐** so others can find it—and **[open an issue](https://github.com/zafarspective/sheetclean/issues)** to tell me the most annoying spreadsheet cleanup task you deal with. I read every single one.
+If SheetClean saved you time today, **give this repo a ⭐** so others can find it—and **[open an issue](https://github.com/byzafar/sheetclean/issues)** to tell me the most annoying spreadsheet cleanup task you deal with. I read every single one.
