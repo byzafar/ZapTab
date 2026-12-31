@@ -153,10 +153,23 @@
     { id: 'sec-pass', category: 'security', catLabel: 'Security', icon: '🔑', name: 'Strong Password Generator', desc: 'Generate cryptographically secure random passwords locally using Web Crypto API.', keywords: 'password generator strong random password secure', mount: (r, c) => window.UnmessExtra.mountPassword(r, c) },
     { id: 'sec-hash', category: 'security', catLabel: 'Security', icon: '#️⃣', name: 'SHA-256 / SHA-512 Hash Generator', desc: 'Compute SHA-256, SHA-512, and SHA-1 cryptographic digests directly in your browser.', keywords: 'hash generator sha256 sha512 sha1 checksum crypto', mount: (r, c) => window.UnmessExtra.mountHash(r, c) },
 
-    // BUSINESS & CALCULATORS (3)
+    // BUSINESS & CALCULATORS (9)
     { id: 'biz-invoice', category: 'business', catLabel: 'Business', icon: '🧾', name: 'Free Invoice Generator', desc: 'Create clean, printable PDF invoices with INR ₹ / USD $ / EUR € and automatic GST/Tax calculation.', keywords: 'invoice generator free pdf bill maker gst tax receipt', mount: (r, c) => window.UnmessExtra.mountInvoice(r, c) },
     { id: 'biz-margin', category: 'business', catLabel: 'Business', icon: '📈', name: 'Profit Margin & Markup Calculator', desc: 'Calculate net profit, gross margin %, markup %, and ROI instantly.', keywords: 'profit margin calculator markup roi pricing business', mount: (r, c) => window.UnmessExtra.mountMarginCalc(r, c) },
-    { id: 'biz-gst-emi', category: 'business', catLabel: 'Business', icon: '🧮', name: 'GST & Loan EMI Calculator', desc: 'Add or remove GST/tax and calculate monthly loan EMIs with total interest breakdown.', keywords: 'gst calculator emi calculator loan interest tax india', mount: (r, c) => window.UnmessExtra.mountGstEmi(r, c) }
+    { id: 'biz-gst-emi', category: 'business', catLabel: 'Business', icon: '🧮', name: 'GST & Loan EMI Calculator', desc: 'Add or remove GST/tax and calculate monthly loan EMIs with total interest breakdown.', keywords: 'gst calculator emi calculator loan interest tax india', mount: (r, c) => window.UnmessExtra.mountGstEmi(r, c) },
+    { id: 'biz-sip', category: 'business', catLabel: 'Business', icon: '💹', name: 'SIP & Step-Up SIP Calculator', desc: 'Calculate mutual fund SIP returns, annual step-up wealth growth, and total gain.', keywords: 'sip calculator step up sip mutual fund return wealth india', mount: (r, c) => window.UnmessTrending.mountSip(r, c) },
+    { id: 'biz-compound', category: 'business', catLabel: 'Business', icon: '🏦', name: 'FD / PPF & Compound Interest', desc: 'Compute Fixed Deposit, PPF, and Lumpsum compound interest maturity amounts.', keywords: 'fd calculator ppf calculator compound interest lumpsum cagr', mount: (r, c) => window.UnmessTrending.mountCompound(r, c) },
+    { id: 'biz-salary', category: 'business', catLabel: 'Business', icon: '💼', name: 'CTC to In-Hand Salary Calculator', desc: 'Estimate monthly take-home salary under India New Tax Regime with PF & standard deduction.', keywords: 'ctc to in hand salary calculator india tax regime take home pay', mount: (r, c) => window.UnmessTrending.mountSalary(r, c) },
+    { id: 'biz-age', category: 'business', catLabel: 'Business', icon: '🎂', name: 'Age & Date Difference Calculator', desc: 'Calculate exact age in years, months, days, and next birthday or exam eligibility.', keywords: 'age calculator date difference birthday countdown exam eligibility', mount: (r, c) => window.UnmessTrending.mountAgeCalc(r, c) },
+    { id: 'biz-bmi', category: 'business', catLabel: 'Business', icon: '⚖️', name: 'BMI & Daily Calorie (BMR) Calc', desc: 'Check Body Mass Index category plus resting BMR and daily maintenance calories.', keywords: 'bmi calculator bmr calorie calculator health weight height', mount: (r, c) => window.UnmessTrending.mountBmi(r, c) },
+    { id: 'biz-percent', category: 'business', catLabel: 'Business', icon: '💯', name: 'Percentage & Discount Calculator', desc: 'Quickly find X% of Y and final sale prices after shopping discounts.', keywords: 'percentage calculator discount calculator sale price math', mount: (r, c) => window.UnmessTrending.mountPercentage(r, c) },
+
+    // EVERYDAY UTILITIES (5)
+    { id: 'util-qr', category: 'utilities', catLabel: 'Utilities', icon: '📱', name: 'QR Code Generator (URL / UPI / Wi-Fi)', desc: 'Generate crisp downloadable PNG QR codes for websites, India UPI payments, and Wi-Fi.', keywords: 'qr code generator upi qr code wifi qr maker free png', mount: (r, c) => window.UnmessTrending.mountQrGen(r, c) },
+    { id: 'util-unit', category: 'utilities', catLabel: 'Utilities', icon: '📏', name: 'All-in-One Unit Converter', desc: 'Convert Length, Weight, Temperature (°C/°F), and Data Storage (KB/MB/GB/TB) instantly.', keywords: 'unit converter length weight temperature mb to gb cm to feet', mount: (r, c) => window.UnmessTrending.mountUnitConv(r, c) },
+    { id: 'util-wa', category: 'utilities', catLabel: 'Utilities', icon: '💬', name: 'WhatsApp Link Generator', desc: 'Create click-to-chat wa.me links with a pre-filled message for your bio or website.', keywords: 'whatsapp link generator wa.me click to chat direct message link', mount: (r, c) => window.UnmessTrending.mountWhatsappLink(r, c) },
+    { id: 'util-typing', category: 'utilities', catLabel: 'Utilities', icon: '⌨️', name: 'Typing Speed Test (WPM)', desc: 'Test your live Words Per Minute (WPM) and accuracy with a 60-second typing challenge.', keywords: 'typing speed test wpm test typing accuracy ssc cpct practice', mount: (r, c) => window.UnmessTrending.mountTypingTest(r, c) },
+    { id: 'util-pomodoro', category: 'utilities', catLabel: 'Utilities', icon: '🍅', name: 'Pomodoro Focus Timer', desc: 'Clean 25/5/15-minute deep work timer right in your browser tab.', keywords: 'pomodoro timer focus timer study clock 25 minute countdown', mount: (r, c) => window.UnmessTrending.mountPomodoro(r, c) }
   ];
 
   // ==================== STATIC PAGES (ABOUT / PRIVACY / TERMS) ====================
@@ -167,12 +180,12 @@
         <h1>About UnmessKit</h1>
         <p><strong>UnmessKit</strong> is a calm, fast, privacy-first browser toolbox built to replace dozens of ad-heavy, paywalled single-purpose websites.</p>
         <h2>Why we built it</h2>
-        <p>Every day, millions of people search for simple utilities—cleaning an Excel export, merging two PDFs, compressing a photo, generating an invoice, or formatting JSON—only to hit 3-task daily limits, forced sign-ups, or risky cloud uploads.</p>
+        <p>Every day, millions of people search for simple utilities—cleaning an Excel export, merging two PDFs, compressing a photo to 50KB, generating an invoice, or formatting JSON—only to hit 3-task daily limits, forced sign-ups, or risky cloud uploads.</p>
         <h2>How UnmessKit is different</h2>
         <ul>
           <li><strong>0 Bytes Uploaded:</strong> Every spreadsheet, PDF, photo, and token is processed strictly inside your own browser tab using local JavaScript, HTML5 Canvas, and Web Crypto APIs.</li>
           <li><strong>Zero Friction:</strong> No accounts, no watermarks, no daily limits, and no sponsor ad clutter.</li>
-          <li><strong>Built for Speed:</strong> Press <code>⌘K</code> / <code>Ctrl+K</code> anywhere to jump between all 93 tools, or drop a file directly onto the home screen to pre-load it into the right tool.</li>
+          <li><strong>Built for Speed:</strong> Press <code>⌘K</code> / <code>Ctrl+K</code> anywhere to jump between all 107 tools, or drop a file directly onto the home screen to pre-load it into the right tool.</li>
         </ul>
         <p style="margin-top:20px;"><a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ Support UnmessKit with a Coffee</a></p>`
     },
@@ -273,7 +286,7 @@
 
   function updateCounts() {
     document.getElementById('cntAll').textContent = String(TOOLS.length);
-    ['data', 'pdf', 'images', 'text', 'dev', 'design', 'security', 'business'].forEach((c) => {
+    ['data', 'pdf', 'images', 'text', 'dev', 'design', 'security', 'business', 'utilities'].forEach((c) => {
       const el = document.getElementById(`cnt${c.charAt(0).toUpperCase() + c.slice(1)}`);
       if (el) el.textContent = String(TOOLS.filter((t) => t.category === c).length);
     });
@@ -286,7 +299,7 @@
     });
   }
 
-  const CAT_NAMES = { all: 'All Tools', favorites: 'Saved Tools', data: 'Data & Excel', pdf: 'PDF Studio', images: 'Image Lab', text: 'Text & Writing', dev: 'Developer', design: 'Design & Color', security: 'Security', business: 'Business & Calc' };
+  const CAT_NAMES = { all: 'All Tools', favorites: 'Saved Tools', data: 'Data & Excel', pdf: 'PDF Studio', images: 'Image Lab', text: 'Text & Writing', dev: 'Developer', design: 'Design & Color', security: 'Security', business: 'Business & Calc', utilities: 'Everyday Utilities' };
 
   function renderDirectory() {
     const q = searchInput.value.trim().toLowerCase();

@@ -14,6 +14,7 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="tools-data.js" defer></script>
   <script src="tools-pdf.js" defer></script>
   <script src="tools-pdf-pro.js" defer></script>
@@ -25,6 +26,7 @@
   <script src="tools-text.js" defer></script>
   <script src="tools-dev.js" defer></script>
   <script src="tools-extra.js" defer></script>
+  <script src="tools-trending.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -76,7 +78,10 @@
           <span class="cat-dot dot-security"></span><span>Security</span><span class="rail-badge" id="cntSecurity">2</span>
         </button>
         <button class="rail-item" data-nav="business" type="button">
-          <span class="cat-dot dot-business"></span><span>Business &amp; Calc</span><span class="rail-badge" id="cntBusiness">3</span>
+          <span class="cat-dot dot-business"></span><span>Business &amp; Calc</span><span class="rail-badge" id="cntBusiness">9</span>
+        </button>
+        <button class="rail-item" data-nav="utilities" type="button">
+          <span class="cat-dot dot-utilities"></span><span>Everyday Utilities</span><span class="rail-badge" id="cntUtilities">5</span>
         </button>
 
         <div id="railRecentWrap" class="hidden">
@@ -129,7 +134,7 @@
           <section class="hero-compact">
             <div class="hero-copy">
               <h1>Unmess your files in seconds.</h1>
-              <p><strong>93 free, ad-free browser tools</strong> for Excel/CSV, PDF, Images, Text, Dev, Security &amp; Business. Unlimited tasks, zero sign-ups, zero server uploads.</p>
+              <p><strong>107 free, ad-free browser tools</strong> for Excel/CSV, PDF, Images, Text, Dev, Security &amp; Business. Unlimited tasks, zero sign-ups, zero server uploads.</p>
             </div>
 
             <div id="smartDropZone" class="universal-drop" tabindex="0" role="button" aria-label="Drop any CSV, Excel, PDF, or Image file">
@@ -159,7 +164,7 @@
                 id="globalSearchInput"
                 type="search"
                 class="inline-search-input"
-                placeholder="Search 93 tools (merge pdf, vlookup, compress kb, invoice, jwt, gst, blur...)"
+                placeholder="Search 107 tools (merge pdf, vlookup, compress kb, invoice, jwt, gst, blur...)"
                 autocomplete="off"
               />
             </div>

@@ -212,6 +212,7 @@ kbd {
 .dot-design { background: #ec4899; }
 .dot-security { background: #14b8a6; }
 .dot-business { background: #f59e0b; }
+.dot-utilities { background: #06b6d4; }
 
 .coffee-btn {
   display: flex;
