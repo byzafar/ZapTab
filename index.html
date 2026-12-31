@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UnmessKit — Calm, Private Browser Tools for Data, PDF &amp; Images</title>
-  <meta name="description" content="UnmessKit: 18 free, ad-free, 100% private browser tools for Excel/CSV data, PDFs, and images. Zero uploads, zero daily limits, instant Cmd+K navigation." />
+  <title>UnmessKit — Free, Private Browser Tools for Data, PDF, Images &amp; More</title>
+  <meta name="description" content="UnmessKit: 39+ free, ad-free, 100% private browser tools for Excel/CSV, PDF, Images, Text, Developer, Design, Security & Business. Zero uploads, zero daily limits." />
+  <meta property="og:title" content="UnmessKit — Calm, Private Browser Tools (Zero Uploads)" />
+  <meta property="og:description" content="Clean spreadsheets, merge/split PDFs, compress images, format JSON, generate invoices & more — 100% inside your browser." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
@@ -12,6 +16,9 @@
   <script src="tools-data.js" defer></script>
   <script src="tools-pdf.js" defer></script>
   <script src="tools-images.js" defer></script>
+  <script src="tools-text.js" defer></script>
+  <script src="tools-dev.js" defer></script>
+  <script src="tools-extra.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -34,7 +41,7 @@
       <nav class="rail-nav">
         <div class="rail-section-label">Workspace</div>
         <button class="rail-item active" data-nav="all" type="button">
-          <span class="rail-ico">⊞</span><span>All Tools</span><span class="rail-badge" id="cntAll">18</span>
+          <span class="rail-ico">⊞</span><span>All Tools</span><span class="rail-badge" id="cntAll">39</span>
         </button>
         <button class="rail-item" data-nav="favorites" type="button">
           <span class="rail-ico">★</span><span>Saved</span><span class="rail-badge" id="cntFav">0</span>
@@ -48,7 +55,22 @@
           <span class="cat-dot dot-pdf"></span><span>PDF Studio</span><span class="rail-badge" id="cntPdf">6</span>
         </button>
         <button class="rail-item" data-nav="images" type="button">
-          <span class="cat-dot dot-images"></span><span>Image Lab</span><span class="rail-badge" id="cntImages">6</span>
+          <span class="cat-dot dot-images"></span><span>Image Lab</span><span class="rail-badge" id="cntImages">7</span>
+        </button>
+        <button class="rail-item" data-nav="text" type="button">
+          <span class="cat-dot dot-text"></span><span>Text &amp; Writing</span><span class="rail-badge" id="cntText">6</span>
+        </button>
+        <button class="rail-item" data-nav="dev" type="button">
+          <span class="cat-dot dot-dev"></span><span>Developer</span><span class="rail-badge" id="cntDev">6</span>
+        </button>
+        <button class="rail-item" data-nav="design" type="button">
+          <span class="cat-dot dot-design"></span><span>Design &amp; Color</span><span class="rail-badge" id="cntDesign">3</span>
+        </button>
+        <button class="rail-item" data-nav="security" type="button">
+          <span class="cat-dot dot-security"></span><span>Security</span><span class="rail-badge" id="cntSecurity">2</span>
+        </button>
+        <button class="rail-item" data-nav="business" type="button">
+          <span class="cat-dot dot-business"></span><span>Business &amp; Calc</span><span class="rail-badge" id="cntBusiness">3</span>
         </button>
 
         <div id="railRecentWrap" class="hidden">
@@ -58,12 +80,15 @@
       </nav>
 
       <div class="rail-footer">
+        <a id="coffeeRailBtn" class="coffee-btn" href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">
+          ☕ Buy me a coffee
+        </a>
         <div class="privacy-card">
           <div class="privacy-row">
             <span class="privacy-dot"></span>
             <strong>0 Bytes Uploaded</strong>
           </div>
-          <p>All files stay strictly inside your browser tab. No ads. No daily limits.</p>
+          <p>Runs strictly inside your browser tab. No ads. No daily limits.</p>
         </div>
       </div>
     </aside>
@@ -81,6 +106,9 @@
             <span>⌕ Jump to any tool</span>
             <kbd>⌘K</kbd>
           </button>
+          <a class="coffee-pill" href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer" title="Support UnmessKit">
+            ☕ Support
+          </a>
           <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark mode">
             <span id="themeIcon">🌙</span>
           </button>
@@ -95,10 +123,9 @@
           <section class="hero-compact">
             <div class="hero-copy">
               <h1>Unmess your files in seconds.</h1>
-              <p>Free, ad-free tools for <strong>Excel/CSV</strong>, <strong>PDF</strong>, and <strong>Images</strong>. Unlimited tasks, zero sign-ups, zero server uploads.</p>
+              <p><strong>39 free, ad-free browser tools</strong> for Excel/CSV, PDF, Images, Text, Dev, Security &amp; Business. Unlimited tasks, zero sign-ups, zero server uploads.</p>
             </div>
 
-            <!-- Universal Drop with Instant Action Handoff -->
             <div id="smartDropZone" class="universal-drop" tabindex="0" role="button" aria-label="Drop any CSV, Excel, PDF, or Image file">
               <input id="smartFileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.json,.pdf,.png,.jpg,.jpeg,.webp" multiple hidden />
               <div class="ud-icon">📂</div>
@@ -109,7 +136,6 @@
             </div>
           </section>
 
-          <!-- Instant File Handoff Bar (Appears when a file is dropped on Home) -->
           <section id="handoffBar" class="handoff-bar hidden">
             <div class="handoff-left">
               <span class="handoff-badge" id="handoffType">FILE</span>
@@ -127,11 +153,11 @@
                 id="globalSearchInput"
                 type="search"
                 class="inline-search-input"
-                placeholder="Filter tools by task (merge pdf, vlookup, compress kb, strip exif, json...)"
+                placeholder="Search 39 tools (merge pdf, vlookup, compress kb, invoice, jwt, gst, blur...)"
                 autocomplete="off"
               />
             </div>
-            <div class="search-meta" id="searchResultMeta">18 tools ready</div>
+            <div class="search-meta" id="searchResultMeta">39 tools ready</div>
           </section>
 
           <section id="toolsGrid" class="tools-grid" aria-live="polite"></section>
@@ -152,11 +178,24 @@
           <div id="wsQuickSwitcher" class="ws-quick-switcher"></div>
           <div id="toolMount" class="tool-mount"></div>
         </main>
+
+        <!-- ==================== STATIC PAGES (ABOUT / PRIVACY / TERMS) ==================== -->
+        <main id="pageView" class="page-view hidden">
+          <div style="margin-bottom:16px;">
+            <button id="pageBackBtn" class="btn btn-secondary" type="button">← Back to Tools</button>
+          </div>
+          <article id="pageContent" class="card legal-article"></article>
+        </main>
       </div>
 
       <footer class="footer">
         <span><strong>UnmessKit</strong> — Free, ad-free &amp; private browser toolbox.</span>
-        <span>Zero uploads · Unlimited tasks · Works in your browser.</span>
+        <div class="footer-links">
+          <button class="footer-btn" data-page="about" type="button">About</button>
+          <button class="footer-btn" data-page="privacy" type="button">Privacy Policy</button>
+          <button class="footer-btn" data-page="terms" type="button">Terms of Use</button>
+          <a class="footer-btn" href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a>
+        </div>
       </footer>
     </div>
   </div>
@@ -166,7 +205,7 @@
     <div class="palette-modal">
       <div class="palette-input-row">
         <span class="search-icon-lg">⌕</span>
-        <input id="paletteInput" type="text" placeholder="Type a task (e.g. merge pdf, clean csv, compress jpg, split excel)..." autocomplete="off" />
+        <input id="paletteInput" type="text" placeholder="Type any task (merge pdf, clean csv, invoice, password, blur)..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div id="paletteResults" class="palette-results"></div>

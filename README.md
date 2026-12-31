@@ -1,40 +1,42 @@
-# ⚡ UnmessKit — Free, Private Browser Tools for Data, PDF & Images
+# ⚡ UnmessKit — Free, Private Browser Tools (Zero Uploads)
 
-**Every small file tool, in one quiet place.**
+**Unmess your files in seconds — 39 free, ad-free browser tools in one calm place.**
 
-**UnmessKit** is a minimalist, 100% free, zero-signup browser toolbox for everyday **Excel/CSV data**, **PDFs**, and **images**. Every tool runs strictly inside your browser tab — **zero uploads, zero ads, zero paywalls**.
+**UnmessKit** replaces dozens of ad-heavy, paywalled utility websites with one minimalist, 100% browser-local toolbox across **8 hubs**. Every file stays strictly on your device — **0 bytes uploaded, zero sign-ups, zero daily limits**.
 
-👉 **[Open UnmessKit Free](https://byzafar.github.io/unmesskit/)** *(Press `⌘K` / `Ctrl+K` anywhere to search all 18 tools instantly, or drop a file directly on the home screen.)*
-
----
-
-## 📊 Data & Excel Tools (6)
-- **✨ CSV & Excel Auto-Cleaner** — Fix extra spaces, mixed dates (`YYYY-MM-DD`), currency symbols (`₹`, `$`, `€`, `Rs.`), empty rows/columns, and duplicates with green diff highlighting.
-- **🔗 Merge CSV & Excel Files** — Combine 2–50 sheets into one master file with auto-aligned headers and optional source tracking.
-- **🔍 Compare Two Sheets (No VLOOKUP)** — Find missing rows, new entries, and changed values between two sheets in 1 click.
-- **✂️ Split Sheet by Column** — Split one master sheet by City, Status, or Rep into individual CSVs or a multi-tab `.XLSX` workbook.
-- **🔄 CSV ↔ Excel ↔ JSON Converter** — Convert tables and JSON arrays seamlessly in any direction.
-- **{} JSON Formatter & Validator** — Prettify, minify, sort keys, and validate JSON instantly.
-
-## 📄 PDF Tools (6)
-- **📎 Merge PDF** — Combine multiple PDFs in your exact order without uploading.
-- **✂️ Split & Extract PDF Pages** — Pull custom page ranges (e.g. `1-3, 5`) into a clean new PDF.
-- **↻ Rotate PDF Pages** — Fix sideways or upside-down scans (90° / 180° / 270°).
-- **🖼️ Images to PDF** — Turn JPG, PNG, or WebP receipts and scans into a multi-page PDF.
-- **🏷️ Watermark & Page Numbers** — Stamp diagonal watermarks and page numbers on proposals or contracts.
-- **📉 Optimize & Clean PDF** — Strip hidden author metadata and pack object streams privately.
-
-## 🖼️ Image Tools (6)
-- **🗜️ Bulk Image Compressor** — Shrink JPG, PNG, and WebP file sizes with live before/after KB savings.
-- **🔄 Image Format Converter** — Batch convert PNG ↔ JPG ↔ WebP.
-- **📐 Bulk Image Resizer** — Exact pixels + 1-click presets for Instagram, YouTube, Shopify, and Passport photos.
-- **✂️ Rotate, Flip & Square Crop** — Quick rotate, mirror flip, center square-crop, and grayscale.
-- **🛡️ Strip EXIF & GPS Metadata** — Scrub camera, timestamp, and location data before sharing photos.
-- **🧬 Image to Base64** — Generate clean Base64 Data URLs for web and email.
+👉 **[Open UnmessKit Free](https://byzafar.github.io/unmesskit/)** *(Press `⌘K` / `Ctrl+K` anywhere to jump to any tool, or drop a file directly on the home screen to pre-load it.)*
 
 ---
 
-## Why UnmessKit?
-- **🔒 Files Stay on Your Device:** No server uploads — safe for financial sheets, invoices, contracts, and IDs.
-- **🌗 Minimalist Light & Dark Mode:** Clean, distraction-free interface with instant `⌘K` search and saved favorites.
-- **🎁 Bonus Google Sheets Scripts:** Copy-paste automations included in [`/apps-script`](./apps-script).
+## 🧰 All 39 Live Browser Tools (8 Hubs)
+
+### 📊 Data & Excel (6)
+- **CSV & Excel Auto-Cleaner** · **Merge CSV & Excel Files** · **Compare Two Sheets (No VLOOKUP)** · **Split Sheet by Column (Multi-Tab Excel)** · **CSV ↔ Excel ↔ JSON Converter** · **JSON Formatter & Validator**
+
+### 📄 PDF Studio (6)
+- **Merge PDF** · **Split & Extract PDF Pages** · **Rotate PDF Pages** · **Images to PDF** · **Watermark & Page Numbers** · **Optimize & Clean PDF**
+
+### 🖼️ Image Lab (7)
+- **Bulk Image Compressor** · **Image Format Converter (PNG/JPG/WebP)** · **Bulk Image Resizer (Social/Shopify/Passport)** · **Rotate, Flip & Square Crop** · **Privacy Blur & Redact** · **Strip EXIF & GPS Metadata** · **Image to Base64**
+
+### ✍️ Text & Writing (6)
+- **Word & Character Counter (X/LinkedIn/SEO limits)** · **Case Converter** · **Clean, Dedupe & Sort Lines** · **Text Diff Checker** · **Extract Emails, URLs & Numbers** · **Markdown Live Editor**
+
+### 💻 Developer (6)
+- **Base64 Encoder & Decoder** · **URL Encoder & Decoder** · **JWT Decoder** · **Regex Tester** · **Bulk UUID v4 Generator** · **Unix Timestamp Converter**
+
+### 🎨 Design & Color (3)
+- **Color Picker & HEX/RGB/HSL Converter** · **CSS Gradient Generator** · **WCAG Contrast Checker**
+
+### 🔐 Security (2)
+- **Strong Password Generator** · **SHA-256 / SHA-512 / SHA-1 Hash Generator**
+
+### 💼 Business & Calculators (3)
+- **Free Invoice Generator (INR/USD/EUR + GST/PDF)** · **Profit Margin & Markup Calculator** · **GST & Loan EMI Calculator**
+
+---
+
+## ✨ Built-In `.com` Launch Readiness
+- **Pages Included:** About (`#about`), Privacy Policy (`#privacy`), Terms of Use (`#terms`), and direct tool URLs (`#tool/<id>`).
+- **Support Button:** Buy Me a Coffee buttons wired in the sidebar, topbar, and footer.
+- **SEO Ready:** Open Graph / Twitter metadata, `robots.txt`, and `sitemap.xml` included. Just connect your `.com` DNS in **Settings → Pages** when ready.

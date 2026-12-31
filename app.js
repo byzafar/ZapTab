@@ -25,31 +25,19 @@
   function bindDropZone(zoneEl, inputEl, onFiles) {
     zoneEl.addEventListener('click', () => inputEl.click());
     zoneEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        inputEl.click();
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputEl.click(); }
     });
-    zoneEl.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      zoneEl.classList.add('drag-over');
-    });
+    zoneEl.addEventListener('dragover', (e) => { e.preventDefault(); zoneEl.classList.add('drag-over'); });
     zoneEl.addEventListener('dragleave', () => zoneEl.classList.remove('drag-over'));
     zoneEl.addEventListener('drop', (e) => {
       e.preventDefault();
       zoneEl.classList.remove('drag-over');
-      if (e.dataTransfer.files && e.dataTransfer.files.length) {
-        onFiles(Array.from(e.dataTransfer.files));
-      }
+      if (e.dataTransfer.files && e.dataTransfer.files.length) onFiles(Array.from(e.dataTransfer.files));
     });
     inputEl.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files.length) {
-        onFiles(Array.from(e.target.files));
-        inputEl.value = '';
-      }
+      if (e.target.files && e.target.files.length) { onFiles(Array.from(e.target.files)); inputEl.value = ''; }
     });
 
-    // Seamless Universal Drop handoff: pre-load dropped file into the opened tool!
     if (pendingHandoffFiles && pendingHandoffFiles.length) {
       const filesToPass = pendingHandoffFiles;
       pendingHandoffFiles = null;
@@ -59,7 +47,7 @@
 
   window.UnmessCore = { toast, downloadBlob, bindDropZone };
 
-  // ==================== 18-TOOL REGISTRY ====================
+  // ==================== 39-TOOL REGISTRY ACROSS 8 HUBS ====================
   const TOOLS = [
     // DATA & EXCEL (6)
     { id: 'data-clean', category: 'data', catLabel: 'Data', icon: '✨', name: 'CSV & Excel Auto-Cleaner', desc: 'Trim spaces, fix mixed dates (YYYY-MM-DD), strip currency (₹, $, €), remove blanks & duplicates.', keywords: 'clean csv excel spreadsheet fix dates remove spaces duplicates currency sheets', mount: (r, c) => window.UnmessData.mountCleaner(r, c) },
@@ -77,14 +65,88 @@
     { id: 'pdf-watermark', category: 'pdf', catLabel: 'PDF', icon: '🏷️', name: 'Watermark & Page Numbers', desc: 'Stamp diagonal watermarks (DRAFT, CONFIDENTIAL, PAID) and page numbers onto any PDF.', keywords: 'watermark pdf add page numbers stamp pdf confidential draft', mount: (r, c) => window.UnmessPdf.mountWatermarkPdf(r, c) },
     { id: 'pdf-optimize', category: 'pdf', catLabel: 'PDF', icon: '📉', name: 'Optimize & Clean PDF', desc: 'Strip hidden author metadata and compress PDF object streams privately in your browser.', keywords: 'compress pdf reduce pdf size shrink pdf strip pdf metadata optimize', mount: (r, c) => window.UnmessPdf.mountOptimizePdf(r, c) },
 
-    // IMAGE LAB (6)
+    // IMAGE LAB (7)
     { id: 'img-compress', category: 'images', catLabel: 'Images', icon: '🗜️', name: 'Bulk Image Compressor', desc: 'Shrink JPG, PNG, and WebP file sizes with a quality slider and live KB savings.', keywords: 'compress image reduce kb shrink photo optimize jpg png webp tinypng', mount: (r, c) => window.UnmessImages.mountCompressImg(r, c) },
     { id: 'img-convert', category: 'images', catLabel: 'Images', icon: '🔄', name: 'Image Format Converter', desc: 'Batch convert PNG ↔ JPG ↔ WebP with clean white-background handling for transparent PNGs.', keywords: 'png to jpg jpg to png webp converter image format convert', mount: (r, c) => window.UnmessImages.mountConvertImg(r, c) },
     { id: 'img-resize', category: 'images', catLabel: 'Images', icon: '📐', name: 'Bulk Image Resizer', desc: 'Resize images to exact pixels with presets for Instagram, YouTube, Shopify, and Passport photos.', keywords: 'resize image change pixels instagram youtube shopify passport photo size', mount: (r, c) => window.UnmessImages.mountResizeImg(r, c) },
     { id: 'img-transform', category: 'images', catLabel: 'Images', icon: '✂️', name: 'Rotate, Flip & Square Crop', desc: 'Quickly rotate 90°, mirror flip, center square-crop, or convert photos to grayscale.', keywords: 'crop image rotate photo flip image square crop grayscale black and white', mount: (r, c) => window.UnmessImages.mountTransformImg(r, c) },
+    { id: 'img-blur', category: 'images', catLabel: 'Images', icon: '🕶️', name: 'Privacy Blur & Redact', desc: 'Pixelate or blackout sensitive info (emails, phone numbers, IDs) on screenshots before sharing.', keywords: 'blur image redact screenshot hide sensitive info pixelate censor photo', mount: (r, c) => window.UnmessImages.mountBlurRedact(r, c) },
     { id: 'img-exif', category: 'images', catLabel: 'Images', icon: '🛡️', name: 'Strip EXIF & GPS Metadata', desc: 'Scrub camera model, timestamps, and hidden GPS coordinates from photos before sharing.', keywords: 'strip exif remove metadata remove gps location from photo privacy', mount: (r, c) => window.UnmessImages.mountStripExif(r, c) },
-    { id: 'img-base64', category: 'images', catLabel: 'Images', icon: '🧬', name: 'Image to Base64', desc: 'Convert any PNG, JPG, SVG, or WebP into a ready-to-paste Base64 Data URL.', keywords: 'image to base64 png to data url encode image html css', mount: (r, c) => window.UnmessImages.mountImgBase64(r, c) }
+    { id: 'img-base64', category: 'images', catLabel: 'Images', icon: '🧬', name: 'Image to Base64', desc: 'Convert any PNG, JPG, SVG, or WebP into a ready-to-paste Base64 Data URL.', keywords: 'image to base64 png to data url encode image html css', mount: (r, c) => window.UnmessImages.mountImgBase64(r, c) },
+
+    // TEXT & WRITING (6)
+    { id: 'text-count', category: 'text', catLabel: 'Text', icon: '📝', name: 'Word & Character Counter', desc: 'Count words, characters, reading time, and live limits for X, LinkedIn, and SEO meta descriptions.', keywords: 'word counter character counter reading time twitter linkedin limit', mount: (r, c) => window.UnmessText.mountWordCounter(r, c) },
+    { id: 'text-case', category: 'text', catLabel: 'Text', icon: 'Aa', name: 'Case Converter', desc: 'Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case & kebab-case.', keywords: 'case converter uppercase lowercase title case camelcase snakecase', mount: (r, c) => window.UnmessText.mountCaseConv(r, c) },
+    { id: 'text-lines', category: 'text', catLabel: 'Text', icon: '🧹', name: 'Clean, Dedupe & Sort Lines', desc: 'Remove duplicate lines, strip empty lines, trim extra spaces, and sort lists A–Z or Z–A.', keywords: 'remove duplicate lines sort list alphabetically remove blank lines text cleaner', mount: (r, c) => window.UnmessText.mountLineTools(r, c) },
+    { id: 'text-diff', category: 'text', catLabel: 'Text', icon: '⚖️', name: 'Text Diff Checker', desc: 'Compare two pieces of text or code line-by-line to spot additions and removals instantly.', keywords: 'text diff compare text find differences code diff checker', mount: (r, c) => window.UnmessText.mountTextDiff(r, c) },
+    { id: 'text-extract', category: 'text', catLabel: 'Text', icon: '🧲', name: 'Extract Emails, URLs & Numbers', desc: 'Pull every unique email address, link, or phone number out of messy notes or web text.', keywords: 'extract emails extract urls phone number extractor scrape text', mount: (r, c) => window.UnmessText.mountExtractor(r, c) },
+    { id: 'text-md', category: 'text', catLabel: 'Text', icon: 'M↓', name: 'Markdown Live Editor', desc: 'Write Markdown with an instant formatted preview and 1-click HTML export.', keywords: 'markdown editor preview markdown to html converter', mount: (r, c) => window.UnmessText.mountMarkdown(r, c) },
+
+    // DEVELOPER (6)
+    { id: 'dev-b64', category: 'dev', catLabel: 'Developer', icon: '🔐', name: 'Base64 Encoder & Decoder', desc: 'Encode plain text to Base64 or decode Base64 strings cleanly with UTF-8 support.', keywords: 'base64 encode decode converter string', mount: (r, c) => window.UnmessDev.mountBase64(r, c) },
+    { id: 'dev-url', category: 'dev', catLabel: 'Developer', icon: '🌐', name: 'URL Encoder & Decoder', desc: 'Percent-encode query strings and URLs or decode messy encoded links.', keywords: 'url encode decode percent encoding query string', mount: (r, c) => window.UnmessDev.mountUrlEnc(r, c) },
+    { id: 'dev-jwt', category: 'dev', catLabel: 'Developer', icon: '🪪', name: 'JWT Decoder', desc: 'Inspect JSON Web Token headers and payloads locally without sending tokens to any server.', keywords: 'jwt decoder json web token inspect payload header', mount: (r, c) => window.UnmessDev.mountJwt(r, c) },
+    { id: 'dev-regex', category: 'dev', catLabel: 'Developer', icon: '/.*/', name: 'Regex Tester', desc: 'Test JavaScript regular expressions against sample text with live match extraction.', keywords: 'regex tester regular expression match pattern', mount: (r, c) => window.UnmessDev.mountRegex(r, c) },
+    { id: 'dev-uuid', category: 'dev', catLabel: 'Developer', icon: '🆔', name: 'Bulk UUID v4 Generator', desc: 'Generate 1 to 500 cryptographically random UUID v4 identifiers in 1 click.', keywords: 'uuid generator guid random id v4 bulk', mount: (r, c) => window.UnmessDev.mountUuid(r, c) },
+    { id: 'dev-ts', category: 'dev', catLabel: 'Developer', icon: '⏱️', name: 'Unix Timestamp Converter', desc: 'Convert epoch seconds/milliseconds to local, UTC, and ISO-8601 dates and back.', keywords: 'unix timestamp converter epoch time iso date', mount: (r, c) => window.UnmessDev.mountTimestamp(r, c) },
+
+    // DESIGN & COLOR (3)
+    { id: 'des-color', category: 'design', catLabel: 'Design', icon: '🎨', name: 'Color Picker & Converter', desc: 'Pick any color and convert cleanly between HEX, RGB, HSL, and CSS variables.', keywords: 'color picker hex to rgb hsl css color converter', mount: (r, c) => window.UnmessExtra.mountColorPicker(r, c) },
+    { id: 'des-grad', category: 'design', catLabel: 'Design', icon: '🌈', name: 'CSS Gradient Generator', desc: 'Build smooth linear gradients with angle control and 1-click CSS copy.', keywords: 'css gradient generator linear gradient background maker', mount: (r, c) => window.UnmessExtra.mountGradient(r, c) },
+    { id: 'des-contrast', category: 'design', catLabel: 'Design', icon: '◐', name: 'WCAG Contrast Checker', desc: 'Check text-to-background accessibility ratios for WCAG AA and AAA compliance.', keywords: 'contrast checker wcag accessibility color ratio aa aaa', mount: (r, c) => window.UnmessExtra.mountContrast(r, c) },
+
+    // SECURITY & PRIVACY (2)
+    { id: 'sec-pass', category: 'security', catLabel: 'Security', icon: '🔑', name: 'Strong Password Generator', desc: 'Generate cryptographically secure random passwords locally using Web Crypto API.', keywords: 'password generator strong random password secure', mount: (r, c) => window.UnmessExtra.mountPassword(r, c) },
+    { id: 'sec-hash', category: 'security', catLabel: 'Security', icon: '#️⃣', name: 'SHA-256 / SHA-512 Hash Generator', desc: 'Compute SHA-256, SHA-512, and SHA-1 cryptographic digests directly in your browser.', keywords: 'hash generator sha256 sha512 sha1 checksum crypto', mount: (r, c) => window.UnmessExtra.mountHash(r, c) },
+
+    // BUSINESS & CALCULATORS (3)
+    { id: 'biz-invoice', category: 'business', catLabel: 'Business', icon: '🧾', name: 'Free Invoice Generator', desc: 'Create clean, printable PDF invoices with INR ₹ / USD $ / EUR € and automatic GST/Tax calculation.', keywords: 'invoice generator free pdf bill maker gst tax receipt', mount: (r, c) => window.UnmessExtra.mountInvoice(r, c) },
+    { id: 'biz-margin', category: 'business', catLabel: 'Business', icon: '📈', name: 'Profit Margin & Markup Calculator', desc: 'Calculate net profit, gross margin %, markup %, and ROI instantly.', keywords: 'profit margin calculator markup roi pricing business', mount: (r, c) => window.UnmessExtra.mountMarginCalc(r, c) },
+    { id: 'biz-gst-emi', category: 'business', catLabel: 'Business', icon: '🧮', name: 'GST & Loan EMI Calculator', desc: 'Add or remove GST/tax and calculate monthly loan EMIs with total interest breakdown.', keywords: 'gst calculator emi calculator loan interest tax india', mount: (r, c) => window.UnmessExtra.mountGstEmi(r, c) }
   ];
+
+  // ==================== STATIC PAGES (ABOUT / PRIVACY / TERMS) ====================
+  const PAGES = {
+    about: {
+      title: 'About UnmessKit',
+      html: `
+        <h1>About UnmessKit</h1>
+        <p><strong>UnmessKit</strong> is a calm, fast, privacy-first browser toolbox built to replace dozens of ad-heavy, paywalled single-purpose websites.</p>
+        <h2>Why we built it</h2>
+        <p>Every day, millions of people search for simple utilities—cleaning an Excel export, merging two PDFs, compressing a photo, generating an invoice, or formatting JSON—only to hit 3-task daily limits, forced sign-ups, or risky cloud uploads.</p>
+        <h2>How UnmessKit is different</h2>
+        <ul>
+          <li><strong>0 Bytes Uploaded:</strong> Every spreadsheet, PDF, photo, and token is processed strictly inside your own browser tab using local JavaScript, HTML5 Canvas, and Web Crypto APIs.</li>
+          <li><strong>Zero Friction:</strong> No accounts, no watermarks, no daily limits, and no sponsor ad clutter.</li>
+          <li><strong>Built for Speed:</strong> Press <code>⌘K</code> / <code>Ctrl+K</code> anywhere to jump between all 39 tools, or drop a file directly onto the home screen to pre-load it into the right tool.</li>
+        </ul>
+        <p style="margin-top:20px;"><a class="coffee-pill" href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">☕ Support UnmessKit with a Coffee</a></p>`
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      html: `
+        <h1>Privacy Policy</h1>
+        <p><em>Last updated: December 31, 2026</em></p>
+        <h2>1. Your Files Never Leave Your Device</h2>
+        <p>UnmessKit is a <strong>100% client-side web application</strong>. When you open a CSV, Excel file, PDF, image, or text document on UnmessKit, it is read directly into your browser's local memory and processed on your own computer or phone. <strong>We do not upload, store, log, or view your files on any server.</strong></p>
+        <h2>2. Local Browser Storage</h2>
+        <p>We use your browser's <code>localStorage</code> solely to remember your optional preferences: Light/Dark theme, Saved favorite tools, and Recent tool shortcuts. You can clear these anytime in your browser settings.</p>
+        <h2>3. Zero Tracking &amp; Zero Accounts</h2>
+        <p>UnmessKit does not require sign-up, does not sell personal data, and does not inject third-party advertising trackers.</p>`
+    },
+    terms: {
+      title: 'Terms of Use',
+      html: `
+        <h1>Terms of Use</h1>
+        <p><em>Last updated: December 31, 2026</em></p>
+        <h2>1. Free Use</h2>
+        <p>UnmessKit is provided free of charge for both personal and commercial productivity tasks, with no daily usage limits.</p>
+        <h2>2. Client-Side Responsibility</h2>
+        <p>Because all processing happens locally on your device, you retain 100% ownership and responsibility for the files you process and export. Always keep backups of critical original documents.</p>
+        <h2>3. No Warranty</h2>
+        <p>UnmessKit is provided "as is" without warranties of any kind. While we test every tool carefully, please verify exported financial spreadsheets, invoices, and legal PDFs before official submission.</p>`
+    }
+  };
 
   // ==================== ELEMENTS & STATE ====================
   const htmlEl = document.documentElement;
@@ -95,18 +157,18 @@
   const breadcrumb = document.getElementById('breadcrumb');
   const homeView = document.getElementById('homeView');
   const workspaceView = document.getElementById('workspaceView');
+  const pageView = document.getElementById('pageView');
+  const pageContent = document.getElementById('pageContent');
   const toolsGrid = document.getElementById('toolsGrid');
   const searchMeta = document.getElementById('searchResultMeta');
   const toolMount = document.getElementById('toolMount');
 
-  // Handoff elements
   const handoffBar = document.getElementById('handoffBar');
   const handoffType = document.getElementById('handoffType');
   const handoffFileName = document.getElementById('handoffFileName');
   const handoffActions = document.getElementById('handoffActions');
   let stagedFiles = null;
 
-  // Palette elements
   const paletteBackdrop = document.getElementById('paletteBackdrop');
   const paletteInput = document.getElementById('paletteInput');
   const paletteResults = document.getElementById('paletteResults');
@@ -115,6 +177,7 @@
 
   let activeCategory = 'all';
   let activeToolId = null;
+  let activePageId = null;
   let favorites = new Set(JSON.parse(localStorage.getItem('unmesskit_favs') || '[]'));
   let recents = JSON.parse(localStorage.getItem('unmesskit_recents') || '[]');
 
@@ -124,11 +187,9 @@
     themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
     localStorage.setItem('unmesskit_theme', theme);
   }
-  const savedTheme = localStorage.getItem('unmesskit_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  applyTheme(savedTheme);
+  applyTheme(localStorage.getItem('unmesskit_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   themeBtn.addEventListener('click', () => applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 
-  // ==================== RECENTS & FAVORITES ====================
   function saveFavs() {
     localStorage.setItem('unmesskit_favs', JSON.stringify([...favorites]));
     document.getElementById('cntFav').textContent = String(favorites.size);
@@ -158,27 +219,21 @@
 
   function updateCounts() {
     document.getElementById('cntAll').textContent = String(TOOLS.length);
-    document.getElementById('cntData').textContent = String(TOOLS.filter((t) => t.category === 'data').length);
-    document.getElementById('cntPdf').textContent = String(TOOLS.filter((t) => t.category === 'pdf').length);
-    document.getElementById('cntImages').textContent = String(TOOLS.filter((t) => t.category === 'images').length);
+    ['data', 'pdf', 'images', 'text', 'dev', 'design', 'security', 'business'].forEach((c) => {
+      const el = document.getElementById(`cnt${c.charAt(0).toUpperCase() + c.slice(1)}`);
+      if (el) el.textContent = String(TOOLS.filter((t) => t.category === c).length);
+    });
     document.getElementById('cntFav').textContent = String(favorites.size);
   }
 
   function syncRailActive() {
     document.querySelectorAll('.rail-item').forEach((btn) => {
-      btn.classList.toggle('active', !activeToolId && btn.dataset.nav === activeCategory);
+      btn.classList.toggle('active', !activeToolId && !activePageId && btn.dataset.nav === activeCategory);
     });
   }
 
-  function catDisplayName(cat) {
-    if (cat === 'data') return 'Data & Excel';
-    if (cat === 'pdf') return 'PDF Studio';
-    if (cat === 'images') return 'Image Lab';
-    if (cat === 'favorites') return 'Saved Tools';
-    return 'All Tools';
-  }
+  const CAT_NAMES = { all: 'All Tools', favorites: 'Saved Tools', data: 'Data & Excel', pdf: 'PDF Studio', images: 'Image Lab', text: 'Text & Writing', dev: 'Developer', design: 'Design & Color', security: 'Security', business: 'Business & Calc' };
 
-  // ==================== DIRECTORY ====================
   function renderDirectory() {
     const q = searchInput.value.trim().toLowerCase();
     const list = TOOLS.filter((t) => {
@@ -189,10 +244,10 @@
     });
 
     searchMeta.textContent = q ? `${list.length} match(es) for "${searchInput.value.trim()}"` : `${list.length} tools ready`;
-    breadcrumb.innerHTML = `UnmessKit / <strong>${catDisplayName(activeCategory)}</strong>`;
+    breadcrumb.innerHTML = `UnmessKit / <strong>${CAT_NAMES[activeCategory] || 'All Tools'}</strong>`;
 
     if (!list.length) {
-      toolsGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">⌕</div><h3>No tools matched</h3><p>Try "pdf", "csv", "vlookup", "compress", or "resize".</p></div>`;
+      toolsGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">⌕</div><h3>No tools matched</h3><p>Try "pdf", "csv", "invoice", "jwt", "compress", or "blur".</p></div>`;
       return;
     }
 
@@ -213,7 +268,6 @@
           <span class="tool-cat-tag">${t.catLabel} · Local</span>
           <span class="tool-open-label">Open →</span>
         </div>`;
-
       card.querySelector('.tool-fav-btn').addEventListener('click', (e) => {
         e.stopPropagation();
         if (favorites.has(t.id)) favorites.delete(t.id);
@@ -221,38 +275,57 @@
         saveFavs();
         renderDirectory();
       });
-
       card.addEventListener('click', () => openTool(t.id));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTool(t.id); }
-      });
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTool(t.id); } });
       toolsGrid.appendChild(card);
     });
   }
 
   // ==================== ROUTING ====================
-  function showHome(cat) {
+  function showHome(cat, updateHash = true) {
     if (cat) activeCategory = cat;
     activeToolId = null;
+    activePageId = null;
     sidebarRail.classList.remove('open');
     workspaceView.classList.add('hidden');
+    pageView.classList.add('hidden');
     homeView.classList.remove('hidden');
+    if (updateHash && location.hash) history.replaceState(null, '', location.pathname);
     syncRailActive();
     renderDirectory();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function openTool(toolId, handoffFiles = null) {
+  function openPage(pageId, updateHash = true) {
+    const p = PAGES[pageId];
+    if (!p) return;
+    activeToolId = null;
+    activePageId = pageId;
+    sidebarRail.classList.remove('open');
+    homeView.classList.add('hidden');
+    workspaceView.classList.add('hidden');
+    pageView.classList.remove('hidden');
+    pageContent.innerHTML = p.html;
+    breadcrumb.innerHTML = `UnmessKit / <strong>${p.title}</strong>`;
+    if (updateHash) history.replaceState(null, '', `#${pageId}`);
+    syncRailActive();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openTool(toolId, handoffFiles = null, updateHash = true) {
     const tool = TOOLS.find((t) => t.id === toolId);
     if (!tool) return;
     activeToolId = tool.id;
+    activePageId = null;
     sidebarRail.classList.remove('open');
     homeView.classList.add('hidden');
+    pageView.classList.add('hidden');
     workspaceView.classList.remove('hidden');
+    if (updateHash) history.replaceState(null, '', `#tool/${tool.id}`);
     syncRailActive();
     recordRecent(tool.id);
 
-    breadcrumb.innerHTML = `UnmessKit / ${catDisplayName(tool.category)} / <strong>${tool.name}</strong>`;
+    breadcrumb.innerHTML = `UnmessKit / ${CAT_NAMES[tool.category]} / <strong>${tool.name}</strong>`;
     document.getElementById('wsCatBadge').textContent = `${tool.catLabel} · 0 Bytes Uploaded`;
     document.getElementById('wsTitle').textContent = `${tool.icon} ${tool.name}`;
     document.getElementById('wsDesc').textContent = tool.desc;
@@ -292,35 +365,22 @@
     renderPalette();
     setTimeout(() => paletteInput.focus(), 10);
   }
-
-  function closePalette() {
-    paletteBackdrop.classList.add('hidden');
-  }
+  function closePalette() { paletteBackdrop.classList.add('hidden'); }
 
   function renderPalette() {
     const q = paletteInput.value.trim().toLowerCase();
     paletteFiltered = TOOLS.filter((t) => !q || `${t.name} ${t.desc} ${t.keywords} ${t.catLabel}`.toLowerCase().includes(q));
     if (paletteIndex >= paletteFiltered.length) paletteIndex = 0;
-
     if (!paletteFiltered.length) {
       paletteResults.innerHTML = `<div class="empty-state" style="padding:28px;"><p>No matching tools for "${paletteInput.value}"</p></div>`;
       return;
     }
-
     paletteResults.innerHTML = '';
     paletteFiltered.forEach((t, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `palette-item ${idx === paletteIndex ? 'selected' : ''}`;
-      btn.innerHTML = `
-        <div class="palette-item-left">
-          <span class="tool-icon cat-${t.category}" style="width:30px;height:30px;font-size:0.95rem;">${t.icon}</span>
-          <div>
-            <span class="palette-item-title">${t.name}</span>
-            <span class="palette-item-sub">${t.desc}</span>
-          </div>
-        </div>
-        <span class="palette-item-cat">${t.catLabel}</span>`;
+      btn.innerHTML = `<div class="palette-item-left"><span class="tool-icon cat-${t.category}" style="width:30px;height:30px;font-size:0.95rem;">${t.icon}</span><div><span class="palette-item-title">${t.name}</span><span class="palette-item-sub">${t.desc}</span></div></div><span class="palette-item-cat">${t.catLabel}</span>`;
       btn.addEventListener('click', () => { closePalette(); openTool(t.id); });
       paletteResults.appendChild(btn);
     });
@@ -334,21 +394,19 @@
     else if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
   });
   paletteBackdrop.addEventListener('click', (e) => { if (e.target === paletteBackdrop) closePalette(); });
-
   document.getElementById('openPaletteBtn').addEventListener('click', openPalette);
   document.getElementById('topbarSearchBtn').addEventListener('click', openPalette);
 
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (paletteBackdrop.classList.contains('hidden')) openPalette();
-      else closePalette();
+      if (paletteBackdrop.classList.contains('hidden')) openPalette(); else closePalette();
     } else if (e.key === 'Escape' && !paletteBackdrop.classList.contains('hidden')) {
       closePalette();
     }
   });
 
-  // ==================== UNIVERSAL DROP WITH TRUE FILE HANDOFF ====================
+  // ==================== UNIVERSAL DROP HANDOFF ====================
   bindDropZone(document.getElementById('smartDropZone'), document.getElementById('smartFileInput'), (files) => {
     stagedFiles = files;
     const f = files[0];
@@ -361,8 +419,7 @@
     handoffFileName.textContent = files.length > 1 ? `${f.name} (+${files.length - 1} more)` : f.name;
     handoffActions.innerHTML = '';
 
-    const suggested = TOOLS.filter((t) => t.category === cat).slice(0, 4);
-    suggested.forEach((t) => {
+    TOOLS.filter((t) => t.category === cat).slice(0, 4).forEach((t) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-primary btn-sm';
@@ -380,28 +437,30 @@
     activeCategory = cat;
     syncRailActive();
     renderDirectory();
-    toast(`Detected ${ext.toUpperCase()} — pick any action above to open it pre-loaded!`);
+    toast(`Detected ${ext.toUpperCase()} — pick any tool above to open it pre-loaded!`);
   });
 
-  document.getElementById('handoffClear').addEventListener('click', () => {
-    stagedFiles = null;
-    handoffBar.classList.add('hidden');
-  });
+  document.getElementById('handoffClear').addEventListener('click', () => { stagedFiles = null; handoffBar.classList.add('hidden'); });
 
-  // ==================== NAV EVENTS ====================
+  // ==================== NAV & HASH ROUTING ====================
   document.getElementById('brandHomeBtn').addEventListener('click', () => showHome('all'));
   document.getElementById('backToAllBtn').addEventListener('click', () => showHome());
+  document.getElementById('pageBackBtn').addEventListener('click', () => showHome());
   document.getElementById('mobileNavOpen').addEventListener('click', () => sidebarRail.classList.add('open'));
   document.getElementById('mobileNavClose').addEventListener('click', () => sidebarRail.classList.remove('open'));
-
-  document.querySelectorAll('.rail-item').forEach((btn) => {
-    btn.addEventListener('click', () => showHome(btn.dataset.nav));
-  });
-
+  document.querySelectorAll('.rail-item').forEach((btn) => btn.addEventListener('click', () => showHome(btn.dataset.nav)));
+  document.querySelectorAll('[data-page]').forEach((btn) => btn.addEventListener('click', () => openPage(btn.dataset.page)));
   searchInput.addEventListener('input', renderDirectory);
 
-  // Init
+  function handleHash() {
+    const h = location.hash.replace(/^#/, '');
+    if (h.startsWith('tool/')) openTool(h.slice(5), null, false);
+    else if (PAGES[h]) openPage(h, false);
+    else showHome(activeCategory, false);
+  }
+  window.addEventListener('hashchange', handleHash);
+
   updateCounts();
   renderRecents();
-  renderDirectory();
+  handleHash();
 })();

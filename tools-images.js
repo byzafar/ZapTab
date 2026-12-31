@@ -411,5 +411,97 @@ window.UnmessImages = (() => {
     });
   }
 
-  return { mountCompressImg, mountConvertImg, mountResizeImg, mountTransformImg, mountStripExif, mountImgBase64 };
+  // ==================== 7. PRIVACY BLUR & REDACT ====================
+  function mountBlurRedact(root, { toast, bindDropZone }) {
+    root.innerHTML = `
+      <div class="main-grid">
+        <aside class="sidebar">
+          <section class="card">
+            <h3>1. Select Screenshot / Photo</h3>
+            <div id="brDrop" class="drop-zone" tabindex="0"><input id="brFile" type="file" accept="image/*" hidden /><div class="drop-icon">🕶️</div><p class="drop-title" id="brLabel">Drop image to redact</p></div>
+          </section>
+          <section class="card">
+            <h3>2. Redaction Mode</h3>
+            <p class="stat-label" style="margin-bottom:10px;">Drag across any sensitive area (emails, phone numbers, IDs) on the image to permanently cover it.</p>
+            <select id="brMode">
+              <option value="pixel">Pixelate / Mosaic</option>
+              <option value="black">Solid Black Box</option>
+            </select>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button id="brReset" class="btn btn-secondary btn-sm" type="button" disabled>↺ Reset</button>
+              <button id="brDl" class="btn btn-primary btn-sm" style="flex:1;" type="button" disabled>⬇ Download PNG</button>
+            </div>
+          </section>
+        </aside>
+        <section class="workspace">
+          <div class="card preview-card" style="align-items:center;justify-content:center;">
+            <canvas id="brCanvas" style="max-width:100%;max-height:460px;border-radius:8px;border:1px solid var(--border);cursor:crosshair;display:none;"></canvas>
+            <div id="brEmpty" class="empty-state"><div class="empty-icon">🕶️</div><h3>Blur or blackout sensitive info before sharing</h3></div>
+          </div>
+        </section>
+      </div>`;
+
+    const el = (id) => root.querySelector(`#${id}`);
+    let origImg = null, baseName = 'redacted', dragging = false, sx = 0, sy = 0;
+
+    function resetCanvas() {
+      if (!origImg) return;
+      const c = el('brCanvas');
+      c.width = origImg.naturalWidth;
+      c.height = origImg.naturalHeight;
+      c.getContext('2d').drawImage(origImg, 0, 0);
+    }
+
+    function getPos(e) {
+      const c = el('brCanvas');
+      const r = c.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * c.width, y: ((e.clientY - r.top) / r.height) * c.height };
+    }
+
+    bindDropZone(el('brDrop'), el('brFile'), async (fs) => {
+      const { img } = await loadImageFile(fs[0]);
+      origImg = img;
+      baseName = fs[0].name.replace(/\.[^.]+$/, '');
+      el('brLabel').textContent = `✅ ${fs[0].name}`;
+      el('brCanvas').style.display = 'block';
+      el('brEmpty').classList.add('hidden');
+      el('brReset').disabled = false;
+      el('brDl').disabled = false;
+      resetCanvas();
+      toast('Drag on the image to redact sensitive areas!');
+    });
+
+    el('brCanvas').addEventListener('mousedown', (e) => { dragging = true; const p = getPos(e); sx = p.x; sy = p.y; });
+    window.addEventListener('mouseup', (e) => {
+      if (!dragging || !origImg) return;
+      dragging = false;
+      const p = getPos(e);
+      const x = Math.min(sx, p.x), y = Math.min(sy, p.y), w = Math.abs(p.x - sx), h = Math.abs(p.y - sy);
+      if (w < 4 || h < 4) return;
+      const c = el('brCanvas'), ctx = c.getContext('2d');
+      if (el('brMode').value === 'black') {
+        ctx.fillStyle = '#090a0e';
+        ctx.fillRect(x, y, w, h);
+      } else {
+        const block = Math.max(8, Math.round(Math.min(c.width, c.height) / 45));
+        for (let py = y; py < y + h; py += block) {
+          for (let px = x; px < x + w; px += block) {
+            const d = ctx.getImageData(Math.min(c.width - 1, Math.floor(px)), Math.min(c.height - 1, Math.floor(py)), 1, 1).data;
+            ctx.fillStyle = `rgb(${d[0]},${d[1]},${d[2]})`;
+            ctx.fillRect(px, py, block, block);
+          }
+        }
+      }
+    });
+
+    el('brReset').addEventListener('click', resetCanvas);
+    el('brDl').addEventListener('click', () => {
+      el('brCanvas').toBlob((blob) => {
+        window.UnmessCore.downloadBlob(blob, `${baseName}_redacted.png`, 'image/png');
+        toast('Downloaded redacted image!');
+      }, 'image/png');
+    });
+  }
+
+  return { mountCompressImg, mountConvertImg, mountResizeImg, mountTransformImg, mountStripExif, mountImgBase64, mountBlurRedact };
 })();
