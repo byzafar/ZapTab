@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UnmessKit — Free Private Browser Tools for Data, PDF &amp; Images</title>
-  <meta name="description" content="UnmessKit: 18 free, 100% private browser tools for Excel/CSV data, PDFs, and images. Clean, merge, split, compare, compress, and convert files with zero uploads." />
+  <title>UnmessKit — Calm, Private Browser Tools for Data, PDF &amp; Images</title>
+  <meta name="description" content="UnmessKit: 18 free, ad-free, 100% private browser tools for Excel/CSV data, PDFs, and images. Zero uploads, zero daily limits, instant Cmd+K navigation." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- Client-side engines (100% browser processing, zero uploads) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="tools-data.js" defer></script>
@@ -16,93 +15,167 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <button id="brandHomeBtn" class="brand" type="button" aria-label="UnmessKit Home">
-        <span class="brand-mark" aria-hidden="true">⚡</span>
-        <span class="brand-name">UnmessKit</span>
+  <div class="app-shell">
+    <!-- ==================== LEFT NAVIGATION RAIL ==================== -->
+    <aside id="sidebarRail" class="nav-rail" aria-label="Primary navigation">
+      <div class="rail-top">
+        <button id="brandHomeBtn" class="brand" type="button" aria-label="UnmessKit Home">
+          <span class="brand-mark" aria-hidden="true">⚡</span>
+          <span class="brand-name">UnmessKit</span>
+        </button>
+        <button id="mobileNavClose" class="icon-btn mobile-only" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <button id="openPaletteBtn" class="rail-search-btn" type="button">
+        <span>⌕ Search tools...</span>
+        <kbd>⌘K</kbd>
       </button>
 
-      <div class="search-trigger-wrap">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input
-          id="globalSearchInput"
-          type="search"
-          class="global-search-input"
-          placeholder="Search tools (merge pdf, compress image, csv cleaner, vlookup...)"
-          autocomplete="off"
-        />
-        <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
-      </div>
-
-      <div class="topbar-right">
-        <span class="privacy-pill" title="Files are processed strictly inside your browser tab">
-          <span class="privacy-dot"></span> No Uploads
-        </span>
-        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark mode">
-          <span id="themeIcon">🌙</span>
+      <nav class="rail-nav">
+        <div class="rail-section-label">Workspace</div>
+        <button class="rail-item active" data-nav="all" type="button">
+          <span class="rail-ico">⊞</span><span>All Tools</span><span class="rail-badge" id="cntAll">18</span>
         </button>
-      </div>
-    </div>
-  </header>
+        <button class="rail-item" data-nav="favorites" type="button">
+          <span class="rail-ico">★</span><span>Saved</span><span class="rail-badge" id="cntFav">0</span>
+        </button>
 
-  <div class="container">
-    <div id="globalToast" class="toast hidden" role="status"></div>
+        <div class="rail-section-label">Tool Hubs</div>
+        <button class="rail-item" data-nav="data" type="button">
+          <span class="cat-dot dot-data"></span><span>Data &amp; Excel</span><span class="rail-badge" id="cntData">6</span>
+        </button>
+        <button class="rail-item" data-nav="pdf" type="button">
+          <span class="cat-dot dot-pdf"></span><span>PDF Studio</span><span class="rail-badge" id="cntPdf">6</span>
+        </button>
+        <button class="rail-item" data-nav="images" type="button">
+          <span class="cat-dot dot-images"></span><span>Image Lab</span><span class="rail-badge" id="cntImages">6</span>
+        </button>
+
+        <div id="railRecentWrap" class="hidden">
+          <div class="rail-section-label">Recent</div>
+          <div id="railRecentList" class="rail-recent-list"></div>
+        </div>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="privacy-card">
+          <div class="privacy-row">
+            <span class="privacy-dot"></span>
+            <strong>0 Bytes Uploaded</strong>
+          </div>
+          <p>All files stay strictly inside your browser tab. No ads. No daily limits.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="main-stage">
+      <header class="stage-topbar">
+        <div class="stage-topbar-left">
+          <button id="mobileNavOpen" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
+          <div id="breadcrumb" class="breadcrumb">UnmessKit / <strong>All Tools</strong></div>
+        </div>
+
+        <div class="stage-topbar-right">
+          <button id="topbarSearchBtn" class="topbar-search-pill" type="button">
+            <span>⌕ Jump to any tool</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark mode">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="stage-inner">
+        <div id="globalToast" class="toast hidden" role="status"></div>
+
+        <!-- ==================== DIRECTORY HOME VIEW ==================== -->
+        <main id="homeView" class="home-view">
+          <section class="hero-compact">
+            <div class="hero-copy">
+              <h1>Unmess your files in seconds.</h1>
+              <p>Free, ad-free tools for <strong>Excel/CSV</strong>, <strong>PDF</strong>, and <strong>Images</strong>. Unlimited tasks, zero sign-ups, zero server uploads.</p>
+            </div>
+
+            <!-- Universal Drop with Instant Action Handoff -->
+            <div id="smartDropZone" class="universal-drop" tabindex="0" role="button" aria-label="Drop any CSV, Excel, PDF, or Image file">
+              <input id="smartFileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.json,.pdf,.png,.jpg,.jpeg,.webp" multiple hidden />
+              <div class="ud-icon">📂</div>
+              <div class="ud-text">
+                <strong>Drop any file here</strong>
+                <span>Auto-detects CSV, Excel, PDF, or Image &amp; pre-loads it straight into the tool</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Instant File Handoff Bar (Appears when a file is dropped on Home) -->
+          <section id="handoffBar" class="handoff-bar hidden">
+            <div class="handoff-left">
+              <span class="handoff-badge" id="handoffType">FILE</span>
+              <strong id="handoffFileName">file.csv</strong>
+              <span class="handoff-sub">— pick a tool to open it immediately:</span>
+            </div>
+            <div id="handoffActions" class="handoff-actions"></div>
+            <button id="handoffClear" class="icon-btn btn-xs" type="button" title="Clear file">✕</button>
+          </section>
+
+          <section class="directory-controls">
+            <div class="inline-search-wrap">
+              <span class="search-icon">⌕</span>
+              <input
+                id="globalSearchInput"
+                type="search"
+                class="inline-search-input"
+                placeholder="Filter tools by task (merge pdf, vlookup, compress kb, strip exif, json...)"
+                autocomplete="off"
+              />
+            </div>
+            <div class="search-meta" id="searchResultMeta">18 tools ready</div>
+          </section>
+
+          <section id="toolsGrid" class="tools-grid" aria-live="polite"></section>
+        </main>
+
+        <!-- ==================== FOCUSED TOOL WORKSPACE VIEW ==================== -->
+        <main id="workspaceView" class="workspace-view hidden">
+          <div class="workspace-header">
+            <button id="backToAllBtn" class="btn btn-secondary" type="button">← All Tools</button>
+            <div class="workspace-title-group">
+              <span id="wsCatBadge" class="ws-cat-badge">Data</span>
+              <h2 id="wsTitle">Tool Title</h2>
+              <p id="wsDesc">Tool description</p>
+            </div>
+            <button id="wsFavBtn" class="btn btn-secondary" type="button">☆ Save</button>
+          </div>
+
+          <div id="wsQuickSwitcher" class="ws-quick-switcher"></div>
+          <div id="toolMount" class="tool-mount"></div>
+        </main>
+      </div>
+
+      <footer class="footer">
+        <span><strong>UnmessKit</strong> · unmesskit.com — Free, ad-free &amp; private browser toolbox.</span>
+        <span>Zero uploads · Unlimited tasks · Works in your browser.</span>
+      </footer>
+    </div>
   </div>
 
-  <!-- ==================== DIRECTORY HOME VIEW ==================== -->
-  <main id="homeView" class="container home-view">
-    <section class="hero">
-      <div class="hero-kicker">100% Free · Zero Sign-Up · Runs Strictly In Your Browser</div>
-      <h1>Every small file tool, in one quiet place.</h1>
-      <p class="hero-sub">
-        Clean messy Excel &amp; CSVs, merge or split PDFs, and compress or convert images — without uploading a single file to any server.
-      </p>
-
-      <!-- Smart File Auto-Detector -->
-      <div id="smartDropZone" class="smart-drop" tabindex="0" role="button" aria-label="Drop any CSV, Excel, PDF, or Image file">
-        <input id="smartFileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.json,.pdf,.png,.jpg,.jpeg,.webp" hidden />
-        <span class="smart-drop-icon">📂</span>
-        <span class="smart-drop-text"><strong>Drop any file here</strong> — we’ll detect whether it’s Data, PDF, or Image and filter the right tools</span>
+  <!-- ==================== CMD+K COMMAND PALETTE MODAL ==================== -->
+  <div id="paletteBackdrop" class="palette-backdrop hidden" role="dialog" aria-modal="true" aria-label="Quick tool search">
+    <div class="palette-modal">
+      <div class="palette-input-row">
+        <span class="search-icon-lg">⌕</span>
+        <input id="paletteInput" type="text" placeholder="Type a task (e.g. merge pdf, clean csv, compress jpg, split excel)..." autocomplete="off" />
+        <kbd>ESC</kbd>
       </div>
-    </section>
-
-    <section class="filter-bar">
-      <div class="cat-tabs" role="tablist" aria-label="Tool categories">
-        <button class="cat-tab active" data-cat="all" type="button">All Tools <span class="count-pill" id="cntAll">18</span></button>
-        <button class="cat-tab" data-cat="data" type="button">📊 Data &amp; Excel <span class="count-pill" id="cntData">6</span></button>
-        <button class="cat-tab" data-cat="pdf" type="button">📄 PDF <span class="count-pill" id="cntPdf">6</span></button>
-        <button class="cat-tab" data-cat="images" type="button">🖼️ Images <span class="count-pill" id="cntImages">6</span></button>
-        <button class="cat-tab" data-cat="favorites" type="button">★ Saved <span class="count-pill" id="cntFav">0</span></button>
+      <div id="paletteResults" class="palette-results"></div>
+      <div class="palette-footer">
+        <span>↑↓ Navigate</span>
+        <span>↵ Open tool</span>
+        <span>ESC Close</span>
       </div>
-      <div class="search-meta" id="searchResultMeta"></div>
-    </section>
-
-    <section id="toolsGrid" class="tools-grid" aria-live="polite"></section>
-  </main>
-
-  <!-- ==================== FOCUSED TOOL WORKSPACE VIEW ==================== -->
-  <main id="workspaceView" class="container workspace-view hidden">
-    <div class="workspace-header">
-      <button id="backToAllBtn" class="btn btn-secondary" type="button">← All Tools</button>
-      <div class="workspace-title-group">
-        <span id="wsCatBadge" class="ws-cat-badge">Data</span>
-        <h2 id="wsTitle">Tool Title</h2>
-        <p id="wsDesc">Tool description</p>
-      </div>
-      <button id="wsFavBtn" class="btn btn-secondary" type="button" title="Save to favorites">☆ Save</button>
     </div>
-
-    <div id="wsQuickSwitcher" class="ws-quick-switcher"></div>
-
-    <div id="toolMount" class="tool-mount"></div>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span><strong>UnmessKit</strong> · unmesskit.com — Free, ad-free &amp; private browser toolbox.</span>
-      <span>Your files never leave your device.</span>
-    </div>
-  </footer>
+  </div>
 </body>
 </html>
