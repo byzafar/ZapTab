@@ -583,7 +583,7 @@
   function updateCounts() {
     document.getElementById('cntAll').textContent = String(TOOLS.length);
     const heroCnt = document.getElementById('heroCountText');
-    if (heroCnt) heroCnt.textContent = `${TOOLS.length} free, ad-free browser tools`;
+    if (heroCnt) heroCnt.textContent = String(TOOLS.length);
     ['images', 'pdf', 'data', 'dev', 'text', 'design', 'files', 'utilities', 'business', 'social', 'security', 'media'].forEach((c) => {
       const el = document.getElementById(`cnt${c.charAt(0).toUpperCase() + c.slice(1)}`);
       if (el) el.textContent = String(TOOLS.filter((t) => t.category === c).length);
@@ -628,8 +628,10 @@
       return `${t.name} ${t.desc} ${t.keywords} ${t.catLabel}`.toLowerCase().includes(q);
     });
 
-    searchMeta.textContent = q ? `${list.length} match(es) for "${searchInput.value.trim()}"` : `${list.length} tools ready`;
-    breadcrumb.innerHTML = `UnmessKit / <strong>${CAT_NAMES[activeCategory] || 'All Tools'}</strong>`;
+    const pack = window.UnmessI18n ? window.UnmessI18n.getPack(localStorage.getItem('unmesskit_lang') || 'en') : { toolsReady: 'tools ready', openLabel: 'Open →', localLabel: 'Local' };
+    searchMeta.textContent = q ? `${list.length} match(es) for "${searchInput.value.trim()}"` : `${list.length} ${pack.toolsReady}`;
+    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">UnmessKit</button> / <strong>${CAT_NAMES[activeCategory] || pack.all || 'All Tools'}</strong>`;
+    breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
 
     if (!list.length) {
       toolsGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">⌕</div><h3>No tools matched</h3><p>Try "pdf", "csv", "invoice", "jwt", "compress", or "blur".</p></div>`;
@@ -650,8 +652,8 @@
         <h3>${t.name}</h3>
         <p>${t.desc}</p>
         <div class="tool-card-foot">
-          <span class="tool-cat-tag cat-${t.category}">${t.catLabel} · Local</span>
-          <span class="tool-open-label">Open →</span>
+          <span class="tool-cat-tag cat-${t.category}">${t.catLabel} · ${pack.localLabel}</span>
+          <span class="tool-open-label">${pack.openLabel}</span>
         </div>`;
       card.querySelector('.tool-fav-btn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -714,7 +716,8 @@
         favorites.clear(); recents = []; saveFavs(); renderRecents(); toast('All local data erased.'); openPage('settings', false);
       });
     }
-    breadcrumb.innerHTML = `UnmessKit / <strong>${p.title}</strong>`;
+    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">UnmessKit</button> / <strong>${p.title}</strong>`;
+    breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
     if (updateHash) history.replaceState(null, '', `#${pageId}`);
     syncRailActive();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -733,7 +736,9 @@
     syncRailActive();
     recordRecent(tool.id);
 
-    breadcrumb.innerHTML = `UnmessKit / ${CAT_NAMES[tool.category]} / <strong>${tool.name}</strong>`;
+    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">UnmessKit</button> / <button class="crumb-link" id="crumbCat" type="button">${CAT_NAMES[tool.category]}</button> / <strong>${tool.name}</strong>`;
+    breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
+    breadcrumb.querySelector('#crumbCat')?.addEventListener('click', () => showHome(tool.category));
     document.getElementById('wsCatBadge').textContent = `${tool.catLabel} · 0 Bytes Uploaded`;
     document.getElementById('wsTitle').textContent = `${tool.icon} ${tool.name}`;
     document.getElementById('wsDesc').textContent = tool.desc;
@@ -747,17 +752,6 @@
       saveFavs();
       syncFav();
     };
-
-    const switcher = document.getElementById('wsQuickSwitcher');
-    switcher.innerHTML = '';
-    TOOLS.filter((t) => t.category === tool.category).forEach((sib) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = `ws-pill ${sib.id === tool.id ? 'active' : ''}`;
-      b.textContent = `${sib.icon} ${sib.name}`;
-      b.addEventListener('click', () => openTool(sib.id));
-      switcher.appendChild(b);
-    });
 
     pendingHandoffFiles = handoffFiles;
     toolMount.innerHTML = '';
@@ -888,6 +882,7 @@
     });
     if (searchInput) searchInput.placeholder = pack.search || `Search ${TOOLS.length} tools...`;
     document.querySelectorAll('.lang-option').forEach((b) => b.classList.toggle('active', b.dataset.lang === langObj.code));
+    if (!activeToolId && !activePageId) renderDirectory();
   }
 
   function initLanguage() {
