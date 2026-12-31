@@ -495,8 +495,15 @@ window.UnmessTrending = (() => {
   function mountUnitConv(root) {
     root.innerHTML = `
       <div class="card">
-        <div class="field-group" style="margin-top:0;max-width:260px;"><label>Category</label>
-          <select id="ucCat"><option value="len">Length (m, km, ft, in, cm)</option><option value="wt">Weight (kg, g, lb, oz)</option><option value="tmp">Temperature (°C, °F, K)</option><option value="data">Data Storage (KB, MB, GB, TB)</option></select>
+        <div class="field-group" style="margin-top:0;max-width:320px;"><label>Category</label>
+          <select id="ucCat">
+            <option value="len">Length (m, km, ft, in, cm, mm)</option>
+            <option value="wt">Weight / Mass (kg, g, lb, oz, tonne)</option>
+            <option value="press">Pressure — Plant/Field (bar, psi, kPa, MPa, atm)</option>
+            <option value="area">Area — Civil/Land (sq.m, sq.ft, acre, hectare)</option>
+            <option value="tmp">Temperature (°C, °F, K)</option>
+            <option value="data">Data Storage (KB, MB, GB, TB)</option>
+          </select>
         </div>
         <div class="row-2" style="margin-top:12px;">
           <div class="field-group" style="margin-top:0;"><label>Value</label><input id="ucVal" type="number" value="1" /><select id="ucFrom" style="margin-top:6px;"></select></div>
@@ -506,7 +513,9 @@ window.UnmessTrending = (() => {
     const el = (id) => root.querySelector(`#${id}`);
     const UNITS = {
       len: { m: 1, km: 1000, cm: 0.01, mm: 0.001, ft: 0.3048, in: 0.0254, mi: 1609.344 },
-      wt: { kg: 1, g: 0.001, mg: 0.000001, lb: 0.453592, oz: 0.0283495 },
+      wt: { kg: 1, g: 0.001, mg: 0.000001, tonne: 1000, lb: 0.453592, oz: 0.0283495 },
+      press: { bar: 100000, psi: 6894.757, kPa: 1000, MPa: 1000000, atm: 101325, Pa: 1 },
+      area: { 'sq.m': 1, 'sq.ft': 0.092903, 'sq.yd': 0.836127, acre: 4046.856, hectare: 10000 },
       data: { KB: 1, MB: 1024, GB: 1048576, TB: 1073741824, Bytes: 1 / 1024 },
       tmp: { Celsius: 1, Fahrenheit: 2, Kelvin: 3 }
     };

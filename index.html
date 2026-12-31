@@ -84,6 +84,20 @@
           <span class="cat-dot dot-utilities"></span><span>Everyday Utilities</span><span class="rail-badge" id="cntUtilities">5</span>
         </button>
 
+        <div class="rail-section-label">By Use Case</div>
+        <button class="rail-item" data-nav="use-students" type="button">
+          <span class="rail-ico">🎓</span><span>For Students</span><span class="rail-badge" id="cntUseStudents">15</span>
+        </button>
+        <button class="rail-item" data-nav="use-corporate" type="button">
+          <span class="rail-ico">💼</span><span>For Corporate</span><span class="rail-badge" id="cntUseCorporate">18</span>
+        </button>
+        <button class="rail-item" data-nav="use-engineering" type="button">
+          <span class="rail-ico">👷</span><span>Field / Petrochem / Civil</span><span class="rail-badge" id="cntUseEngineering">18</span>
+        </button>
+        <button class="rail-item" data-nav="use-govt" type="button">
+          <span class="rail-ico">🏛️</span><span>For Govt &amp; Official</span><span class="rail-badge" id="cntUseGovt">16</span>
+        </button>
+
         <div id="railRecentWrap" class="hidden">
           <div class="rail-section-label">Recent</div>
           <div id="railRecentList" class="rail-recent-list"></div>
@@ -157,6 +171,26 @@
             <button id="handoffClear" class="icon-btn btn-xs" type="button" title="Clear file">✕</button>
           </section>
 
+          <!-- Browse by Use Case Strip -->
+          <section class="usecase-strip" aria-label="Browse tools by use case">
+            <button class="usecase-card" data-use="use-students" type="button">
+              <span class="uc-ico">🎓</span>
+              <div><strong>For Students</strong><span>Exams, 20–50KB photos, notes, typing &amp; Pomodoro</span></div>
+            </button>
+            <button class="usecase-card" data-use="use-corporate" type="button">
+              <span class="uc-ico">💼</span>
+              <div><strong>For Corporate</strong><span>Excel cleanup, No-VLOOKUP, PDFs, invoices &amp; salary</span></div>
+            </button>
+            <button class="usecase-card" data-use="use-engineering" type="button">
+              <span class="uc-ico">👷</span>
+              <div><strong>Field / Petrochem / Civil</strong><span>Site photos, bar/psi/area units, BOQ sheets &amp; drawings</span></div>
+            </button>
+            <button class="usecase-card" data-use="use-govt" type="button">
+              <span class="uc-ico">🏛️</span>
+              <div><strong>For Govt &amp; Official</strong><span>Aadhaar/ID merger, passport sheet, Bates &amp; portal KB limits</span></div>
+            </button>
+          </section>
+
           <section class="directory-controls">
             <div class="inline-search-wrap">
               <span class="search-icon">⌕</span>
@@ -168,7 +202,7 @@
                 autocomplete="off"
               />
             </div>
-            <div class="search-meta" id="searchResultMeta">39 tools ready</div>
+            <div class="search-meta" id="searchResultMeta">107 tools ready</div>
           </section>
 
           <section id="toolsGrid" class="tools-grid" aria-live="polite"></section>

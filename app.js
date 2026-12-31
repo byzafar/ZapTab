@@ -287,11 +287,42 @@
     });
   }
 
+  // ==================== CURATED BY-USE-CASE COLLECTIONS ====================
+  const USE_CASES = {
+    'use-students': [
+      'img-exact-kb', 'img-passport', 'img-sig-extract', 'pdf-merge', 'pdf-optimize',
+      'pdf-images', 'pdf-to-word', 'pdf-to-md', 'pdf-split', 'biz-age',
+      'util-typing', 'util-pomodoro', 'text-count', 'biz-percent', 'util-unit'
+    ],
+    'use-corporate': [
+      'data-clean', 'data-merge', 'data-compare', 'data-split', 'data-convert',
+      'pdf-edit', 'pdf-sign', 'pdf-flatten', 'pdf-compare', 'pdf-from-excel',
+      'pdf-to-excel', 'biz-invoice', 'biz-margin', 'biz-gst-emi', 'biz-salary',
+      'img-screenshot', 'img-blur', 'util-qr'
+    ],
+    'use-engineering': [
+      'util-unit', 'img-stitch-h', 'img-stitch-v', 'img-contact', 'img-watermark',
+      'img-exif', 'img-compress', 'pdf-images', 'pdf-edit', 'pdf-merge',
+      'pdf-rotate', 'pdf-crop', 'pdf-resize', 'pdf-split-half', 'data-clean',
+      'data-merge', 'data-compare', 'pdf-from-excel'
+    ],
+    'use-govt': [
+      'img-exact-kb', 'img-passport', 'img-id-merge', 'img-sig-extract', 'pdf-sign',
+      'pdf-flatten', 'pdf-bates', 'pdf-merge', 'pdf-split', 'pdf-remove',
+      'pdf-optimize', 'pdf-metadata', 'pdf-rm-annots', 'pdf-grayscale', 'biz-age', 'util-qr'
+    ]
+  };
+
   function updateCounts() {
     document.getElementById('cntAll').textContent = String(TOOLS.length);
     ['data', 'pdf', 'images', 'text', 'dev', 'design', 'security', 'business', 'utilities'].forEach((c) => {
       const el = document.getElementById(`cnt${c.charAt(0).toUpperCase() + c.slice(1)}`);
       if (el) el.textContent = String(TOOLS.filter((t) => t.category === c).length);
+    });
+    const ucMap = { 'use-students': 'cntUseStudents', 'use-corporate': 'cntUseCorporate', 'use-engineering': 'cntUseEngineering', 'use-govt': 'cntUseGovt' };
+    Object.entries(ucMap).forEach(([k, id]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(USE_CASES[k].length);
     });
     document.getElementById('cntFav').textContent = String(favorites.size);
   }
@@ -300,15 +331,29 @@
     document.querySelectorAll('.rail-item').forEach((btn) => {
       btn.classList.toggle('active', !activeToolId && !activePageId && btn.dataset.nav === activeCategory);
     });
+    document.querySelectorAll('.usecase-card').forEach((card) => {
+      card.classList.toggle('active', !activeToolId && !activePageId && card.dataset.use === activeCategory);
+    });
   }
 
-  const CAT_NAMES = { all: 'All Tools', favorites: 'Saved Tools', data: 'Data & Excel', pdf: 'PDF Studio', images: 'Image Lab', text: 'Text & Writing', dev: 'Developer', design: 'Design & Color', security: 'Security', business: 'Business & Calc', utilities: 'Everyday Utilities' };
+  const CAT_NAMES = {
+    all: 'All Tools', favorites: 'Saved Tools', data: 'Data & Excel', pdf: 'PDF Studio',
+    images: 'Image Lab', text: 'Text & Writing', dev: 'Developer', design: 'Design & Color',
+    security: 'Security', business: 'Business & Calc', utilities: 'Everyday Utilities',
+    'use-students': 'For Students', 'use-corporate': 'For Corporate & Office',
+    'use-engineering': 'Field / Petrochemical / Civil Engineering', 'use-govt': 'For Govt & Official Uses'
+  };
 
   function renderDirectory() {
     const q = searchInput.value.trim().toLowerCase();
+    const useSet = USE_CASES[activeCategory] ? new Set(USE_CASES[activeCategory]) : null;
     const list = TOOLS.filter((t) => {
       if (activeCategory === 'favorites' && !favorites.has(t.id)) return false;
-      if (activeCategory !== 'all' && activeCategory !== 'favorites' && t.category !== activeCategory) return false;
+      if (useSet) {
+        if (!useSet.has(t.id)) return false;
+      } else if (activeCategory !== 'all' && activeCategory !== 'favorites' && t.category !== activeCategory) {
+        return false;
+      }
       if (!q) return true;
       return `${t.name} ${t.desc} ${t.keywords} ${t.catLabel}`.toLowerCase().includes(q);
     });
@@ -519,6 +564,10 @@
   document.getElementById('mobileNavOpen').addEventListener('click', () => sidebarRail.classList.add('open'));
   document.getElementById('mobileNavClose').addEventListener('click', () => sidebarRail.classList.remove('open'));
   document.querySelectorAll('.rail-item').forEach((btn) => btn.addEventListener('click', () => showHome(btn.dataset.nav)));
+  document.querySelectorAll('.usecase-card').forEach((card) => card.addEventListener('click', () => {
+    const next = activeCategory === card.dataset.use ? 'all' : card.dataset.use;
+    showHome(next);
+  }));
   document.querySelectorAll('[data-page]').forEach((btn) => btn.addEventListener('click', () => openPage(btn.dataset.page)));
   searchInput.addEventListener('input', renderDirectory);
 
@@ -526,6 +575,7 @@
     const h = location.hash.replace(/^#/, '');
     if (h.startsWith('tool/')) openTool(h.slice(5), null, false);
     else if (PAGES[h]) openPage(h, false);
+    else if (USE_CASES[h]) showHome(h, false);
     else showHome(activeCategory, false);
   }
   window.addEventListener('hashchange', handleHash);
