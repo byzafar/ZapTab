@@ -791,8 +791,10 @@
     };
 
     pendingHandoffFiles = handoffFiles;
-    toolMount.innerHTML = '';
-    tool.mount(toolMount, window.UnmessCore);
+    const mountRoot = document.createElement('div');
+    mountRoot.className = 'tool-instance';
+    toolMount.replaceChildren(mountRoot);
+    tool.mount(mountRoot, window.UnmessCore);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 

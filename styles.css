@@ -1366,4 +1366,11 @@ input[type="search"].inline-search-input,
 .workspace-view[data-cat="security"] .ws-cat-badge { background: #d9f4f2; color: #0f766e; }
 .workspace-view[data-cat="media"] .ws-cat-badge { background: #f0e2ff; color: #7e22ce; }
 
+@media print {
+  .nav-rail, .stage-topbar, .footer, .workspace-header, .sidebar, .btn { display: none !important; }
+  .app-shell, .main-grid { display: block !important; }
+  .invoice-print-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; }
+}
+
+
 

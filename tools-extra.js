@@ -181,15 +181,16 @@ window.UnmessExtra = (() => {
             </div>
             <div class="field-group"><label>Tax / GST (%)</label><input id="ivTax" type="number" value="18" min="0" max="50" /></div>
             <div class="field-group"><label>Line Items (Name, Qty, Rate — 1 per line)</label><textarea id="ivItems" class="mono" rows="4">Consulting Service, 1, 25000\nAutomation Setup, 1, 15000</textarea></div>
-            <button id="ivPrint" class="btn btn-primary btn-full" style="margin-top:12px;" type="button">🖨️ Print / Save as PDF</button>
+            <button id="ivPrint" class="btn btn-primary btn-full" style="margin-top:12px;" type="button">🖨️ Print / Save Clean Invoice PDF</button>
           </section>
         </aside>
         <section class="workspace">
-          <div class="card" id="ivPreview" style="padding:28px;"></div>
+          <div class="card invoice-print-sheet" id="ivPreview" style="padding:28px;"></div>
         </section>
       </div>`;
     const el = (id) => root.querySelector(`#${id}`);
-    const render = () => {
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const buildInvoiceHtml = () => {
       const cur = el('ivCur').value;
       const taxPct = +el('ivTax').value || 0;
       const rows = el('ivItems').value.split('\n').map((l) => l.split(',').map((x) => x.trim())).filter((r) => r[0]);
@@ -197,24 +198,35 @@ window.UnmessExtra = (() => {
       const trs = rows.map((r) => {
         const qty = +r[1] || 1, rate = +r[2] || 0, amt = qty * rate;
         sub += amt;
-        return `<tr><td>${r[0]}</td><td>${qty}</td><td>${cur}${rate.toLocaleString()}</td><td><strong>${cur}${amt.toLocaleString()}</strong></td></tr>`;
+        return `<tr><td>${esc(r[0])}</td><td style="text-align:right;">${qty}</td><td style="text-align:right;">${esc(cur)}${rate.toLocaleString()}</td><td style="text-align:right;"><strong>${esc(cur)}${amt.toLocaleString()}</strong></td></tr>`;
       }).join('');
       const tax = sub * (taxPct / 100), total = sub + tax;
-      el('ivPreview').innerHTML = `
-        <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
-          <div><h2 style="margin:0;">${el('ivFrom').value}</h2><span class="stat-label">INVOICE ${el('ivNo').value}</span></div>
-          <div style="text-align:right;"><span class="stat-label">Date</span><strong>${new Date().toISOString().slice(0, 10)}</strong></div>
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;border-bottom:2px solid #ebe5de;padding-bottom:16px;">
+          <div><h2 style="margin:0 0 4px;font-size:1.5rem;">${esc(el('ivFrom').value)}</h2><span class="stat-label">INVOICE ${esc(el('ivNo').value)}</span></div>
+          <div style="text-align:right;"><span class="stat-label">Date</span><br/><strong>${new Date().toISOString().slice(0, 10)}</strong></div>
         </div>
-        <div style="margin-bottom:18px;"><span class="stat-label">Bill To</span><strong>${el('ivTo').value}</strong></div>
-        <table><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${trs}</tbody></table>
-        <div style="margin-top:18px;text-align:right;font-size:0.9rem;">
-          <div>Subtotal: ${cur}${sub.toLocaleString()}</div>
-          <div>Tax (${taxPct}%): ${cur}${tax.toLocaleString()}</div>
-          <div style="font-size:1.2rem;font-weight:800;margin-top:6px;">Total: ${cur}${total.toLocaleString()}</div>
+        <div style="margin-bottom:20px;"><span class="stat-label">Bill To</span><br/><strong>${esc(el('ivTo').value)}</strong></div>
+        <table style="width:100%;border-collapse:collapse;"><thead><tr><th style="text-align:left;padding:10px;border-bottom:1px solid #d9cfc4;">Description</th><th style="text-align:right;padding:10px;border-bottom:1px solid #d9cfc4;">Qty</th><th style="text-align:right;padding:10px;border-bottom:1px solid #d9cfc4;">Rate</th><th style="text-align:right;padding:10px;border-bottom:1px solid #d9cfc4;">Amount</th></tr></thead><tbody>${trs}</tbody></table>
+        <div style="margin-top:22px;text-align:right;font-size:0.95rem;line-height:1.8;">
+          <div>Subtotal: ${esc(cur)}${sub.toLocaleString()}</div>
+          <div>Tax (${taxPct}%): ${esc(cur)}${tax.toLocaleString()}</div>
+          <div style="font-size:1.3rem;font-weight:800;margin-top:8px;padding-top:8px;border-top:2px solid #1b1624;">Total: ${esc(cur)}${total.toLocaleString()}</div>
         </div>`;
     };
+    const render = () => { el('ivPreview').innerHTML = buildInvoiceHtml(); };
     ['ivFrom', 'ivTo', 'ivNo', 'ivCur', 'ivTax', 'ivItems'].forEach((id) => el(id).addEventListener('input', render));
-    el('ivPrint').addEventListener('click', () => window.print());
+    el('ivPrint').addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+      document.body.appendChild(iframe);
+      const doc = iframe.contentWindow.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html><html><head><title>Invoice ${esc(el('ivNo').value)}</title><style>body{font-family:system-ui,-apple-system,sans-serif;color:#1b1624;margin:36px;}table{width:100%;border-collapse:collapse;}td,th{padding:10px 8px;border-bottom:1px solid #e5e2d9;}.stat-label{font-size:12px;color:#5d556b;text-transform:uppercase;letter-spacing:0.04em;}@page{size:A4;margin:16mm;}</style></head><body>${buildInvoiceHtml()}</body></html>`);
+      doc.close();
+      iframe.contentWindow.focus();
+      setTimeout(() => { iframe.contentWindow.print(); setTimeout(() => iframe.remove(), 1000); }, 150);
+    });
     render();
   }
 
