@@ -30,6 +30,11 @@
   <script src="tools-dev.js" defer></script>
   <script src="tools-extra.js" defer></script>
   <script src="tools-trending.js" defer></script>
+  <script src="tools-files.js" defer></script>
+  <script src="tools-media.js" defer></script>
+  <script src="tools-security-social.js" defer></script>
+  <script src="tools-mega-suite.js" defer></script>
+  <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -52,39 +57,48 @@
       <nav class="rail-nav">
         <div class="rail-section-label">Workspace</div>
         <button class="rail-item active" data-nav="all" type="button">
-          <span class="rail-ico">⊞</span><span>All Tools</span><span class="rail-badge" id="cntAll">39</span>
+          <span class="rail-ico">⊞</span><span data-i18n="all">All Tools</span><span class="rail-badge" id="cntAll">39</span>
         </button>
         <button class="rail-item" data-nav="favorites" type="button">
-          <span class="rail-ico">★</span><span>Saved</span><span class="rail-badge" id="cntFav">0</span>
+          <span class="rail-ico">★</span><span data-i18n="saved">Saved</span><span class="rail-badge" id="cntFav">0</span>
         </button>
 
         <div class="rail-section-label">Tool Hubs</div>
-        <button class="rail-item" data-nav="data" type="button">
-          <span class="cat-dot dot-data"></span><span>Data &amp; Excel</span><span class="rail-badge" id="cntData">6</span>
+        <button class="rail-item" data-nav="images" type="button">
+          <span class="cat-dot dot-images"></span><span>Image Lab</span><span class="rail-badge" id="cntImages">101</span>
         </button>
         <button class="rail-item" data-nav="pdf" type="button">
-          <span class="cat-dot dot-pdf"></span><span>PDF Studio</span><span class="rail-badge" id="cntPdf">6</span>
+          <span class="cat-dot dot-pdf"></span><span>PDF Studio</span><span class="rail-badge" id="cntPdf">64</span>
         </button>
-        <button class="rail-item" data-nav="images" type="button">
-          <span class="cat-dot dot-images"></span><span>Image Lab</span><span class="rail-badge" id="cntImages">7</span>
-        </button>
-        <button class="rail-item" data-nav="text" type="button">
-          <span class="cat-dot dot-text"></span><span>Text &amp; Writing</span><span class="rail-badge" id="cntText">6</span>
+        <button class="rail-item" data-nav="data" type="button">
+          <span class="cat-dot dot-data"></span><span>Data &amp; Excel</span><span class="rail-badge" id="cntData">42</span>
         </button>
         <button class="rail-item" data-nav="dev" type="button">
           <span class="cat-dot dot-dev"></span><span>Developer</span><span class="rail-badge" id="cntDev">6</span>
         </button>
+        <button class="rail-item" data-nav="text" type="button">
+          <span class="cat-dot dot-text"></span><span>Text &amp; Writing</span><span class="rail-badge" id="cntText">6</span>
+        </button>
         <button class="rail-item" data-nav="design" type="button">
           <span class="cat-dot dot-design"></span><span>Design &amp; Color</span><span class="rail-badge" id="cntDesign">3</span>
         </button>
-        <button class="rail-item" data-nav="security" type="button">
-          <span class="cat-dot dot-security"></span><span>Security</span><span class="rail-badge" id="cntSecurity">2</span>
+        <button class="rail-item" data-nav="files" type="button">
+          <span class="cat-dot dot-files"></span><span>Files &amp; ZIP</span><span class="rail-badge" id="cntFiles">0</span>
+        </button>
+        <button class="rail-item" data-nav="utilities" type="button">
+          <span class="cat-dot dot-utilities"></span><span>Utilities</span><span class="rail-badge" id="cntUtilities">5</span>
         </button>
         <button class="rail-item" data-nav="business" type="button">
           <span class="cat-dot dot-business"></span><span>Business &amp; Calc</span><span class="rail-badge" id="cntBusiness">9</span>
         </button>
-        <button class="rail-item" data-nav="utilities" type="button">
-          <span class="cat-dot dot-utilities"></span><span>Everyday Utilities</span><span class="rail-badge" id="cntUtilities">5</span>
+        <button class="rail-item" data-nav="social" type="button">
+          <span class="cat-dot dot-social"></span><span>Social Media</span><span class="rail-badge" id="cntSocial">0</span>
+        </button>
+        <button class="rail-item" data-nav="security" type="button">
+          <span class="cat-dot dot-security"></span><span>Privacy &amp; Security</span><span class="rail-badge" id="cntSecurity">2</span>
+        </button>
+        <button class="rail-item" data-nav="media" type="button">
+          <span class="cat-dot dot-media"></span><span>Media &amp; Audio</span><span class="rail-badge" id="cntMedia">0</span>
         </button>
 
         <div class="rail-section-label">By Use Case</div>
@@ -109,7 +123,7 @@
 
       <div class="rail-footer">
         <a id="coffeeRailBtn" class="coffee-btn" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">
-          ☕ Buy me a coffee
+          ☕ <span data-i18n="coffee">Buy me a coffee</span>
         </a>
         <div class="privacy-card">
           <div class="privacy-row">
@@ -140,6 +154,18 @@
           <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark mode">
             <span id="themeIcon">🌙</span>
           </button>
+          <button id="settingsNavBtn" class="icon-btn" type="button" data-page="settings" aria-label="Settings" title="Settings">
+            ⚙️
+          </button>
+          <div class="lang-wrap">
+            <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Language">
+              🌐 <span id="langCode">EN</span> ▾
+            </button>
+            <div id="langMenu" class="lang-menu hidden" role="menu">
+              <div class="lang-menu-title">Language</div>
+              <div id="langList"></div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -150,16 +176,16 @@
         <main id="homeView" class="home-view">
           <section class="hero-compact">
             <div class="hero-copy">
-              <h1>Unmess your files in seconds.</h1>
-              <p><strong>238 free, ad-free browser tools</strong> for Excel/CSV, PDF, Images, Text, Dev, Security &amp; Business. Unlimited tasks, zero sign-ups, zero server uploads.</p>
+              <h1 data-i18n="hero">Unmess your files in seconds.</h1>
+              <p><strong id="heroCountText">380+ free, ad-free browser tools</strong> across 12 categories. Unlimited tasks, zero sign-ups, zero server uploads.</p>
             </div>
 
             <div id="smartDropZone" class="universal-drop" tabindex="0" role="button" aria-label="Drop any CSV, Excel, PDF, or Image file">
-              <input id="smartFileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.json,.pdf,.png,.jpg,.jpeg,.webp" multiple hidden />
+              <input id="smartFileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.json,.pdf,.png,.jpg,.jpeg,.webp,.zip,.mp3,.wav,.mp4" multiple hidden />
               <div class="ud-icon">📂</div>
               <div class="ud-text">
-                <strong>Drop any file here</strong>
-                <span>Auto-detects CSV, Excel, PDF, or Image &amp; pre-loads it straight into the tool</span>
+                <strong data-i18n="drop">Drop any file here</strong>
+                <span>Auto-detects CSV, Excel, PDF, Image, Audio, Video or ZIP &amp; pre-loads it straight into the tool</span>
               </div>
             </div>
           </section>

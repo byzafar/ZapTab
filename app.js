@@ -262,13 +262,26 @@
     { id: 'img-cb-check', category: 'images', catLabel: 'Images', icon: '👓', name: 'Color Blindness Check', desc: 'Verify accessibility of charts and UI graphics for color-blind readers.', keywords: 'color blindness check accessibility wcag image', mount: (r, c) => window.UnmessImagesStudio.mountEffects(r, c, 'colorblind') },
     { id: 'img-batch-edit', category: 'images', catLabel: 'Images', icon: '🪄', name: 'Rotate, Flip & Crop (Batch)', desc: 'Batch crop or rotate multiple photos cleanly in one workflow.', keywords: 'rotate flip crop batch images', mount: (r, c) => window.UnmessImagesAll.mountBatchTransform(r, c, 'ratio') },
 
-    // TEXT & WRITING (6)
+    // TEXT & WRITING (22)
     { id: 'text-count', category: 'text', catLabel: 'Text', icon: '📝', name: 'Word & Character Counter', desc: 'Count words, characters, reading time, and live limits for X, LinkedIn, and SEO meta descriptions.', keywords: 'word counter character counter reading time twitter linkedin limit', mount: (r, c) => window.UnmessText.mountWordCounter(r, c) },
     { id: 'text-case', category: 'text', catLabel: 'Text', icon: 'Aa', name: 'Case Converter', desc: 'Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case & kebab-case.', keywords: 'case converter uppercase lowercase title case camelcase snakecase', mount: (r, c) => window.UnmessText.mountCaseConv(r, c) },
     { id: 'text-lines', category: 'text', catLabel: 'Text', icon: '🧹', name: 'Clean, Dedupe & Sort Lines', desc: 'Remove duplicate lines, strip empty lines, trim extra spaces, and sort lists A–Z or Z–A.', keywords: 'remove duplicate lines sort list alphabetically remove blank lines text cleaner', mount: (r, c) => window.UnmessText.mountLineTools(r, c) },
     { id: 'text-diff', category: 'text', catLabel: 'Text', icon: '⚖️', name: 'Text Diff Checker', desc: 'Compare two pieces of text or code line-by-line to spot additions and removals instantly.', keywords: 'text diff compare text find differences code diff checker', mount: (r, c) => window.UnmessText.mountTextDiff(r, c) },
     { id: 'text-extract', category: 'text', catLabel: 'Text', icon: '🧲', name: 'Extract Emails, URLs & Numbers', desc: 'Pull every unique email address, link, or phone number out of messy notes or web text.', keywords: 'extract emails extract urls phone number extractor scrape text', mount: (r, c) => window.UnmessText.mountExtractor(r, c) },
     { id: 'text-md', category: 'text', catLabel: 'Text', icon: 'M↓', name: 'Markdown Live Editor', desc: 'Write Markdown with an instant formatted preview and 1-click HTML export.', keywords: 'markdown editor preview markdown to html converter', mount: (r, c) => window.UnmessText.mountMarkdown(r, c) },
+    { id: 'text-find-rep', category: 'text', catLabel: 'Text', icon: '🔎', name: 'Find & Replace (Regex)', desc: 'Search and replace across large text blocks using plain text or regular expressions.', keywords: 'find replace regex text search', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'findreplace') },
+    { id: 'text-line-nums', category: 'text', catLabel: 'Text', icon: '🔢', name: 'Line Numbers Tool', desc: 'Prepend clean sequential line numbers to lists, logs, or code snippets.', keywords: 'line numbers add numbers text lines', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'linenums') },
+    { id: 'text-whitespace', category: 'text', catLabel: 'Text', icon: '👁️', name: 'Whitespace Visualizer', desc: 'Reveal hidden spaces, tabs, and line breaks in pasted text.', keywords: 'whitespace visualizer invisible characters tabs spaces', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'whitespace') },
+    { id: 'text-slug', category: 'text', catLabel: 'Text', icon: '🔗', name: 'URL Slug Generator', desc: 'Turn article titles and headings into clean SEO-friendly URL slugs.', keywords: 'slug generator url seo friendly title', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'slug') },
+    { id: 'text-lorem', category: 'text', catLabel: 'Text', icon: '¶', name: 'Lorem Ipsum Generator', desc: 'Generate clean placeholder paragraphs for UI mockups and layouts.', keywords: 'lorem ipsum placeholder text generator', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'lorem') },
+    { id: 'text-html-md', category: 'text', catLabel: 'Text', icon: '⇄', name: 'HTML to Markdown', desc: 'Convert clean HTML snippets into readable Markdown syntax.', keywords: 'html to markdown converter', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'html2md') },
+    { id: 'text-md-toc', category: 'text', catLabel: 'Text', icon: '📑', name: 'Markdown TOC Generator', desc: 'Generate a clickable GitHub-style Table of Contents from Markdown headings.', keywords: 'markdown toc table of contents generator', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'mdtoc') },
+    { id: 'text-md-links', category: 'text', catLabel: 'Text', icon: '🧲', name: 'Markdown Link Extractor', desc: 'Extract every URL and link label from Markdown documents.', keywords: 'markdown link extractor urls', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'mdlinks') },
+    { id: 'text-dup-words', category: 'text', catLabel: 'Text', icon: '🔁', name: 'Duplicate Word Finder', desc: 'Spot overused or repeated words in essays, blogs, and reports.', keywords: 'duplicate word finder repeated words frequency', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'dupwords') },
+    { id: 'text-smart-quotes', category: 'text', catLabel: 'Text', icon: '❝', name: 'Smart Quotes to Straight', desc: 'Replace curly typographic quotes and em-dashes with clean ASCII characters.', keywords: 'smart quotes straight quotes ascii clean text', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'smartquotes') },
+    { id: 'text-strip-html', category: 'text', catLabel: 'Text', icon: '✂️', name: 'Strip HTML Tags', desc: 'Extract clean plain text from raw HTML markup.', keywords: 'strip html tags plain text cleaner', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'striphtml') },
+    { id: 'text-unicode', category: 'text', catLabel: 'Text', icon: '🔤', name: 'Unicode Character Inspector', desc: 'Inspect exact U+ code points for every character and emoji.', keywords: 'unicode inspector code point utf8 character', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'unicode') },
+    { id: 'text-reverse', category: 'text', catLabel: 'Text', icon: '↕️', name: 'Reverse Lines', desc: 'Flip the order of lines from bottom to top in 1 click.', keywords: 'reverse lines flip order list', mount: (r, c) => window.UnmessMega.mountTextSuite(r, c, 'reverse') },
 
     // DEVELOPER (6)
     { id: 'dev-b64', category: 'dev', catLabel: 'Developer', icon: '🔐', name: 'Base64 Encoder & Decoder', desc: 'Encode plain text to Base64 or decode Base64 strings cleanly with UTF-8 support.', keywords: 'base64 encode decode converter string', mount: (r, c) => window.UnmessDev.mountBase64(r, c) },
@@ -278,16 +291,85 @@
     { id: 'dev-uuid', category: 'dev', catLabel: 'Developer', icon: '🆔', name: 'Bulk UUID v4 Generator', desc: 'Generate 1 to 500 cryptographically random UUID v4 identifiers in 1 click.', keywords: 'uuid generator guid random id v4 bulk', mount: (r, c) => window.UnmessDev.mountUuid(r, c) },
     { id: 'dev-ts', category: 'dev', catLabel: 'Developer', icon: '⏱️', name: 'Unix Timestamp Converter', desc: 'Convert epoch seconds/milliseconds to local, UTC, and ISO-8601 dates and back.', keywords: 'unix timestamp converter epoch time iso date', mount: (r, c) => window.UnmessDev.mountTimestamp(r, c) },
 
-    // DESIGN & COLOR (3)
+    // DESIGN & COLOR (11)
     { id: 'des-color', category: 'design', catLabel: 'Design', icon: '🎨', name: 'Color Picker & Converter', desc: 'Pick any color and convert cleanly between HEX, RGB, HSL, and CSS variables.', keywords: 'color picker hex to rgb hsl css color converter', mount: (r, c) => window.UnmessExtra.mountColorPicker(r, c) },
     { id: 'des-grad', category: 'design', catLabel: 'Design', icon: '🌈', name: 'CSS Gradient Generator', desc: 'Build smooth linear gradients with angle control and 1-click CSS copy.', keywords: 'css gradient generator linear gradient background maker', mount: (r, c) => window.UnmessExtra.mountGradient(r, c) },
     { id: 'des-contrast', category: 'design', catLabel: 'Design', icon: '◐', name: 'WCAG Contrast Checker', desc: 'Check text-to-background accessibility ratios for WCAG AA and AAA compliance.', keywords: 'contrast checker wcag accessibility color ratio aa aaa', mount: (r, c) => window.UnmessExtra.mountContrast(r, c) },
+    { id: 'des-shadow', category: 'design', catLabel: 'Design', icon: '☁️', name: 'CSS Box Shadow Generator', desc: 'Design soft layered CSS box-shadows with live preview and 1-click copy.', keywords: 'box shadow generator css shadow ui', mount: (r, c) => window.UnmessMega.mountDesignSuite(r, c, 'shadow') },
+    { id: 'des-radius', category: 'design', catLabel: 'Design', icon: '▢', name: 'Border Radius Generator', desc: 'Tune corner rounding visually and copy clean border-radius CSS.', keywords: 'border radius generator css rounded corners', mount: (r, c) => window.UnmessMega.mountDesignSuite(r, c, 'radius') },
+    { id: 'des-glass', category: 'design', catLabel: 'Design', icon: '🪟', name: 'Glassmorphism CSS Generator', desc: 'Build frosted-glass cards with backdrop-filter blur and transparency.', keywords: 'glassmorphism generator frosted glass css', mount: (r, c) => window.UnmessMega.mountDesignSuite(r, c, 'glass') },
+    { id: 'des-neu', category: 'design', catLabel: 'Design', icon: '🔘', name: 'Neumorphism CSS Generator', desc: 'Generate soft extruded UI surfaces with dual light/dark shadows.', keywords: 'neumorphism generator soft ui css', mount: (r, c) => window.UnmessMega.mountDesignSuite(r, c, 'neu') },
+    { id: 'des-brutal', category: 'design', catLabel: 'Design', icon: '🧱', name: 'Neo-Brutalism Card Generator', desc: 'Create bold thick-bordered cards with crisp offset hard shadows.', keywords: 'neo brutalism css card generator bold', mount: (r, c) => window.UnmessMega.mountDesignSuite(r, c, 'brutal') },
+    { id: 'des-pxrem', category: 'design', catLabel: 'Design', icon: '📏', name: 'px ⇄ rem / em Converter', desc: 'Convert pixels to rem, em, and print points for responsive CSS.', keywords: 'px to rem em converter css font size', mount: (r, c) => window.UnmessMega.mountDesignSuite(r, c, 'pxrem') },
+    { id: 'des-aspect', category: 'design', catLabel: 'Design', icon: '📐', name: 'Aspect Ratio & DPI Calculator', desc: 'Calculate simplified aspect ratios and 300-DPI print dimensions.', keywords: 'aspect ratio calculator dpi print size pixels', mount: (r, c) => window.UnmessMega.mountDesignSuite(r, c, 'aspect') },
+    { id: 'des-svg-opt', category: 'design', catLabel: 'Design', icon: '✨', name: 'SVG Viewer & Optimizer', desc: 'Preview SVG markup live and minify whitespace in 1 click.', keywords: 'svg viewer optimizer minify vector', mount: (r, c) => window.UnmessMega.mountDesignSuite(r, c, 'svgview') },
 
-    // SECURITY & PRIVACY (2)
+    // FILES & ZIP (11)
+    { id: 'file-inspect', category: 'files', catLabel: 'Files', icon: '🗂️', name: 'File Inspector', desc: 'Inspect magic-byte file type, size, MIME type, SHA-256 hash, and hex header.', keywords: 'file inspector magic bytes metadata hash hex', mount: (r, c) => window.UnmessFiles.mountInspector(r, c, 'inspect') },
+    { id: 'file-zip-extract', category: 'files', catLabel: 'Files', icon: '📂', name: 'ZIP Extractor & Browser', desc: 'Browse inside .ZIP archives and extract individual files locally.', keywords: 'zip extractor unzip archive browser', mount: (r, c) => window.UnmessFiles.mountZipBrowser(r, c) },
+    { id: 'file-zip-create', category: 'files', catLabel: 'Files', icon: '📦', name: 'ZIP Creator', desc: 'Bundle multiple files into a downloadable .ZIP archive in your browser.', keywords: 'zip creator compress archive bundle files', mount: (r, c) => window.UnmessFiles.mountZipBatch(r, c, 'zip') },
+    { id: 'file-type-detect', category: 'files', catLabel: 'Files', icon: '🔬', name: 'File Type Detector', desc: 'Identify a file by its binary magic signature, not just its extension.', keywords: 'file type detector magic bytes signature', mount: (r, c) => window.UnmessFiles.mountInspector(r, c, 'type') },
+    { id: 'file-size-analyze', category: 'files', catLabel: 'Files', icon: '📊', name: 'File Size Analyzer', desc: 'Drop a batch of files to rank them by size and spot storage hogs.', keywords: 'file size analyzer largest files folder', mount: (r, c) => window.UnmessFiles.mountMultiFiles(r, c, 'size') },
+    { id: 'file-batch-rename', category: 'files', catLabel: 'Files', icon: '✏️', name: 'Batch Rename & ZIP', desc: 'Rename dozens of files sequentially with a custom prefix and download as ZIP.', keywords: 'batch rename files prefix zip', mount: (r, c) => window.UnmessFiles.mountZipBatch(r, c, 'rename') },
+    { id: 'file-dupes', category: 'files', catLabel: 'Files', icon: '🔁', name: 'Duplicate File Finder', desc: 'Find byte-identical duplicate files using local SHA-256 hashing.', keywords: 'duplicate file finder sha256 identical files', mount: (r, c) => window.UnmessFiles.mountMultiFiles(r, c, 'dupes') },
+    { id: 'file-compare', category: 'files', catLabel: 'Files', icon: '⚖️', name: 'Byte-for-Byte File Compare', desc: 'Verify whether two files are 100% identical down to the last byte.', keywords: 'file compare diff sha256 identical', mount: (r, c) => window.UnmessFiles.mountMultiFiles(r, c, 'compare') },
+    { id: 'file-folder', category: 'files', catLabel: 'Files', icon: '📁', name: 'Folder & Extension Overview', desc: 'Count files by extension across a dropped batch of files.', keywords: 'folder overview extension count', mount: (r, c) => window.UnmessFiles.mountMultiFiles(r, c, 'folder') },
+    { id: 'file-hex', category: 'files', catLabel: 'Files', icon: '🔢', name: 'Hex & ASCII Viewer', desc: 'Inspect raw bytes of any file in hex and ASCII side-by-side.', keywords: 'hex viewer ascii binary inspector', mount: (r, c) => window.UnmessFiles.mountInspector(r, c, 'hex') },
+    { id: 'file-mime', category: 'files', catLabel: 'Files', icon: '🏷️', name: 'MIME Type Lookup', desc: 'Search standard MIME types for file extensions and vice versa.', keywords: 'mime type lookup content type extension', mount: (r, c) => window.UnmessFiles.mountMimeLookup(r) },
+
+    // PRIVACY & SECURITY (12)
     { id: 'sec-pass', category: 'security', catLabel: 'Security', icon: '🔑', name: 'Strong Password Generator', desc: 'Generate cryptographically secure random passwords locally using Web Crypto API.', keywords: 'password generator strong random password secure', mount: (r, c) => window.UnmessExtra.mountPassword(r, c) },
     { id: 'sec-hash', category: 'security', catLabel: 'Security', icon: '#️⃣', name: 'SHA-256 / SHA-512 Hash Generator', desc: 'Compute SHA-256, SHA-512, and SHA-1 cryptographic digests directly in your browser.', keywords: 'hash generator sha256 sha512 sha1 checksum crypto', mount: (r, c) => window.UnmessExtra.mountHash(r, c) },
+    { id: 'sec-passphrase', category: 'security', catLabel: 'Security', icon: '🗣️', name: 'Passphrase Generator', desc: 'Create memorable multi-word passphrases using Web Crypto randomness.', keywords: 'passphrase generator diceware words password', mount: (r, c) => window.UnmessSecSocial.mountRandomSec(r, c, 'passphrase') },
+    { id: 'sec-rand-str', category: 'security', catLabel: 'Security', icon: '🔤', name: 'Random String & Secret Key Gen', desc: 'Generate 256-bit random strings, hex keys, and Base64 tokens.', keywords: 'random string secret key 256 bit token generator', mount: (r, c) => window.UnmessSecSocial.mountRandomSec(r, c, 'secret') },
+    { id: 'sec-rand-hex', category: 'security', catLabel: 'Security', icon: '0x', name: 'Random Hex Generator', desc: 'Generate cryptographically random hexadecimal strings.', keywords: 'random hex generator bytes', mount: (r, c) => window.UnmessSecSocial.mountRandomSec(r, c, 'hex') },
+    { id: 'sec-pin', category: 'security', catLabel: 'Security', icon: '🔢', name: 'PIN Generator', desc: 'Generate random 6-digit numeric PINs locally.', keywords: 'pin generator random digits', mount: (r, c) => window.UnmessSecSocial.mountRandomSec(r, c, 'pin') },
+    { id: 'sec-enc-file', category: 'security', catLabel: 'Security', icon: '🔐', name: 'Encrypt File (AES-256-GCM)', desc: 'Lock any file with a password into an encrypted .enc file using Web Crypto.', keywords: 'encrypt file aes 256 gcm password lock', mount: (r, c) => window.UnmessSecSocial.mountAesFile(r, c, 'encrypt') },
+    { id: 'sec-dec-file', category: 'security', catLabel: 'Security', icon: '🔓', name: 'Decrypt File (.enc)', desc: 'Unlock .enc files encrypted with UnmessKit Encrypt File.', keywords: 'decrypt file aes 256 enc unlock', mount: (r, c) => window.UnmessSecSocial.mountAesFile(r, c, 'decrypt') },
+    { id: 'sec-enc-text', category: 'security', catLabel: 'Security', icon: '🔒', name: 'Encrypt Text (AES-GCM)', desc: 'Turn sensitive notes into password-protected encrypted Base64 text.', keywords: 'encrypt text aes gcm secret note', mount: (r, c) => window.UnmessSecSocial.mountAesText(r, c, 'encrypt') },
+    { id: 'sec-dec-text', category: 'security', catLabel: 'Security', icon: '🔓', name: 'Decrypt Text (AES-GCM)', desc: 'Decrypt password-protected Base64 messages locally.', keywords: 'decrypt text aes gcm secret', mount: (r, c) => window.UnmessSecSocial.mountAesText(r, c, 'decrypt') },
+    { id: 'sec-url-clean', category: 'security', catLabel: 'Security', icon: '🧹', name: 'URL Tracking Cleaner', desc: 'Strip utm_*, fbclid, gclid, and tracking parameters from shared links.', keywords: 'url cleaner remove utm fbclid gclid tracking', mount: (r, c) => window.UnmessSecSocial.mountUrlCleaner(r, c) },
+    { id: 'sec-keypair', category: 'security', catLabel: 'Security', icon: '🗝️', name: 'ECDSA Key Pair Generator', desc: 'Generate public/private ECDSA P-256 JWK key pairs in your browser.', keywords: 'key pair generator ecdsa jwk public private', mount: (r, c) => window.UnmessSecSocial.mountKeyPairGen(r, c) },
+    { id: 'sec-redact-txt', category: 'security', catLabel: 'Security', icon: '⬛', name: 'Text Redactor', desc: 'Automatically redact emails and phone numbers from text before sharing.', keywords: 'text redactor hide email phone privacy', mount: (r, c) => window.UnmessSecSocial.mountTextRedactor(r, c) },
 
-    // BUSINESS & CALCULATORS (9)
+    // SOCIAL MEDIA (15)
+    { id: 'soc-ig-post', category: 'social', catLabel: 'Social', icon: '📸', name: 'Instagram Post (1080×1080)', desc: 'Fit and crop any photo cleanly into a square 1080×1080 Instagram post.', keywords: 'instagram post 1080x1080 square social image', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 1080, 1080, 'Instagram Post') },
+    { id: 'soc-ig-story', category: 'social', catLabel: 'Social', icon: '📱', name: 'Instagram Story / Reel (1080×1920)', desc: 'Resize photos to 9:16 vertical 1080×1920 for Stories and Reels covers.', keywords: 'instagram story reels 1080x1920 vertical', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 1080, 1920, 'Instagram Story') },
+    { id: 'soc-x-post', category: 'social', catLabel: 'Social', icon: '🐦', name: 'X / Twitter Post (1600×900)', desc: 'Create crisp 16:9 in-feed images for X / Twitter.', keywords: 'twitter x post 1600x900 social image', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 1600, 900, 'X / Twitter Post') },
+    { id: 'soc-x-header', category: 'social', catLabel: 'Social', icon: '🖼️', name: 'X / Twitter Header (1500×500)', desc: 'Build a clean 1500×500 profile banner for X / Twitter.', keywords: 'twitter x header banner 1500x500', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 1500, 500, 'X / Twitter Header') },
+    { id: 'soc-li-post', category: 'social', catLabel: 'Social', icon: '💼', name: 'LinkedIn Post (1200×627)', desc: 'Resize visuals for LinkedIn feed posts and article covers.', keywords: 'linkedin post 1200x627 social image', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 1200, 627, 'LinkedIn Post') },
+    { id: 'soc-li-banner', category: 'social', catLabel: 'Social', icon: '🏢', name: 'LinkedIn Banner (1584×396)', desc: 'Create crisp 1584×396 LinkedIn profile background banners.', keywords: 'linkedin banner 1584x396 cover', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 1584, 396, 'LinkedIn Banner') },
+    { id: 'soc-yt-thumb', category: 'social', catLabel: 'Social', icon: '▶️', name: 'YouTube Thumbnail (1280×720)', desc: 'Frame sharp 1280×720 HD YouTube video thumbnails.', keywords: 'youtube thumbnail 1280x720 hd', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 1280, 720, 'YouTube Thumbnail') },
+    { id: 'soc-yt-banner', category: 'social', catLabel: 'Social', icon: '📺', name: 'YouTube Banner (2560×1440)', desc: 'Export high-res 2560×1440 YouTube channel art.', keywords: 'youtube banner channel art 2560x1440', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 2560, 1440, 'YouTube Banner') },
+    { id: 'soc-og-img', category: 'social', catLabel: 'Social', icon: '🌐', name: 'Open Graph Image (1200×630)', desc: 'Create 1200×630 link-preview images for websites and blogs.', keywords: 'open graph og image 1200x630 blog preview', mount: (r, c) => window.UnmessSecSocial.mountSocialImage(r, c, 1200, 630, 'Open Graph Image') },
+    { id: 'soc-caption', category: 'social', catLabel: 'Social', icon: '💬', name: 'Caption & Line Break Formatter', desc: 'Preserve clean blank lines in Instagram and LinkedIn captions.', keywords: 'caption formatter instagram line breaks', mount: (r, c) => window.UnmessSecSocial.mountSocialText(r, c, 'caption') },
+    { id: 'soc-hashtag', category: 'social', catLabel: 'Social', icon: '#️⃣', name: 'Hashtag Formatter', desc: 'Turn comma-separated topics into clean #CamelCase hashtags.', keywords: 'hashtag formatter camelcase instagram', mount: (r, c) => window.UnmessSecSocial.mountSocialText(r, c, 'hashtag') },
+    { id: 'soc-thread', category: 'social', catLabel: 'Social', icon: '🧵', name: 'Thread Splitter (X / Threads)', desc: 'Split long posts into numbered 280-character thread chunks.', keywords: 'thread splitter twitter x threads 280', mount: (r, c) => window.UnmessSecSocial.mountSocialText(r, c, 'thread') },
+    { id: 'soc-utm', category: 'social', catLabel: 'Social', icon: '📣', name: 'UTM Link Builder', desc: 'Build clean campaign tracking URLs with utm_source, medium & campaign.', keywords: 'utm link builder campaign url marketing', mount: (r, c) => window.UnmessSecSocial.mountSocialText(r, c, 'utm') },
+    { id: 'soc-fancy', category: 'social', catLabel: 'Social', icon: '✨', name: 'Fancy / Bold / Italic Text Gen', desc: 'Generate Unicode Bold, Italic, and Small Caps text for bios and posts.', keywords: 'fancy text bold italic unicode bio', mount: (r, c) => window.UnmessSecSocial.mountSocialText(r, c, 'fancy') },
+
+    // MEDIA & AUDIO (20)
+    { id: 'med-audio-insp', category: 'media', catLabel: 'Media', icon: '🎧', name: 'Audio Inspector & Waveform', desc: 'Inspect audio duration, sample rate, channels, and render a Canvas waveform.', keywords: 'audio inspector waveform duration sample rate', mount: (r, c) => window.UnmessMedia.mountAudioInspector(r, c, 'wave') },
+    { id: 'med-audio-trim', category: 'media', catLabel: 'Media', icon: '✂️', name: 'Audio Trimmer (WAV)', desc: 'Cut a section of audio by start/end seconds and export as WAV.', keywords: 'audio trimmer cut audio wav', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'trim') },
+    { id: 'med-audio-vol', category: 'media', catLabel: 'Media', icon: '🔊', name: 'Change Audio Volume', desc: 'Boost quiet audio or lower loud clips and export as WAV.', keywords: 'change audio volume louder quieter wav', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'vol') },
+    { id: 'med-audio-fade', category: 'media', catLabel: 'Media', icon: '📉', name: 'Audio Fade In / Out', desc: 'Apply smooth fade-in and fade-out ramps to audio clips.', keywords: 'audio fade in out smooth', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'fade') },
+    { id: 'med-audio-rev', category: 'media', catLabel: 'Media', icon: '⏪', name: 'Reverse Audio', desc: 'Play and export any audio recording backwards as WAV.', keywords: 'reverse audio backwards wav', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'rev') },
+    { id: 'med-audio-norm', category: 'media', catLabel: 'Media', icon: '🎚️', name: 'Normalize Audio', desc: 'Raise audio peak level cleanly to 0 dBFS without clipping.', keywords: 'normalize audio peak volume', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'norm') },
+    { id: 'med-audio-mono', category: 'media', catLabel: 'Media', icon: '🔈', name: 'Stereo to Mono Converter', desc: 'Downmix stereo audio into a clean single-channel mono WAV.', keywords: 'stereo to mono audio converter', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'mono') },
+    { id: 'med-audio-speed', category: 'media', catLabel: 'Media', icon: '⏩', name: 'Change Audio Speed', desc: 'Speed up or slow down audio playback and export WAV.', keywords: 'audio speed tempo faster slower', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'speed') },
+    { id: 'med-audio-wav', category: 'media', catLabel: 'Media', icon: '🎵', name: 'Audio to WAV Converter', desc: 'Convert MP3, M4A, Ogg, or WebM audio into uncompressed PCM WAV.', keywords: 'audio to wav mp3 m4a converter', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'wav') },
+    { id: 'med-vid-extract-aud', category: 'media', catLabel: 'Media', icon: '🎶', name: 'Extract Audio from Video', desc: 'Pull the soundtrack from any MP4/WebM video and save as WAV.', keywords: 'extract audio from video mp4 to wav', mount: (r, c) => window.UnmessMedia.mountAudioProcessor(r, c, 'extract') },
+    { id: 'med-vid-frames', category: 'media', catLabel: 'Media', icon: '🎞️', name: 'Video Frame Extractor', desc: 'Scrub any video and capture crisp full-resolution PNG frames.', keywords: 'video frame extractor screenshot png', mount: (r, c) => window.UnmessMedia.mountVideoFrames(r, c, 'frame') },
+    { id: 'med-vid-meta', category: 'media', catLabel: 'Media', icon: '🎬', name: 'Video Metadata Inspector', desc: 'Inspect video resolution and duration locally without uploading.', keywords: 'video metadata resolution duration', mount: (r, c) => window.UnmessMedia.mountVideoFrames(r, c, 'meta') },
+    { id: 'med-rec-screen', category: 'media', catLabel: 'Media', icon: '🖥️', name: 'Screen Recorder', desc: 'Record your screen, window, or browser tab privately as WebM.', keywords: 'screen recorder capture video webm', mount: (r, c) => window.UnmessMedia.mountRecorder(r, c, 'screen') },
+    { id: 'med-rec-webcam', category: 'media', catLabel: 'Media', icon: '📹', name: 'Webcam Recorder', desc: 'Record video from your camera and microphone directly to WebM.', keywords: 'webcam recorder camera video', mount: (r, c) => window.UnmessMedia.mountRecorder(r, c, 'webcam') },
+    { id: 'med-rec-voice', category: 'media', catLabel: 'Media', icon: '🎙️', name: 'Voice Recorder', desc: 'Record clean microphone voice memos locally in your browser.', keywords: 'voice recorder microphone audio', mount: (r, c) => window.UnmessMedia.mountRecorder(r, c, 'voice') },
+    { id: 'med-tone', category: 'media', catLabel: 'Media', icon: '〰️', name: 'Tone Generator (Hz)', desc: 'Generate pure sine wave audio tones at any frequency (20–20,000 Hz).', keywords: 'tone generator frequency hz audio test', mount: (r, c) => window.UnmessMedia.mountSynth(r, c, 'tone') },
+    { id: 'med-noise', category: 'media', catLabel: 'Media', icon: '🌊', name: 'White Noise Generator', desc: 'Play continuous white noise for focus, sleep, or acoustic masking.', keywords: 'white noise generator focus sleep', mount: (r, c) => window.UnmessMedia.mountSynth(r, c, 'noise') },
+    { id: 'med-sweep', category: 'media', catLabel: 'Media', icon: '📈', name: 'Frequency Sweep Generator', desc: 'Test speakers and headphones with a smooth rising frequency sweep.', keywords: 'frequency sweep speaker test audio', mount: (r, c) => window.UnmessMedia.mountSynth(r, c, 'sweep') },
+    { id: 'med-metronome', category: 'media', catLabel: 'Media', icon: '⏱️', name: 'Metronome (30–260 BPM)', desc: 'Accurate Web Audio metronome click track from 30 to 260 BPM.', keywords: 'metronome bpm rhythm music', mount: (r, c) => window.UnmessMedia.mountSynth(r, c, 'metro') },
+
+    // BUSINESS & CALCULATORS (16)
     { id: 'biz-invoice', category: 'business', catLabel: 'Business', icon: '🧾', name: 'Free Invoice Generator', desc: 'Create clean, printable PDF invoices with INR ₹ / USD $ / EUR € and automatic GST/Tax calculation.', keywords: 'invoice generator free pdf bill maker gst tax receipt', mount: (r, c) => window.UnmessExtra.mountInvoice(r, c) },
     { id: 'biz-margin', category: 'business', catLabel: 'Business', icon: '📈', name: 'Profit Margin & Markup Calculator', desc: 'Calculate net profit, gross margin %, markup %, and ROI instantly.', keywords: 'profit margin calculator markup roi pricing business', mount: (r, c) => window.UnmessExtra.mountMarginCalc(r, c) },
     { id: 'biz-gst-emi', category: 'business', catLabel: 'Business', icon: '🧮', name: 'GST & Loan EMI Calculator', desc: 'Add or remove GST/tax and calculate monthly loan EMIs with total interest breakdown.', keywords: 'gst calculator emi calculator loan interest tax india', mount: (r, c) => window.UnmessExtra.mountGstEmi(r, c) },
@@ -297,13 +379,30 @@
     { id: 'biz-age', category: 'business', catLabel: 'Business', icon: '🎂', name: 'Age & Date Difference Calculator', desc: 'Calculate exact age in years, months, days, and next birthday or exam eligibility.', keywords: 'age calculator date difference birthday countdown exam eligibility', mount: (r, c) => window.UnmessTrending.mountAgeCalc(r, c) },
     { id: 'biz-bmi', category: 'business', catLabel: 'Business', icon: '⚖️', name: 'BMI & Daily Calorie (BMR) Calc', desc: 'Check Body Mass Index category plus resting BMR and daily maintenance calories.', keywords: 'bmi calculator bmr calorie calculator health weight height', mount: (r, c) => window.UnmessTrending.mountBmi(r, c) },
     { id: 'biz-percent', category: 'business', catLabel: 'Business', icon: '💯', name: 'Percentage & Discount Calculator', desc: 'Quickly find X% of Y and final sale prices after shopping discounts.', keywords: 'percentage calculator discount calculator sale price math', mount: (r, c) => window.UnmessTrending.mountPercentage(r, c) },
+    { id: 'biz-breakeven', category: 'business', catLabel: 'Business', icon: '⚖️', name: 'Break-Even Calculator', desc: 'Find exact units and revenue required to cover fixed and variable costs.', keywords: 'break even calculator units revenue business', mount: (r, c) => window.UnmessMega.mountBizSuite(r, c, 'breakeven') },
+    { id: 'biz-roi', category: 'business', catLabel: 'Business', icon: '💰', name: 'ROI Calculator', desc: 'Calculate Return on Investment % and net gain.', keywords: 'roi calculator return on investment', mount: (r, c) => window.UnmessMega.mountBizSuite(r, c, 'roi') },
+    { id: 'biz-roas', category: 'business', catLabel: 'Business', icon: '📣', name: 'ROAS / CPC Ad Calculator', desc: 'Compute Return on Ad Spend, Cost Per Click, and net ad profit.', keywords: 'roas cpc ctr cpm ad spend calculator marketing', mount: (r, c) => window.UnmessMega.mountBizSuite(r, c, 'roas') },
+    { id: 'biz-hourly', category: 'business', catLabel: 'Business', icon: '💵', name: 'Hourly ↔ Annual Salary', desc: 'Convert hourly freelance/contract rates into weekly, monthly, and annual pay.', keywords: 'hourly annual salary converter freelance rate', mount: (r, c) => window.UnmessMega.mountBizSuite(r, c, 'hourly') },
+    { id: 'biz-commission', category: 'business', catLabel: 'Business', icon: '🤝', name: 'Sales Commission Calculator', desc: 'Compute sales commission plus base pay from total deal volume.', keywords: 'commission calculator sales earnings', mount: (r, c) => window.UnmessMega.mountBizSuite(r, c, 'commission') },
+    { id: 'biz-simpleint', category: 'business', catLabel: 'Business', icon: '🏛️', name: 'Simple Interest Calculator', desc: 'Calculate simple interest without compounding.', keywords: 'simple interest calculator loan', mount: (r, c) => window.UnmessMega.mountBizSuite(r, c, 'simpleint') },
+    { id: 'biz-barcode', category: 'business', catLabel: 'Business', icon: '🏷️', name: 'Barcode Generator', desc: 'Generate downloadable PNG barcodes for SKUs, inventory, and labels.', keywords: 'barcode generator sku inventory label png', mount: (r, c) => window.UnmessMega.mountBizSuite(r, c, 'barcode') },
 
-    // EVERYDAY UTILITIES (5)
+    // EVERYDAY UTILITIES (13)
     { id: 'util-qr', category: 'utilities', catLabel: 'Utilities', icon: '📱', name: 'QR Code Generator (URL / UPI / Wi-Fi)', desc: 'Generate crisp downloadable PNG QR codes for websites, India UPI payments, and Wi-Fi.', keywords: 'qr code generator upi qr code wifi qr maker free png', mount: (r, c) => window.UnmessTrending.mountQrGen(r, c) },
-    { id: 'util-unit', category: 'utilities', catLabel: 'Utilities', icon: '📏', name: 'All-in-One Unit Converter', desc: 'Convert Length, Weight, Temperature (°C/°F), and Data Storage (KB/MB/GB/TB) instantly.', keywords: 'unit converter length weight temperature mb to gb cm to feet', mount: (r, c) => window.UnmessTrending.mountUnitConv(r, c) },
+    { id: 'util-unit', category: 'utilities', catLabel: 'Utilities', icon: '📏', name: 'All-in-One Unit Converter', desc: 'Convert Length, Weight, Temperature (°C/°F), Pressure, Area, and Data Storage.', keywords: 'unit converter length weight temperature pressure area mb to gb', mount: (r, c) => window.UnmessTrending.mountUnitConv(r, c) },
     { id: 'util-wa', category: 'utilities', catLabel: 'Utilities', icon: '💬', name: 'WhatsApp Link Generator', desc: 'Create click-to-chat wa.me links with a pre-filled message for your bio or website.', keywords: 'whatsapp link generator wa.me click to chat direct message link', mount: (r, c) => window.UnmessTrending.mountWhatsappLink(r, c) },
     { id: 'util-typing', category: 'utilities', catLabel: 'Utilities', icon: '⌨️', name: 'Typing Speed Test (WPM)', desc: 'Test your live Words Per Minute (WPM) and accuracy with a 60-second typing challenge.', keywords: 'typing speed test wpm test typing accuracy ssc cpct practice', mount: (r, c) => window.UnmessTrending.mountTypingTest(r, c) },
-    { id: 'util-pomodoro', category: 'utilities', catLabel: 'Utilities', icon: '🍅', name: 'Pomodoro Focus Timer', desc: 'Clean 25/5/15-minute deep work timer right in your browser tab.', keywords: 'pomodoro timer focus timer study clock 25 minute countdown', mount: (r, c) => window.UnmessTrending.mountPomodoro(r, c) }
+    { id: 'util-pomodoro', category: 'utilities', catLabel: 'Utilities', icon: '🍅', name: 'Pomodoro Focus Timer', desc: 'Clean 25/5/15-minute deep work timer right in your browser tab.', keywords: 'pomodoro timer focus timer study clock 25 minute countdown', mount: (r, c) => window.UnmessTrending.mountPomodoro(r, c) },
+    { id: 'util-sci', category: 'utilities', catLabel: 'Utilities', icon: '🧮', name: 'Scientific Calculator Pro', desc: 'Evaluate trigonometric, logarithmic, power, and root math expressions.', keywords: 'scientific calculator sin cos sqrt pow math', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'scientific') },
+    { id: 'util-baseconv', category: 'utilities', catLabel: 'Utilities', icon: '01', name: 'Number Base Converter (Bin/Oct/Hex)', desc: 'Convert numbers instantly between Binary, Octal, Decimal, and Hexadecimal.', keywords: 'number base converter binary octal decimal hex', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'baseconv') },
+    { id: 'util-roman', category: 'utilities', catLabel: 'Utilities', icon: 'Ⅻ', name: 'Roman Numeral Converter', desc: 'Convert any integer into classic Roman numerals.', keywords: 'roman numeral converter numbers', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'roman') },
+    { id: 'util-numwords', category: 'utilities', catLabel: 'Utilities', icon: '✍️', name: 'Amount in Words (Cheque Writer)', desc: 'Write out numbers in English words for cheques and invoices.', keywords: 'number to words amount in words cheque writer', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'numwords') },
+    { id: 'util-stopwatch', category: 'utilities', catLabel: 'Utilities', icon: '⏱️', name: 'Stopwatch Timer', desc: 'Precise tenths-of-a-second stopwatch right in your browser.', keywords: 'stopwatch timer lap clock', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'stopwatch') },
+    { id: 'util-countdown', category: 'utilities', catLabel: 'Utilities', icon: '⏳', name: 'Countdown Timer', desc: 'Custom seconds countdown timer with completion alert.', keywords: 'countdown timer alarm clock', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'countdown') },
+    { id: 'util-picker', category: 'utilities', catLabel: 'Utilities', icon: '🎯', name: 'Random Picker & Winner Draw', desc: 'Pick a random winner or item fairly from any pasted list.', keywords: 'random picker raffle winner draw', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'picker') },
+    { id: 'util-dice', category: 'utilities', catLabel: 'Utilities', icon: '🎲', name: 'Dice Roller & Coin Flip', desc: 'Roll a 6-sided die and flip a fair coin in 1 click.', keywords: 'dice roller coin flip random', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'dice') },
+    { id: 'util-worldclock', category: 'utilities', catLabel: 'Utilities', icon: '🌍', name: 'World Clock (UTC / IST / EST / JST)', desc: 'View live current time across major global time zones.', keywords: 'world clock time zone utc ist est london tokyo', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'worldclock') },
+    { id: 'util-prime', category: 'utilities', catLabel: 'Utilities', icon: '#️⃣', name: 'Prime Number Checker', desc: 'Check whether any integer is prime and compute square & square root.', keywords: 'prime number checker math', mount: (r, c) => window.UnmessMega.mountUtilitiesSuite(r, c, 'prime') }
   ];
 
   // ==================== STATIC PAGES (ABOUT / PRIVACY / TERMS) ====================
@@ -346,6 +445,43 @@
         <p>Because all processing happens locally on your device, you retain 100% ownership and responsibility for the files you process and export. Always keep backups of critical original documents.</p>
         <h2>3. No Warranty</h2>
         <p>UnmessKit is provided "as is" without warranties of any kind. While we test every tool carefully, please verify exported financial spreadsheets, invoices, and legal PDFs before official submission.</p>`
+    },
+    settings: {
+      title: 'Settings',
+      html: `
+        <h1>⚙️ Settings</h1>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <h3>Theme</h3>
+            <p>Light is the default. Dark keeps the same crisp borders and colors. System follows your device.</p>
+          </div>
+          <div class="theme-choice-grid">
+            <button class="theme-choice-btn" data-set-theme="light" type="button">☀️ Light</button>
+            <button class="theme-choice-btn" data-set-theme="dark" type="button">🌙 Dark</button>
+            <button class="theme-choice-btn" data-set-theme="system" type="button">💻 System</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <h3>Recently Used Tools</h3>
+            <p>The list of tools you opened recently in the left sidebar.</p>
+          </div>
+          <button id="setClearRecents" class="btn btn-secondary btn-sm" type="button">🗑️ Clear tool history</button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <h3>Local Data</h3>
+            <p id="setStorageInfo">Stored locally in your browser (favorites, history, theme, language).</p>
+          </div>
+          <button id="setEraseAll" class="btn btn-secondary btn-sm" style="color:#b91c1c;border-color:#fca5a5;" type="button">⚠️ Erase all local data</button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <h3>Support UnmessKit</h3>
+            <p>UnmessKit is free, with no accounts and zero uploads. If it saves you time, you can buy me a coffee.</p>
+          </div>
+          <a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+        </div>`
     }
   };
 
@@ -446,7 +582,9 @@
 
   function updateCounts() {
     document.getElementById('cntAll').textContent = String(TOOLS.length);
-    ['data', 'pdf', 'images', 'text', 'dev', 'design', 'security', 'business', 'utilities'].forEach((c) => {
+    const heroCnt = document.getElementById('heroCountText');
+    if (heroCnt) heroCnt.textContent = `${TOOLS.length} free, ad-free browser tools`;
+    ['images', 'pdf', 'data', 'dev', 'text', 'design', 'files', 'utilities', 'business', 'social', 'security', 'media'].forEach((c) => {
       const el = document.getElementById(`cnt${c.charAt(0).toUpperCase() + c.slice(1)}`);
       if (el) el.textContent = String(TOOLS.filter((t) => t.category === c).length);
     });
@@ -470,7 +608,8 @@
   const CAT_NAMES = {
     all: 'All Tools', favorites: 'Saved Tools', data: 'Data & Excel', pdf: 'PDF Studio',
     images: 'Image Lab', text: 'Text & Writing', dev: 'Developer', design: 'Design & Color',
-    security: 'Security', business: 'Business & Calc', utilities: 'Everyday Utilities',
+    files: 'Files & ZIP', utilities: 'Utilities', business: 'Business & Calc',
+    social: 'Social Media', security: 'Privacy & Security', media: 'Media & Audio',
     'use-students': 'For Students', 'use-corporate': 'For Corporate & Office',
     'use-engineering': 'Field / Petrochemical / Civil Engineering', 'use-govt': 'For Govt & Official Uses'
   };
@@ -511,7 +650,7 @@
         <h3>${t.name}</h3>
         <p>${t.desc}</p>
         <div class="tool-card-foot">
-          <span class="tool-cat-tag">${t.catLabel} · Local</span>
+          <span class="tool-cat-tag cat-${t.category}">${t.catLabel} · Local</span>
           <span class="tool-open-label">Open →</span>
         </div>`;
       card.querySelector('.tool-fav-btn').addEventListener('click', (e) => {
@@ -552,6 +691,29 @@
     workspaceView.classList.add('hidden');
     pageView.classList.remove('hidden');
     pageContent.innerHTML = p.html;
+    if (pageId === 'settings') {
+      const curPref = localStorage.getItem('unmesskit_theme_pref') || localStorage.getItem('unmesskit_theme') || 'light';
+      pageContent.querySelectorAll('[data-set-theme]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.setTheme === curPref);
+        b.addEventListener('click', () => {
+          const pref = b.dataset.setTheme;
+          localStorage.setItem('unmesskit_theme_pref', pref);
+          const resolved = pref === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : pref;
+          applyTheme(resolved);
+          openPage('settings', false);
+        });
+      });
+      const bytes = Object.keys(localStorage).reduce((s, k) => s + (k.startsWith('unmesskit_') ? (localStorage.getItem(k) || '').length : 0), 0);
+      const infoEl = pageContent.querySelector('#setStorageInfo');
+      if (infoEl) infoEl.textContent = `${(bytes / 1024).toFixed(2)} KB stored locally in your browser (favorites, history, theme, language).`;
+      pageContent.querySelector('#setClearRecents')?.addEventListener('click', () => {
+        recents = []; localStorage.removeItem('unmesskit_recents'); renderRecents(); toast('Tool history cleared!');
+      });
+      pageContent.querySelector('#setEraseAll')?.addEventListener('click', () => {
+        Object.keys(localStorage).filter((k) => k.startsWith('unmesskit_')).forEach((k) => localStorage.removeItem(k));
+        favorites.clear(); recents = []; saveFavs(); renderRecents(); toast('All local data erased.'); openPage('settings', false);
+      });
+    }
     breadcrumb.innerHTML = `UnmessKit / <strong>${p.title}</strong>`;
     if (updateHash) history.replaceState(null, '', `#${pageId}`);
     syncRailActive();
@@ -711,7 +873,48 @@
   }
   window.addEventListener('hashchange', handleHash);
 
+  // ==================== LANGUAGE SWITCHER ====================
+  function applyLang(code) {
+    if (!window.UnmessI18n) return;
+    const langObj = window.UnmessI18n.LANGS.find((l) => l.code === code) || window.UnmessI18n.LANGS[0];
+    const pack = window.UnmessI18n.getPack(langObj.code);
+    localStorage.setItem('unmesskit_lang', langObj.code);
+    document.getElementById('langCode').textContent = langObj.short;
+    htmlEl.setAttribute('lang', langObj.code);
+    htmlEl.setAttribute('dir', langObj.rtl ? 'rtl' : 'ltr');
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.dataset.i18n;
+      if (pack[k]) el.textContent = pack[k];
+    });
+    if (searchInput) searchInput.placeholder = pack.search || `Search ${TOOLS.length} tools...`;
+    document.querySelectorAll('.lang-option').forEach((b) => b.classList.toggle('active', b.dataset.lang === langObj.code));
+  }
+
+  function initLanguage() {
+    if (!window.UnmessI18n) return;
+    const list = document.getElementById('langList');
+    const menu = document.getElementById('langMenu');
+    const btn = document.getElementById('langBtn');
+    if (!list || !menu || !btn) return;
+    list.innerHTML = window.UnmessI18n.LANGS.map((l) => `<button class="lang-option" data-lang="${l.code}" type="button"><span>${l.name}</span><span class="lang-code">${l.short}</span></button>`).join('');
+    list.querySelectorAll('.lang-option').forEach((opt) => opt.addEventListener('click', () => {
+      applyLang(opt.dataset.lang);
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+    }));
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && e.target !== btn) { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+    applyLang(localStorage.getItem('unmesskit_lang') || 'en');
+  }
+
   updateCounts();
+  initLanguage();
   renderRecents();
   handleHash();
 })();
