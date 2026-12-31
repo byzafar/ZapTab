@@ -95,7 +95,7 @@ window.UnmessPdf = (() => {
           const pages = await merged.copyPages(doc, doc.getPageIndices());
           pages.forEach((p) => merged.addPage(p));
         }
-        downloadPdfBytes(await merged.save(), 'unmesskit_merged.pdf', toast);
+        downloadPdfBytes(await merged.save(), 'zaptab_merged.pdf', toast);
       } catch (e) {
         toast(`Could not merge PDF: ${e.message}`);
       }
@@ -303,7 +303,7 @@ window.UnmessPdf = (() => {
             page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
           }
         }
-        downloadPdfBytes(await doc.save(), 'unmesskit_images.pdf', toast);
+        downloadPdfBytes(await doc.save(), 'zaptab_images.pdf', toast);
       } catch (e) {
         toast(`Failed to create PDF: ${e.message}`);
       }
@@ -428,7 +428,7 @@ window.UnmessPdf = (() => {
         doc.setAuthor('');
         doc.setSubject('');
         doc.setCreator('');
-        doc.setProducer('UnmessKit');
+        doc.setProducer('ZapTab');
       }
       const outBytes = await doc.save({ useObjectStreams: true });
       const savedPct = Math.max(0, ((1 - outBytes.length / origSize) * 100)).toFixed(1);

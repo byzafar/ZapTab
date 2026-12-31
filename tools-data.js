@@ -305,7 +305,7 @@ window.UnmessData = (() => {
     let cleaned = [];
     let fixedMap = new Set();
     let activeTab = 'clean';
-    let baseName = 'unmesskit_cleaned';
+    let baseName = 'zaptab_cleaned';
 
     const SAMPLE = [
       'Invoice ID, Client Name , Date, Amount , Email , Status',
@@ -434,7 +434,7 @@ window.UnmessData = (() => {
     function load(rows, name) {
       if (!rows.length) return;
       raw = rows;
-      baseName = (name || 'unmesskit_cleaned').replace(/\.[^.]+$/, '');
+      baseName = (name || 'zaptab_cleaned').replace(/\.[^.]+$/, '');
       const sel = el('dcDedupCol');
       sel.innerHTML = '<option value="__ALL__">Deduplicate by: Entire Row</option>';
       (raw[0] || []).forEach((h, i) => {
@@ -606,8 +606,8 @@ window.UnmessData = (() => {
     el('dmSource').addEventListener('change', rebuild);
     el('dmDedup').addEventListener('change', rebuild);
     el('dmCopy').addEventListener('click', () => copyForSheets(merged, toast));
-    el('dmCsv').addEventListener('click', () => downloadCsv(merged, 'unmesskit_merged', toast));
-    el('dmXlsx').addEventListener('click', () => downloadXlsx(merged, 'unmesskit_merged', 'Merged', toast));
+    el('dmCsv').addEventListener('click', () => downloadCsv(merged, 'zaptab_merged', toast));
+    el('dmXlsx').addEventListener('click', () => downloadXlsx(merged, 'zaptab_merged', 'Merged', toast));
   }
 
   // ==================== 3. COMPARE TWO SHEETS ====================
@@ -740,8 +740,8 @@ window.UnmessData = (() => {
       el('cmTabs').querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x === t));
       render();
     }));
-    el('cmCsv').addEventListener('click', () => downloadCsv(report, 'unmesskit_diff', toast));
-    el('cmXlsx').addEventListener('click', () => downloadXlsx(report, 'unmesskit_diff', 'Diff Report', toast));
+    el('cmCsv').addEventListener('click', () => downloadCsv(report, 'zaptab_diff', toast));
+    el('cmXlsx').addEventListener('click', () => downloadXlsx(report, 'zaptab_diff', 'Diff Report', toast));
   }
 
   // ==================== 4. SPLIT SHEET BY COLUMN ====================
@@ -828,7 +828,7 @@ window.UnmessData = (() => {
         used.add(t.toLowerCase());
         XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(gRows), t);
       });
-      XLSX.writeFile(wb, 'unmesskit_split_workbook.xlsx');
+      XLSX.writeFile(wb, 'zaptab_split_workbook.xlsx');
       toast(`Downloaded ${groups.size}-tab Excel workbook!`);
     });
   }
@@ -868,12 +868,12 @@ window.UnmessData = (() => {
       </div>`;
 
     const el = (id) => root.querySelector(`#${id}`);
-    let rows = [], base = 'unmesskit_converted';
+    let rows = [], base = 'zaptab_converted';
 
     function load(r, name) {
       if (!r.length) return;
       rows = r;
-      base = (name || 'unmesskit_converted').replace(/\.[^.]+$/, '');
+      base = (name || 'zaptab_converted').replace(/\.[^.]+$/, '');
       el('cvTitle').textContent = `${Math.max(0, r.length - 1)} rows × ${r[0].length} columns`;
       ['cvCopyJ', 'cvCsv', 'cvJson', 'cvXlsx'].forEach((id) => (el(id).disabled = false));
       renderTable(el('cvTable'), rows);
@@ -949,7 +949,7 @@ window.UnmessData = (() => {
     el('jfMinify').addEventListener('click', () => process('min'));
     el('jfSort').addEventListener('click', () => process('sort'));
     el('jfSample').addEventListener('click', () => {
-      el('jfText').value = '{"z_key":true,"app":"UnmessKit","features":["Data","PDF","Images"],"meta":{"private":true,"free":true}}';
+      el('jfText').value = '{"z_key":true,"app":"ZapTab","features":["Data","PDF","Images"],"meta":{"private":true,"free":true}}';
       process('pretty');
     });
     el('jfCopy').addEventListener('click', async () => { await navigator.clipboard.writeText(el('jfText').value); toast('Copied JSON!'); });

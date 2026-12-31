@@ -13,7 +13,7 @@ window.UnmessDataAll = (() => {
 
   const SAMPLE_JSON = `{
   "store": {
-    "name": "UnmessKit Books",
+    "name": "ZapTab Books",
     "open": true,
     "book": [
       { "title": "Clean Data", "author": "A. Rao", "price": 12.5, "inStock": true },
@@ -436,7 +436,7 @@ window.UnmessDataAll = (() => {
         </div>
         <div id="jsStatus" class="stat-label" style="margin-bottom:8px;"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <textarea id="jsIn" class="mono" rows="13">${mode === 'c2j' ? SAMPLE_CSV : mode === 'escape' ? 'Hello "UnmessKit"\nLine 2' : mode === 'unescape' ? '"Hello \\"UnmessKit\\"\\nLine 2"' : SAMPLE_JSON}</textarea>
+          <textarea id="jsIn" class="mono" rows="13">${mode === 'c2j' ? SAMPLE_CSV : mode === 'escape' ? 'Hello "ZapTab"\nLine 2' : mode === 'unescape' ? '"Hello \\"ZapTab\\"\\nLine 2"' : SAMPLE_JSON}</textarea>
           ${mode === 'tree' ? '<div id="jsTree" class="card" style="max-height:310px;overflow:auto;font-family:monospace;font-size:0.84rem;"></div>' : '<textarea id="jsOut" class="mono" rows="13" readonly></textarea>'}
         </div>
       </div>`;

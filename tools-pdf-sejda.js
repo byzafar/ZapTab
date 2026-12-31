@@ -52,7 +52,7 @@ window.UnmessPdfSejda = (() => {
         if (i < pA.length) out.addPage(pA[i]);
         if (i < pB.length) out.addPage(pB[i]);
       }
-      dlPdf(await out.save(), 'unmesskit_alternated.pdf', toast);
+      dlPdf(await out.save(), 'zaptab_alternated.pdf', toast);
     });
   }
 

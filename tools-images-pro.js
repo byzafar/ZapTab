@@ -236,7 +236,7 @@ window.UnmessImagesPro = (() => {
     });
     ['mmTop', 'mmBot', 'mmSz'].forEach((id) => el(id).addEventListener('input', draw));
     el('mmDl').addEventListener('click', () => {
-      el('mmCanvas').toBlob((b) => { window.UnmessCore.downloadBlob(b, 'unmesskit_meme.png', 'image/png'); toast('Downloaded meme!'); }, 'image/png');
+      el('mmCanvas').toBlob((b) => { window.UnmessCore.downloadBlob(b, 'zaptab_meme.png', 'image/png'); toast('Downloaded meme!'); }, 'image/png');
     });
   }
 
@@ -354,7 +354,7 @@ window.UnmessImagesPro = (() => {
         const c = document.createElement('canvas');
         c.width = w; c.height = h;
         c.getContext('2d').drawImage(img, 0, 0);
-        c.toBlob((b) => { window.UnmessCore.downloadBlob(b, 'unmesskit_html.png', 'image/png'); toast('Exported HTML to PNG!'); }, 'image/png');
+        c.toBlob((b) => { window.UnmessCore.downloadBlob(b, 'zaptab_html.png', 'image/png'); toast('Exported HTML to PNG!'); }, 'image/png');
       };
       img.onerror = () => toast('Make sure HTML tags are valid XML (e.g. self-close <br/>).');
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);

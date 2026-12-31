@@ -200,7 +200,7 @@ window.UnmessText = (() => {
     };
     el('mdIn').addEventListener('input', render);
     el('mdSample').addEventListener('click', () => {
-      el('mdIn').value = '# UnmessKit Notes\n\n## Quick Checklist\n- **Zero uploads** in browser\n- *Fast* live preview\n- Clean `HTML` export';
+      el('mdIn').value = '# ZapTab Notes\n\n## Quick Checklist\n- **Zero uploads** in browser\n- *Fast* live preview\n- Clean `HTML` export';
       render();
     });
     el('mdCopyHtml').addEventListener('click', async () => { await navigator.clipboard.writeText(el('mdOut').innerHTML); toast('Copied HTML!'); });

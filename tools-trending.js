@@ -453,7 +453,7 @@ window.UnmessTrending = (() => {
     function renderFields() {
       const t = el('qrType').value;
       if (t === 'upi') {
-        el('qrFields').innerHTML = `<div class="field-group"><label>UPI ID</label><input id="qUpi" type="text" value="name@upi" /></div><div class="field-group"><label>Payee Name</label><input id="qName" type="text" value="UnmessKit" /></div><div class="field-group"><label>Amount (Optional ₹)</label><input id="qAmt" type="number" placeholder="500" /></div>`;
+        el('qrFields').innerHTML = `<div class="field-group"><label>UPI ID</label><input id="qUpi" type="text" value="name@upi" /></div><div class="field-group"><label>Payee Name</label><input id="qName" type="text" value="ZapTab" /></div><div class="field-group"><label>Amount (Optional ₹)</label><input id="qAmt" type="number" placeholder="500" /></div>`;
       } else if (t === 'wifi') {
         el('qrFields').innerHTML = `<div class="field-group"><label>Wi-Fi Name (SSID)</label><input id="qSsid" type="text" value="MyWiFi" /></div><div class="field-group"><label>Password</label><input id="qPass" type="text" value="secret123" /></div>`;
       } else {
@@ -486,7 +486,7 @@ window.UnmessTrending = (() => {
     el('qrDl').addEventListener('click', () => {
       const canvas = el('qrBox').querySelector('canvas');
       if (!canvas) return toast('QR still generating.');
-      canvas.toBlob((b) => { window.UnmessCore.downloadBlob(b, 'unmesskit_qrcode.png', 'image/png'); toast('Downloaded QR PNG!'); }, 'image/png');
+      canvas.toBlob((b) => { window.UnmessCore.downloadBlob(b, 'zaptab_qrcode.png', 'image/png'); toast('Downloaded QR PNG!'); }, 'image/png');
     });
     renderFields();
   }

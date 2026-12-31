@@ -325,7 +325,7 @@
     { id: 'sec-rand-hex', category: 'security', catLabel: 'Security', icon: '0x', name: 'Random Hex Generator', desc: 'Generate cryptographically random hexadecimal strings.', keywords: 'random hex generator bytes', mount: (r, c) => window.UnmessSecSocial.mountRandomSec(r, c, 'hex') },
     { id: 'sec-pin', category: 'security', catLabel: 'Security', icon: '🔢', name: 'PIN Generator', desc: 'Generate random 6-digit numeric PINs locally.', keywords: 'pin generator random digits', mount: (r, c) => window.UnmessSecSocial.mountRandomSec(r, c, 'pin') },
     { id: 'sec-enc-file', category: 'security', catLabel: 'Security', icon: '🔐', name: 'Encrypt File (AES-256-GCM)', desc: 'Lock any file with a password into an encrypted .enc file using Web Crypto.', keywords: 'encrypt file aes 256 gcm password lock', mount: (r, c) => window.UnmessSecSocial.mountAesFile(r, c, 'encrypt') },
-    { id: 'sec-dec-file', category: 'security', catLabel: 'Security', icon: '🔓', name: 'Decrypt File (.enc)', desc: 'Unlock .enc files encrypted with UnmessKit Encrypt File.', keywords: 'decrypt file aes 256 enc unlock', mount: (r, c) => window.UnmessSecSocial.mountAesFile(r, c, 'decrypt') },
+    { id: 'sec-dec-file', category: 'security', catLabel: 'Security', icon: '🔓', name: 'Decrypt File (.enc)', desc: 'Unlock .enc files encrypted with ZapTab Encrypt File.', keywords: 'decrypt file aes 256 enc unlock', mount: (r, c) => window.UnmessSecSocial.mountAesFile(r, c, 'decrypt') },
     { id: 'sec-enc-text', category: 'security', catLabel: 'Security', icon: '🔒', name: 'Encrypt Text (AES-GCM)', desc: 'Turn sensitive notes into password-protected encrypted Base64 text.', keywords: 'encrypt text aes gcm secret note', mount: (r, c) => window.UnmessSecSocial.mountAesText(r, c, 'encrypt') },
     { id: 'sec-dec-text', category: 'security', catLabel: 'Security', icon: '🔓', name: 'Decrypt Text (AES-GCM)', desc: 'Decrypt password-protected Base64 messages locally.', keywords: 'decrypt text aes gcm secret', mount: (r, c) => window.UnmessSecSocial.mountAesText(r, c, 'decrypt') },
     { id: 'sec-url-clean', category: 'security', catLabel: 'Security', icon: '🧹', name: 'URL Tracking Cleaner', desc: 'Strip utm_*, fbclid, gclid, and tracking parameters from shared links.', keywords: 'url cleaner remove utm fbclid gclid tracking', mount: (r, c) => window.UnmessSecSocial.mountUrlCleaner(r, c) },
@@ -408,19 +408,19 @@
   // ==================== STATIC PAGES (ABOUT / PRIVACY / TERMS) ====================
   const PAGES = {
     about: {
-      title: 'About UnmessKit',
+      title: 'About ZapTab',
       html: `
-        <h1>About UnmessKit</h1>
-        <p><strong>UnmessKit</strong> is a calm, fast, privacy-first browser toolbox built to replace dozens of ad-heavy, paywalled single-purpose websites.</p>
+        <h1>About ZapTab</h1>
+        <p><strong>ZapTab</strong> is a calm, fast, privacy-first browser toolbox built to replace dozens of ad-heavy, paywalled single-purpose websites.</p>
         <h2>Why we built it</h2>
         <p>Every day, millions of people search for simple utilities—cleaning an Excel export, merging two PDFs, compressing a photo to 50KB, generating an invoice, or formatting JSON—only to hit 3-task daily limits, forced sign-ups, or risky cloud uploads.</p>
-        <h2>How UnmessKit is different</h2>
+        <h2>How ZapTab is different</h2>
         <ul>
           <li><strong>0 Bytes Uploaded:</strong> Every spreadsheet, PDF, photo, and token is processed strictly inside your own browser tab using local JavaScript, HTML5 Canvas, and Web Crypto APIs.</li>
           <li><strong>Zero Friction:</strong> No accounts, no watermarks, no daily limits, and no sponsor ad clutter.</li>
           <li><strong>Built for Speed:</strong> Press <code>⌘K</code> / <code>Ctrl+K</code> anywhere to jump between all 238 tools, or drop a file directly onto the home screen to pre-load it into the right tool.</li>
         </ul>
-        <p style="margin-top:20px;"><a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ Support UnmessKit with a Coffee</a></p>`
+        <p style="margin-top:20px;"><a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ Support ZapTab with a Coffee</a></p>`
     },
     privacy: {
       title: 'Privacy Policy',
@@ -428,11 +428,11 @@
         <h1>Privacy Policy</h1>
         <p><em>Last updated: December 31, 2026</em></p>
         <h2>1. Your Files Never Leave Your Device</h2>
-        <p>UnmessKit is a <strong>100% client-side web application</strong>. When you open a CSV, Excel file, PDF, image, or text document on UnmessKit, it is read directly into your browser's local memory and processed on your own computer or phone. <strong>We do not upload, store, log, or view your files on any server.</strong></p>
+        <p>ZapTab is a <strong>100% client-side web application</strong>. When you open a CSV, Excel file, PDF, image, or text document on ZapTab, it is read directly into your browser's local memory and processed on your own computer or phone. <strong>We do not upload, store, log, or view your files on any server.</strong></p>
         <h2>2. Local Browser Storage</h2>
         <p>We use your browser's <code>localStorage</code> solely to remember your optional preferences: Light/Dark theme, Saved favorite tools, and Recent tool shortcuts. You can clear these anytime in your browser settings.</p>
         <h2>3. Zero Tracking &amp; Zero Accounts</h2>
-        <p>UnmessKit does not require sign-up, does not sell personal data, and does not inject third-party advertising trackers.</p>`
+        <p>ZapTab does not require sign-up, does not sell personal data, and does not inject third-party advertising trackers.</p>`
     },
     terms: {
       title: 'Terms of Use',
@@ -440,11 +440,11 @@
         <h1>Terms of Use</h1>
         <p><em>Last updated: December 31, 2026</em></p>
         <h2>1. Free Use</h2>
-        <p>UnmessKit is provided free of charge for both personal and commercial productivity tasks, with no daily usage limits.</p>
+        <p>ZapTab is provided free of charge for both personal and commercial productivity tasks, with no daily usage limits.</p>
         <h2>2. Client-Side Responsibility</h2>
         <p>Because all processing happens locally on your device, you retain 100% ownership and responsibility for the files you process and export. Always keep backups of critical original documents.</p>
         <h2>3. No Warranty</h2>
-        <p>UnmessKit is provided "as is" without warranties of any kind. While we test every tool carefully, please verify exported financial spreadsheets, invoices, and legal PDFs before official submission.</p>`
+        <p>ZapTab is provided "as is" without warranties of any kind. While we test every tool carefully, please verify exported financial spreadsheets, invoices, and legal PDFs before official submission.</p>`
     },
     settings: {
       title: 'Settings',
@@ -477,8 +477,8 @@
         </div>
         <div class="settings-row">
           <div class="settings-row-info">
-            <h3>Support UnmessKit</h3>
-            <p>UnmessKit is free, with no accounts and zero uploads. If it saves you time, you can buy me a coffee.</p>
+            <h3>Support ZapTab</h3>
+            <p>ZapTab is free, with no accounts and zero uploads. If it saves you time, you can buy me a coffee.</p>
           </div>
           <a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
         </div>`
@@ -515,26 +515,26 @@
   let activeCategory = 'all';
   let activeToolId = null;
   let activePageId = null;
-  let favorites = new Set(JSON.parse(localStorage.getItem('unmesskit_favs') || '[]'));
-  let recents = JSON.parse(localStorage.getItem('unmesskit_recents') || '[]');
+  let favorites = new Set(JSON.parse(localStorage.getItem('zaptab_favs') || '[]'));
+  let recents = JSON.parse(localStorage.getItem('zaptab_recents') || '[]');
 
   // ==================== THEME ====================
   function applyTheme(theme) {
     htmlEl.setAttribute('data-theme', theme);
     themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-    localStorage.setItem('unmesskit_theme', theme);
+    localStorage.setItem('zaptab_theme', theme);
   }
-  applyTheme(localStorage.getItem('unmesskit_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  applyTheme(localStorage.getItem('zaptab_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   themeBtn.addEventListener('click', () => applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 
   function saveFavs() {
-    localStorage.setItem('unmesskit_favs', JSON.stringify([...favorites]));
+    localStorage.setItem('zaptab_favs', JSON.stringify([...favorites]));
     document.getElementById('cntFav').textContent = String(favorites.size);
   }
 
   function recordRecent(id) {
     recents = [id, ...recents.filter((x) => x !== id)].slice(0, 4);
-    localStorage.setItem('unmesskit_recents', JSON.stringify(recents));
+    localStorage.setItem('zaptab_recents', JSON.stringify(recents));
     renderRecents();
   }
 
@@ -614,6 +614,21 @@
     'use-engineering': 'Field / Petrochemical / Civil Engineering', 'use-govt': 'For Govt & Official Uses'
   };
 
+  const CAT_META = {
+    images: { icon: '🖼️', desc: 'Compress, convert, crop, mockups, filters, passport photos & exact-KB tools — 100% in your browser.' },
+    pdf: { icon: '📄', desc: 'Edit, merge, split, compress, sign, inspect, redact & convert PDFs locally with zero uploads.' },
+    data: { icon: '📊', desc: 'Clean Excel/CSV exports, chart tables, compare sheets, format JSON, SQL & mock data locally.' },
+    dev: { icon: '{}', desc: 'Base64, URL encoding, JWT decoder, Regex tester, UUID v4 & Unix timestamps in-tab.' },
+    text: { icon: '✍️', desc: 'Word counters, case converters, Markdown editor, diff checker, regex find/replace & cleaners.' },
+    design: { icon: '🎨', desc: 'Color pickers, gradients, WCAG contrast, CSS shadows, glassmorphism, SVG & unit tools.' },
+    files: { icon: '🗂️', desc: 'Inspect magic bytes, create & extract ZIP archives, batch rename, compare & hash files.' },
+    utilities: { icon: '🧮', desc: 'QR codes, scientific calculator, unit converter, timers, world clock & everyday helpers.' },
+    business: { icon: '💼', desc: 'Free PDF invoices, GST/EMI, SIP/compound interest, salary, ROI, ROAS & barcodes.' },
+    social: { icon: '📣', desc: 'Exact-size resizers for Instagram, X, LinkedIn, YouTube, caption formatters, hashtags & UTMs.' },
+    security: { icon: '🛡️', desc: 'AES-256-GCM file & text encryption, passphrases, key pairs, URL cleaner & text redaction.' },
+    media: { icon: '🎧', desc: 'Audio waveform, WAV trimmer/normalizer, video frame extractor, screen/voice recorder & tones.' }
+  };
+
   function renderDirectory() {
     const q = searchInput.value.trim().toLowerCase();
     const useSet = USE_CASES[activeCategory] ? new Set(USE_CASES[activeCategory]) : null;
@@ -628,10 +643,28 @@
       return `${t.name} ${t.desc} ${t.keywords} ${t.catLabel}`.toLowerCase().includes(q);
     });
 
-    const pack = window.UnmessI18n ? window.UnmessI18n.getPack(localStorage.getItem('unmesskit_lang') || 'en') : { toolsReady: 'tools ready', openLabel: 'Open →', localLabel: 'Local' };
+    const pack = window.UnmessI18n ? window.UnmessI18n.getPack(localStorage.getItem('zaptab_lang') || 'en') : { toolsReady: 'tools ready', openLabel: 'Open →', localLabel: 'Local' };
     searchMeta.textContent = q ? `${list.length} match(es) for "${searchInput.value.trim()}"` : `${list.length} ${pack.toolsReady}`;
-    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">UnmessKit</button> / <strong>${CAT_NAMES[activeCategory] || pack.all || 'All Tools'}</strong>`;
+    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">ZapTab</button> / <strong>${CAT_NAMES[activeCategory] || pack.all || 'All Tools'}</strong>`;
     breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
+
+    // Update category page color theme & banner
+    homeView.dataset.cat = activeCategory;
+    const heroBand = document.getElementById('heroBand');
+    const catBanner = document.getElementById('categoryBanner');
+    const meta = CAT_META[activeCategory];
+    if (meta && heroBand && catBanner) {
+      heroBand.classList.add('hidden');
+      catBanner.classList.remove('hidden');
+      catBanner.dataset.cat = activeCategory;
+      document.getElementById('cbIcon').textContent = meta.icon;
+      document.getElementById('cbTitle').textContent = CAT_NAMES[activeCategory];
+      document.getElementById('cbDesc').textContent = meta.desc;
+      document.getElementById('cbCount').textContent = `${list.length} ${pack.toolsReady}`;
+    } else if (heroBand && catBanner) {
+      heroBand.classList.remove('hidden');
+      catBanner.classList.add('hidden');
+    }
 
     if (!list.length) {
       toolsGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">⌕</div><h3>No tools matched</h3><p>Try "pdf", "csv", "invoice", "jwt", "compress", or "blur".</p></div>`;
@@ -639,10 +672,10 @@
     }
 
     toolsGrid.innerHTML = '';
-    list.forEach((t) => {
+    list.forEach((t, idx) => {
       const isFav = favorites.has(t.id);
       const card = document.createElement('article');
-      card.className = 'tool-card';
+      card.className = `tool-card card-${t.category} flood-${idx % 4}`;
       card.tabIndex = 0;
       card.innerHTML = `
         <div class="tool-card-top">
@@ -694,29 +727,29 @@
     pageView.classList.remove('hidden');
     pageContent.innerHTML = p.html;
     if (pageId === 'settings') {
-      const curPref = localStorage.getItem('unmesskit_theme_pref') || localStorage.getItem('unmesskit_theme') || 'light';
+      const curPref = localStorage.getItem('zaptab_theme_pref') || localStorage.getItem('zaptab_theme') || 'light';
       pageContent.querySelectorAll('[data-set-theme]').forEach((b) => {
         b.classList.toggle('active', b.dataset.setTheme === curPref);
         b.addEventListener('click', () => {
           const pref = b.dataset.setTheme;
-          localStorage.setItem('unmesskit_theme_pref', pref);
+          localStorage.setItem('zaptab_theme_pref', pref);
           const resolved = pref === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : pref;
           applyTheme(resolved);
           openPage('settings', false);
         });
       });
-      const bytes = Object.keys(localStorage).reduce((s, k) => s + (k.startsWith('unmesskit_') ? (localStorage.getItem(k) || '').length : 0), 0);
+      const bytes = Object.keys(localStorage).reduce((s, k) => s + (k.startsWith('zaptab_') ? (localStorage.getItem(k) || '').length : 0), 0);
       const infoEl = pageContent.querySelector('#setStorageInfo');
       if (infoEl) infoEl.textContent = `${(bytes / 1024).toFixed(2)} KB stored locally in your browser (favorites, history, theme, language).`;
       pageContent.querySelector('#setClearRecents')?.addEventListener('click', () => {
-        recents = []; localStorage.removeItem('unmesskit_recents'); renderRecents(); toast('Tool history cleared!');
+        recents = []; localStorage.removeItem('zaptab_recents'); renderRecents(); toast('Tool history cleared!');
       });
       pageContent.querySelector('#setEraseAll')?.addEventListener('click', () => {
-        Object.keys(localStorage).filter((k) => k.startsWith('unmesskit_')).forEach((k) => localStorage.removeItem(k));
+        Object.keys(localStorage).filter((k) => k.startsWith('zaptab_')).forEach((k) => localStorage.removeItem(k));
         favorites.clear(); recents = []; saveFavs(); renderRecents(); toast('All local data erased.'); openPage('settings', false);
       });
     }
-    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">UnmessKit</button> / <strong>${p.title}</strong>`;
+    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">ZapTab</button> / <strong>${p.title}</strong>`;
     breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
     if (updateHash) history.replaceState(null, '', `#${pageId}`);
     syncRailActive();
@@ -732,11 +765,12 @@
     homeView.classList.add('hidden');
     pageView.classList.add('hidden');
     workspaceView.classList.remove('hidden');
+    workspaceView.dataset.cat = tool.category;
     if (updateHash) history.replaceState(null, '', `#tool/${tool.id}`);
     syncRailActive();
     recordRecent(tool.id);
 
-    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">UnmessKit</button> / <button class="crumb-link" id="crumbCat" type="button">${CAT_NAMES[tool.category]}</button> / <strong>${tool.name}</strong>`;
+    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">ZapTab</button> / <button class="crumb-link" id="crumbCat" type="button">${CAT_NAMES[tool.category]}</button> / <strong>${tool.name}</strong>`;
     breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
     breadcrumb.querySelector('#crumbCat')?.addEventListener('click', () => showHome(tool.category));
     document.getElementById('wsCatBadge').textContent = `${tool.catLabel} · 0 Bytes Uploaded`;
@@ -872,7 +906,7 @@
     if (!window.UnmessI18n) return;
     const langObj = window.UnmessI18n.LANGS.find((l) => l.code === code) || window.UnmessI18n.LANGS[0];
     const pack = window.UnmessI18n.getPack(langObj.code);
-    localStorage.setItem('unmesskit_lang', langObj.code);
+    localStorage.setItem('zaptab_lang', langObj.code);
     document.getElementById('langCode').textContent = langObj.short;
     htmlEl.setAttribute('lang', langObj.code);
     htmlEl.setAttribute('dir', langObj.rtl ? 'rtl' : 'ltr');
@@ -905,7 +939,7 @@
     document.addEventListener('click', (e) => {
       if (!menu.contains(e.target) && e.target !== btn) { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
     });
-    applyLang(localStorage.getItem('unmesskit_lang') || 'en');
+    applyLang(localStorage.getItem('zaptab_lang') || 'en');
   }
 
   updateCounts();

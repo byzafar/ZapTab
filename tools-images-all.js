@@ -395,7 +395,7 @@ window.UnmessImagesAll = (() => {
       const css = `background-color: #0f172a; background-image: radial-gradient(${el('tpCol').value} 1px, transparent 1px); background-size: 24px 24px;`;
       await navigator.clipboard.writeText(css); toast('Copied CSS pattern!');
     });
-    el('tpDl').addEventListener('click', () => { el('tpCan').toBlob((b) => window.UnmessCore.downloadBlob(b, `unmesskit_${mode}.png`, 'image/png'), 'image/png'); });
+    el('tpDl').addEventListener('click', () => { el('tpCan').toBlob((b) => window.UnmessCore.downloadBlob(b, `zaptab_${mode}.png`, 'image/png'), 'image/png'); });
     draw();
   }
 

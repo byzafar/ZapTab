@@ -257,7 +257,7 @@ window.UnmessImagesStudio = (() => {
     el('stMode').addEventListener('change', draw);
     el('stGap').addEventListener('input', draw);
     el('stClr').addEventListener('click', () => { imgs = []; el('stCanvas').style.display = 'none'; el('stEmpty').classList.remove('hidden'); el('stDl').disabled = true; el('stClr').disabled = true; el('stLbl').textContent = 'Drop 2 or more images'; });
-    el('stDl').addEventListener('click', () => { el('stCanvas').toBlob((b) => { window.UnmessCore.downloadBlob(b, 'unmesskit_combined.png', 'image/png'); toast('Downloaded combined PNG!'); }, 'image/png'); });
+    el('stDl').addEventListener('click', () => { el('stCanvas').toBlob((b) => { window.UnmessCore.downloadBlob(b, 'zaptab_combined.png', 'image/png'); toast('Downloaded combined PNG!'); }, 'image/png'); });
   }
 
   // ==================== 4. CIRCLE CROP, ROUNDED CORNERS & BORDER ====================
@@ -747,7 +747,7 @@ window.UnmessImagesStudio = (() => {
       }
     }
     ['pgW', 'pgH', 'pgStyle', 'pgC1', 'pgC2', 'pgTxt'].forEach((id) => el(id).addEventListener('input', draw));
-    el('pgDl').addEventListener('click', () => { el('pgCanvas').toBlob((b) => { window.UnmessCore.downloadBlob(b, `unmesskit_${el('pgStyle').value}.png`, 'image/png'); toast('Downloaded PNG!'); }, 'image/png'); });
+    el('pgDl').addEventListener('click', () => { el('pgCanvas').toBlob((b) => { window.UnmessCore.downloadBlob(b, `zaptab_${el('pgStyle').value}.png`, 'image/png'); toast('Downloaded PNG!'); }, 'image/png'); });
     draw();
   }
 

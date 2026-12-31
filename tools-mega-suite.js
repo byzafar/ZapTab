@@ -19,10 +19,10 @@ window.UnmessMega = (() => {
       reverse: 'Reverse Lines'
     };
     const SAMPLES = {
-      findreplace: 'Hello world\nHello UnmessKit',
-      html2md: '<h1>UnmessKit</h1>\n<p>Free <strong>browser</strong> tools.</p>\n<ul><li>Fast</li><li>Private</li></ul>',
+      findreplace: 'Hello world\nHello ZapTab',
+      html2md: '<h1>ZapTab</h1>\n<p>Free <strong>browser</strong> tools.</p>\n<ul><li>Fast</li><li>Private</li></ul>',
       mdtoc: '# Introduction\n## Getting Started\n### Installation\n## Usage',
-      mdlinks: 'Check [UnmessKit](https://byzafar.github.io/unmesskit/) and [GitHub](https://github.com).',
+      mdlinks: 'Check [ZapTab](https://byzafar.github.io/unmesskit/) and [GitHub](https://github.com).',
       striphtml: '<div class="box"><h2>Hello</h2><p>Clean <b>plain</b> text.</p></div>',
       smartquotes: '“Hello,” she said — ‘It’s working!’',
       slug: '100% Free Browser Tools for Excel & PDF (2026)',
@@ -163,7 +163,7 @@ window.UnmessMega = (() => {
       root.innerHTML = `
         <div class="card">
           <h3>🏷️ Barcode Generator (Code 39 / Label)</h3>
-          <input id="bcIn" type="text" value="UNMESS-2026" style="margin:10px 0;" />
+          <input id="bcIn" type="text" value="ZAPTAB-2026" style="margin:10px 0;" />
           <canvas id="bcCan" width="420" height="120" style="border:1px solid var(--border);border-radius:8px;display:block;margin-bottom:10px;"></canvas>
           <button id="bcDl" class="btn btn-primary btn-sm" type="button">⬇ Download Barcode PNG</button>
         </div>`;

@@ -59,7 +59,7 @@ window.UnmessDev = (() => {
           <div class="field-group" style="margin-top:0;"><label>Pattern</label><input id="rxP" type="text" value="\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b" /></div>
           <div class="field-group" style="margin-top:0;"><label>Flags</label><input id="rxF" type="text" value="g" /></div>
         </div>
-        <div class="field-group"><label>Test String</label><textarea id="rxT" class="mono" rows="6">Contact team@unmesskit.com or support@example.org for help.</textarea></div>
+        <div class="field-group"><label>Test String</label><textarea id="rxT" class="mono" rows="6">Contact team@zaptab.app or support@example.org for help.</textarea></div>
         <div class="field-group"><label id="rxCount">Matches</label><textarea id="rxOut" class="mono" rows="5" readonly></textarea></div>
       </div>`;
     const el = (id) => root.querySelector(`#${id}`);
