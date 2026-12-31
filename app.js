@@ -141,9 +141,9 @@
         <ul>
           <li><strong>0 Bytes Uploaded:</strong> Every spreadsheet, PDF, photo, and token is processed strictly inside your own browser tab using local JavaScript, HTML5 Canvas, and Web Crypto APIs.</li>
           <li><strong>Zero Friction:</strong> No accounts, no watermarks, no daily limits, and no sponsor ad clutter.</li>
-          <li><strong>Built for Speed:</strong> Press <code>⌘K</code> / <code>Ctrl+K</code> anywhere to jump between all 39 tools, or drop a file directly onto the home screen to pre-load it into the right tool.</li>
+          <li><strong>Built for Speed:</strong> Press <code>⌘K</code> / <code>Ctrl+K</code> anywhere to jump between all 62 tools, or drop a file directly onto the home screen to pre-load it into the right tool.</li>
         </ul>
-        <p style="margin-top:20px;"><a class="coffee-pill" href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">☕ Support UnmessKit with a Coffee</a></p>`
+        <p style="margin-top:20px;"><a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ Support UnmessKit with a Coffee</a></p>`
     },
     privacy: {
       title: 'Privacy Policy',

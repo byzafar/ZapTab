@@ -38,5 +38,5 @@
 
 ## ✨ Built-In `.com` Launch Readiness
 - **Pages Included:** About (`#about`), Privacy Policy (`#privacy`), Terms of Use (`#terms`), and direct tool URLs (`#tool/<id>`).
-- **Support Button:** Buy Me a Coffee buttons wired in the sidebar, topbar, and footer.
+- **Support Button:** [☕ Buy Me a Coffee](https://buymeacoffee.com/zafarspective) wired in the sidebar, topbar, About page, and footer.
 - **SEO Ready:** Open Graph / Twitter metadata, `robots.txt`, and `sitemap.xml` included. Just connect your `.com` DNS in **Settings → Pages** when ready.
