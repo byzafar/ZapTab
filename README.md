@@ -1,6 +1,6 @@
 # ⚡ UnmessKit — Free, Private Browser Tools (Zero Uploads)
 
-**Unmess your files in seconds — 202 free, ad-free browser tools in one calm place.**
+**Unmess your files in seconds — 238 free, ad-free browser tools in one calm place.**
 
 **UnmessKit** replaces dozens of ad-heavy, paywalled utility websites with one minimalist, 100% browser-local toolbox across **9 hubs**. Every file stays strictly on your device — **0 bytes uploaded, zero sign-ups, zero daily limits**.
 
@@ -8,10 +8,10 @@
 
 ---
 
-## 🧰 All 202 Live Browser Tools (9 Hubs)
+## 🧰 All 238 Live Browser Tools (9 Hubs)
 
-### 📊 Data & Excel (6)
-- **CSV & Excel Auto-Cleaner** · **Merge CSV & Excel Files** · **Compare Two Sheets (No VLOOKUP)** · **Split Sheet by Column (Multi-Tab Excel)** · **CSV ↔ Excel ↔ JSON Converter** · **JSON Formatter & Validator**
+### 📊 Data & Excel (42)
+- Complete 42-tool browser Data, CSV, Excel & JSON suite: **CSV & Excel Auto-Cleaner**, **Merge CSV & Excel Files**, **Compare Two Sheets (No VLOOKUP)**, **Split Sheet by Column**, **CSV ↔ Excel ↔ JSON Converter**, **CSV Studio**, **JSON Studio**, **CSV Analyzer**, **CSV Charts (Bar/Line/Pie)**, **Duplicate Row Finder**, **Missing Value Analyzer**, **Column Splitter & Merger**, **Sort & Filter Data**, **TSV/CSV & Delimiter Converters**, **CSV Validator & Formatter**, **Statistics / StdDev / Percentile (IQR) Calculators**, **JSON Validator / Tree Viewer / Schema / Diff / Minifier / Sort Keys / Flatten / Unflatten / Escape / Unescape / JSONPath / TypeScript / YAML ⇄ JSON**, **CSV/JSON to SQL INSERT**, and **Mock Data & Mock CSV Generators**
 
 ### 📄 PDF Studio (64)
 - Complete 64-tool browser PDF suite: **Edit PDF (Visual Editor — Text, Whiteout, Redact, Highlight, Draw & Image Stamp)**, **PDF Studio**, **PDF Viewer & Fullscreen Presentation Mode**, **Merge PDF**, **Alternate & Mix PDFs**, **Split / Extract / Delete / Remove Pages by Range**, **Split PDF in Half**, **Organize, Reorder, Duplicate & Reverse Pages**, **Extract Odd/Even Pages**, **PDF Booklet Maker (Saddle-Stitch)**, **Compress & Optimize PDF**, **Repair PDF**, **Flatten PDF Forms**, **JPG/Images, Excel/CSV, HTML, Text & Markdown to PDF**, **PDF to JPG / PNG / WebP / Retina Screenshot / Word (.doc) / Excel / HTML / Markdown / Text**, **Rotate, Flip/Mirror, Crop, Resize, Add Margins, N-Up (2-up/4-up) & Grayscale PDF**, **Watermark, Page Numbers, Header/Footer, Bates Numbering & Add Date**, **Edit & 1-Click Remove Metadata**, **Remove Annotations**, **PDF Annotator & Redact**, **Sign PDF**, **Compare Two PDFs**, and **PDF Inspector Suite (Structure, Version, Size Analyzer, Page Counter, Page Size/Orientation, Font Inspector & Word Counter)**
