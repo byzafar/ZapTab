@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheetClean — Instant CSV &amp; Excel Cleaner</title>
+  <meta name="description" content="Turn messy CSVs, bank statements, and spreadsheets into clean, ready-to-use Excel & Google Sheets in one click. 100% private, runs in your browser." />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- SheetJS for .xlsx/.xls import & export (falls back to built-in CSV engine if offline) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <div>
+          <h1>SheetClean</h1>
+          <p class="tagline">Messy CSV &amp; Excel → Clean Sheet in 1 click</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="privacy-badge" title="Your files never leave your browser">🔒 100% Private (Runs Locally)</span>
+        <button id="loadSampleBtn" class="btn btn-secondary" type="button">Load Messy Sample</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left Sidebar: Upload + Rules -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2>1. Input Data</h2>
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload CSV or Excel file">
+          <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden />
+          <div class="drop-icon">📄</div>
+          <p class="drop-title">Drop CSV, TSV, or Excel file</p>
+          <p class="drop-sub">or <span class="link-text">browse from computer</span></p>
+        </div>
+
+        <div class="paste-wrap">
+          <label for="pasteInput">Or paste messy table / CSV text:</label>
+          <textarea id="pasteInput" rows="4" placeholder="Name, Date, Amount, Email&#10;  rahul sharma , 31/12/2026, ₹ 1,250.00 , RAHUL@EXAMPLE.COM"></textarea>
+          <button id="parsePasteBtn" class="btn btn-secondary btn-full" type="button">Load Pasted Data</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header-row">
+          <h2>2. Cleanup Rules</h2>
+          <button id="selectAllRulesBtn" class="btn-link" type="button">Reset Defaults</button>
+        </div>
+
+        <div class="rules-list">
+          <label class="rule-item">
+            <input type="checkbox" id="ruleTrim" checked />
+            <div>
+              <strong>Trim Extra Spaces</strong>
+              <span>Remove leading, trailing &amp; double spaces</span>
+            </div>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="ruleEmpty" checked />
+            <div>
+              <strong>Remove Empty Rows &amp; Columns</strong>
+              <span>Drop blank separator rows &amp; unused columns</span>
+            </div>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="ruleDedup" checked />
+            <div>
+              <strong>Remove Duplicate Rows</strong>
+              <span>Keep first occurrence, drop exact repeats</span>
+            </div>
+          </label>
+
+          <div class="sub-control" id="dedupColWrap">
+            <label for="dedupColSelect">Deduplicate by:</label>
+            <select id="dedupColSelect">
+              <option value="__ALL__">Entire Row (Exact Match)</option>
+            </select>
+          </div>
+
+          <label class="rule-item">
+            <input type="checkbox" id="ruleDates" checked />
+            <div>
+              <strong>Standardize Dates (YYYY-MM-DD)</strong>
+              <span>Fixes DD/MM/YYYY, Dec 31 2026, etc.</span>
+            </div>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="ruleCurrency" checked />
+            <div>
+              <strong>Clean Currency &amp; Numbers</strong>
+              <span>Strip ₹, $, €, commas → pure numbers</span>
+            </div>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="ruleEmail" checked />
+            <div>
+              <strong>Normalize Emails</strong>
+              <span>Lowercase &amp; trim email addresses</span>
+            </div>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="ruleTitleCase" />
+            <div>
+              <strong>Title Case Names / Text</strong>
+              <span>"rahul sharma" → "Rahul Sharma"</span>
+            </div>
+          </label>
+        </div>
+
+        <button id="cleanBtn" class="btn btn-primary btn-full" type="button" disabled>
+          ✨ Auto-Clean Data
+        </button>
+      </section>
+    </aside>
+
+    <!-- Right Workspace: Stats + Preview + Export -->
+    <section class="workspace">
+      <div class="stats-bar" id="statsBar">
+        <div class="stat-card">
+          <span class="stat-label">Rows</span>
+          <strong class="stat-value" id="statRows">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Duplicates Removed</span>
+          <strong class="stat-value" id="statDups">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Empty Rows Dropped</span>
+          <strong class="stat-value" id="statEmpty">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Cells Fixed</span>
+          <strong class="stat-value accent" id="statFixed">—</strong>
+        </div>
+      </div>
+
+      <div class="card preview-card">
+        <div class="preview-toolbar">
+          <div class="tabs" role="tablist">
+            <button id="tabCleaned" class="tab active" type="button" role="tab" aria-selected="true">Cleaned Output</button>
+            <button id="tabOriginal" class="tab" type="button" role="tab" aria-selected="false">Original Input</button>
+          </div>
+
+          <div class="export-actions">
+            <button id="copySheetsBtn" class="btn btn-secondary" type="button" disabled>📋 Copy for Sheets/Excel</button>
+            <button id="downloadCsvBtn" class="btn btn-secondary" type="button" disabled>⬇ .CSV</button>
+            <button id="downloadXlsxBtn" class="btn btn-primary" type="button" disabled>⬇ .XLSX</button>
+          </div>
+        </div>
+
+        <div id="statusToast" class="status-toast hidden" role="status"></div>
+
+        <div id="tableContainer" class="table-container">
+          <div class="empty-state">
+            <div class="empty-icon">🧹</div>
+            <h3>No data loaded yet</h3>
+            <p>Drop a messy CSV/Excel file on the left, paste table data, or click <strong>Load Messy Sample</strong> to test it in 2 seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Built with SheetClean — Zero-server, browser-based spreadsheet hygiene.</span>
+      <span>Tip: Highlighted green cells show values automatically fixed by your rules.</span>
+    </div>
+  </footer>
+</body>
+</html>
