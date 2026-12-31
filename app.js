@@ -378,14 +378,14 @@
 
     const SAMPLE_CSV = [
       'Invoice ID, Client Name , Date, Amount , Email , Status',
-      'INV-1001,  rahul sharma  , 31/12/2026, ₹ 1,450.00 , RAHUL.SHARMA@GMAIL.COM , Paid',
-      'INV-1002,   priya   patel, Dec 28 2026, $2,300.50,  Priya@Company.IN , Pending',
+      'INV-1001,  rahul sharma  , 31/12/2026, " ₹ 1,450.00 " , RAHUL.SHARMA@GMAIL.COM , Paid',
+      'INV-1002,   priya   patel, Dec 28 2026, "$2,300.50",  Priya@Company.IN , Pending',
       ',,,,,',
-      'INV-1001,  rahul sharma  , 31/12/2026, ₹ 1,450.00 , RAHUL.SHARMA@GMAIL.COM , Paid',
+      'INV-1001,  rahul sharma  , 31/12/2026, " ₹ 1,450.00 " , RAHUL.SHARMA@GMAIL.COM , Paid',
       'INV-1003, amit verma, 2026-12-25, Rs. 890, amit.v@outlook.com,  paid ',
       'INV-1004, NEHA GUPTA, 15-12-2026, € 420.75, neha.gupta@work.co , Overdue',
       '   ,   ,   ,   ,   ,   ',
-      'INV-1005,   vikram   singh, 12/05/2026, ₹12,500, VIKRAM@DOMAIN.COM, Pending'
+      'INV-1005,   vikram   singh, 12/05/2026, "₹12,500", VIKRAM@DOMAIN.COM, Pending'
     ].join('\n');
 
     function tryStandardizeDate(val) {
