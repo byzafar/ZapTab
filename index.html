@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SheetClean — Instant CSV &amp; Excel Cleaner</title>
-  <meta name="description" content="Turn messy CSVs, bank statements, and spreadsheets into clean, ready-to-use Excel & Google Sheets in one click. 100% private, runs in your browser." />
+  <title>UnmessKit — Free Instant Data, PDF &amp; Image Tools by Zafar</title>
+  <meta name="description" content="UnmessKit by Zafar: Free, 100% private browser-based Excel, CSV & Google Sheets tools. Clean, merge, compare, split, and convert spreadsheets in seconds." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- SheetJS for .xlsx/.xls import & export (falls back to built-in CSV engine if offline) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -16,165 +16,432 @@
       <div class="brand">
         <span class="brand-icon" aria-hidden="true">⚡</span>
         <div>
-          <h1>SheetClean</h1>
-          <p class="tagline">Messy CSV &amp; Excel → Clean Sheet in 1 click</p>
+          <div class="brand-title-row">
+            <h1>UnmessKit</h1>
+            <span class="brand-sub-badge">by Zafar</span>
+          </div>
+          <p class="tagline">Free, 100% private tools to unmess your everyday files</p>
         </div>
       </div>
+
+      <nav class="category-nav" aria-label="Tool categories">
+        <button class="cat-btn active" data-category="data" type="button">
+          📊 Data <span class="cat-count">5</span>
+        </button>
+        <button class="cat-btn" data-category="pdf" type="button">
+          📄 PDF <span class="cat-soon">Soon</span>
+        </button>
+        <button class="cat-btn" data-category="images" type="button">
+          🖼️ Images <span class="cat-soon">Soon</span>
+        </button>
+      </nav>
+
       <div class="topbar-actions">
-        <span class="privacy-badge" title="Your files never leave your browser">🔒 100% Private (Runs Locally)</span>
-        <button id="loadSampleBtn" class="btn btn-secondary" type="button">Load Messy Sample</button>
+        <span class="privacy-badge" title="Your files never leave your browser">🔒 100% Private · Local Only</span>
       </div>
     </div>
   </header>
 
-  <main class="container main-grid">
-    <!-- Left Sidebar: Upload + Rules -->
-    <aside class="sidebar">
-      <section class="card">
-        <h2>1. Input Data</h2>
-        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload CSV or Excel file">
-          <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden />
-          <div class="drop-icon">📄</div>
-          <p class="drop-title">Drop CSV, TSV, or Excel file</p>
-          <p class="drop-sub">or <span class="link-text">browse from computer</span></p>
+  <!-- ==================== DATA CATEGORY ==================== -->
+  <div id="category-data" class="category-panel active">
+    <div class="subnav-wrap">
+      <div class="container subnav-inner">
+        <div class="tool-pills" role="tablist" aria-label="Data Tools">
+          <button class="tool-pill active" data-tool="clean" type="button" role="tab" aria-selected="true">✨ Auto-Cleaner</button>
+          <button class="tool-pill" data-tool="merge" type="button" role="tab" aria-selected="false">🔗 Merge Sheets</button>
+          <button class="tool-pill" data-tool="compare" type="button" role="tab" aria-selected="false">🔍 Compare (No VLOOKUP)</button>
+          <button class="tool-pill" data-tool="split" type="button" role="tab" aria-selected="false">✂️ Split by Column</button>
+          <button class="tool-pill" data-tool="convert" type="button" role="tab" aria-selected="false">🔄 Convert Format</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container">
+      <div id="globalToast" class="status-toast hidden" role="status"></div>
+
+      <!-- TOOL 1: AUTO-CLEANER -->
+      <section id="tool-clean" class="tool-panel active">
+        <div class="tool-hero">
+          <div>
+            <h2>✨ CSV &amp; Excel Auto-Cleaner</h2>
+            <p>Fix extra spaces, mixed dates, currency symbols (₹, $, €, Rs.), duplicate rows, and blank rows in 1 click.</p>
+          </div>
+          <button id="loadSampleBtn" class="btn btn-secondary" type="button">Load Messy Sample</button>
         </div>
 
-        <div class="paste-wrap">
-          <label for="pasteInput">Or paste messy table / CSV text:</label>
-          <textarea id="pasteInput" rows="4" placeholder="Name, Date, Amount, Email&#10;  rahul sharma , 31/12/2026, ₹ 1,250.00 , RAHUL@EXAMPLE.COM"></textarea>
-          <button id="parsePasteBtn" class="btn btn-secondary btn-full" type="button">Load Pasted Data</button>
+        <div class="main-grid">
+          <aside class="sidebar">
+            <section class="card">
+              <h3>1. Input Data</h3>
+              <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload CSV or Excel file">
+                <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden />
+                <div class="drop-icon">📄</div>
+                <p class="drop-title">Drop CSV, TSV, or Excel file</p>
+                <p class="drop-sub">or <span class="link-text">browse from computer</span></p>
+              </div>
+              <div class="paste-wrap">
+                <label for="pasteInput">Or paste messy table / CSV text:</label>
+                <textarea id="pasteInput" rows="4" placeholder="Name, Date, Amount, Email&#10;  rahul sharma , 31/12/2026, ₹ 1,250.00 , RAHUL@EXAMPLE.COM"></textarea>
+                <button id="parsePasteBtn" class="btn btn-secondary btn-full" type="button">Load Pasted Data</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header-row">
+                <h3>2. Cleanup Rules</h3>
+                <button id="selectAllRulesBtn" class="btn-link" type="button">Reset Defaults</button>
+              </div>
+              <div class="rules-list">
+                <label class="rule-item">
+                  <input type="checkbox" id="ruleTrim" checked />
+                  <div><strong>Trim Extra Spaces</strong><span>Remove leading, trailing &amp; double spaces</span></div>
+                </label>
+                <label class="rule-item">
+                  <input type="checkbox" id="ruleEmpty" checked />
+                  <div><strong>Remove Empty Rows &amp; Columns</strong><span>Drop blank separator rows &amp; unused columns</span></div>
+                </label>
+                <label class="rule-item">
+                  <input type="checkbox" id="ruleDedup" checked />
+                  <div><strong>Remove Duplicate Rows</strong><span>Keep first occurrence, drop repeats</span></div>
+                </label>
+                <div class="sub-control" id="dedupColWrap">
+                  <label for="dedupColSelect">Deduplicate by:</label>
+                  <select id="dedupColSelect">
+                    <option value="__ALL__">Entire Row (Exact Match)</option>
+                  </select>
+                </div>
+                <label class="rule-item">
+                  <input type="checkbox" id="ruleDates" checked />
+                  <div><strong>Standardize Dates (YYYY-MM-DD)</strong><span>Fixes DD/MM/YYYY, Dec 31 2026, etc.</span></div>
+                </label>
+                <label class="rule-item">
+                  <input type="checkbox" id="ruleCurrency" checked />
+                  <div><strong>Clean Currency &amp; Numbers</strong><span>Strip ₹, $, €, commas → pure numbers</span></div>
+                </label>
+                <label class="rule-item">
+                  <input type="checkbox" id="ruleEmail" checked />
+                  <div><strong>Normalize Emails</strong><span>Lowercase &amp; trim email addresses</span></div>
+                </label>
+                <label class="rule-item">
+                  <input type="checkbox" id="ruleTitleCase" />
+                  <div><strong>Title Case Names / Text</strong><span>"rahul sharma" → "Rahul Sharma"</span></div>
+                </label>
+              </div>
+              <button id="cleanBtn" class="btn btn-primary btn-full" type="button" disabled>✨ Auto-Clean Data</button>
+            </section>
+          </aside>
+
+          <section class="workspace">
+            <div class="stats-bar">
+              <div class="stat-card"><span class="stat-label">Rows</span><strong class="stat-value" id="statRows">—</strong></div>
+              <div class="stat-card"><span class="stat-label">Duplicates Removed</span><strong class="stat-value" id="statDups">—</strong></div>
+              <div class="stat-card"><span class="stat-label">Empty Rows Dropped</span><strong class="stat-value" id="statEmpty">—</strong></div>
+              <div class="stat-card"><span class="stat-label">Cells Fixed</span><strong class="stat-value accent" id="statFixed">—</strong></div>
+            </div>
+
+            <div class="card preview-card">
+              <div class="preview-toolbar">
+                <div class="tabs" role="tablist">
+                  <button id="tabCleaned" class="tab active" type="button" role="tab" aria-selected="true">Cleaned Output</button>
+                  <button id="tabOriginal" class="tab" type="button" role="tab" aria-selected="false">Original Input</button>
+                </div>
+                <div class="export-actions">
+                  <button id="copySheetsBtn" class="btn btn-secondary" type="button" disabled>📋 Copy for Sheets</button>
+                  <button id="downloadCsvBtn" class="btn btn-secondary" type="button" disabled>⬇ .CSV</button>
+                  <button id="downloadXlsxBtn" class="btn btn-primary" type="button" disabled>⬇ .XLSX</button>
+                </div>
+              </div>
+              <div id="tableContainer" class="table-container">
+                <div class="empty-state">
+                  <div class="empty-icon">🧹</div>
+                  <h3>Drop a file or load a sample</h3>
+                  <p>Green cells show every value automatically fixed by your rules.</p>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
 
-      <section class="card">
-        <div class="card-header-row">
-          <h2>2. Cleanup Rules</h2>
-          <button id="selectAllRulesBtn" class="btn-link" type="button">Reset Defaults</button>
+      <!-- TOOL 2: MERGE SHEETS -->
+      <section id="tool-merge" class="tool-panel">
+        <div class="tool-hero">
+          <div>
+            <h2>🔗 Merge Multiple CSV &amp; Excel Files</h2>
+            <p>Combine 2 to 50 monthly exports, regional sheets, or reports into one unified master spreadsheet—even if columns are in different orders.</p>
+          </div>
+          <button id="mergeSampleBtn" class="btn btn-secondary" type="button">Load 2 Sample Sheets</button>
         </div>
 
-        <div class="rules-list">
-          <label class="rule-item">
-            <input type="checkbox" id="ruleTrim" checked />
-            <div>
-              <strong>Trim Extra Spaces</strong>
-              <span>Remove leading, trailing &amp; double spaces</span>
-            </div>
-          </label>
+        <div class="main-grid">
+          <aside class="sidebar">
+            <section class="card">
+              <h3>1. Add Files</h3>
+              <div id="mergeDropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload multiple CSV or Excel files">
+                <input id="mergeFileInput" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" multiple hidden />
+                <div class="drop-icon">📚</div>
+                <p class="drop-title">Drop 2+ CSV or Excel files</p>
+                <p class="drop-sub">or <span class="link-text">select multiple files</span></p>
+              </div>
+              <ul id="mergeFileList" class="file-chip-list"></ul>
+              <button id="mergeClearBtn" class="btn btn-secondary btn-full" type="button" disabled>Clear File List</button>
+            </section>
 
-          <label class="rule-item">
-            <input type="checkbox" id="ruleEmpty" checked />
-            <div>
-              <strong>Remove Empty Rows &amp; Columns</strong>
-              <span>Drop blank separator rows &amp; unused columns</span>
-            </div>
-          </label>
+            <section class="card">
+              <h3>2. Merge Options</h3>
+              <div class="rules-list">
+                <label class="rule-item">
+                  <input type="checkbox" id="mergeAddSource" checked />
+                  <div><strong>Add "Source File" Column</strong><span>Track which file each row came from</span></div>
+                </label>
+                <label class="rule-item">
+                  <input type="checkbox" id="mergeDedup" />
+                  <div><strong>Remove Duplicate Rows</strong><span>Drop identical rows across files</span></div>
+                </label>
+              </div>
+            </section>
+          </aside>
 
-          <label class="rule-item">
-            <input type="checkbox" id="ruleDedup" checked />
-            <div>
-              <strong>Remove Duplicate Rows</strong>
-              <span>Keep first occurrence, drop exact repeats</span>
+          <section class="workspace">
+            <div class="stats-bar">
+              <div class="stat-card"><span class="stat-label">Files Merged</span><strong class="stat-value" id="mergeStatFiles">0</strong></div>
+              <div class="stat-card"><span class="stat-label">Total Columns</span><strong class="stat-value" id="mergeStatCols">—</strong></div>
+              <div class="stat-card"><span class="stat-label">Total Rows</span><strong class="stat-value accent" id="mergeStatRows">—</strong></div>
+              <div class="stat-card"><span class="stat-label">Duplicates Dropped</span><strong class="stat-value" id="mergeStatDups">—</strong></div>
             </div>
-          </label>
 
-          <div class="sub-control" id="dedupColWrap">
-            <label for="dedupColSelect">Deduplicate by:</label>
-            <select id="dedupColSelect">
-              <option value="__ALL__">Entire Row (Exact Match)</option>
+            <div class="card preview-card">
+              <div class="preview-toolbar">
+                <strong class="toolbar-title">Merged Master Preview</strong>
+                <div class="export-actions">
+                  <button id="mergeCopyBtn" class="btn btn-secondary" type="button" disabled>📋 Copy for Sheets</button>
+                  <button id="mergeCsvBtn" class="btn btn-secondary" type="button" disabled>⬇ .CSV</button>
+                  <button id="mergeXlsxBtn" class="btn btn-primary" type="button" disabled>⬇ .XLSX</button>
+                </div>
+              </div>
+              <div id="mergeTableContainer" class="table-container">
+                <div class="empty-state">
+                  <div class="empty-icon">🔗</div>
+                  <h3>No files added yet</h3>
+                  <p>Drop multiple CSV/Excel files on the left or click <strong>Load 2 Sample Sheets</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TOOL 3: COMPARE TWO SHEETS (NO-VLOOKUP DIFF) -->
+      <section id="tool-compare" class="tool-panel">
+        <div class="tool-hero">
+          <div>
+            <h2>🔍 Compare Two Sheets (No VLOOKUP Needed)</h2>
+            <p>Instantly find missing records, new rows, and changed values between an old sheet and a new sheet using any ID or Email column.</p>
+          </div>
+          <button id="compareSampleBtn" class="btn btn-secondary" type="button">Load Sample Comparison</button>
+        </div>
+
+        <div class="compare-upload-row">
+          <div class="card">
+            <h3>Sheet A (Original / Master)</h3>
+            <div id="compareDropA" class="drop-zone compact" tabindex="0" role="button">
+              <input id="compareFileA" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden />
+              <p class="drop-title" id="compareLabelA">📄 Drop Sheet A or click to browse</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Sheet B (Updated / New)</h3>
+            <div id="compareDropB" class="drop-zone compact" tabindex="0" role="button">
+              <input id="compareFileB" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden />
+              <p class="drop-title" id="compareLabelB">📄 Drop Sheet B or click to browse</p>
+            </div>
+          </div>
+          <div class="card compare-controls-card">
+            <h3>Match Key Column</h3>
+            <select id="compareKeySelect" disabled>
+              <option value="">Load both sheets first...</option>
             </select>
+            <button id="runCompareBtn" class="btn btn-primary btn-full" type="button" disabled>🔍 Compare Sheets</button>
           </div>
-
-          <label class="rule-item">
-            <input type="checkbox" id="ruleDates" checked />
-            <div>
-              <strong>Standardize Dates (YYYY-MM-DD)</strong>
-              <span>Fixes DD/MM/YYYY, Dec 31 2026, etc.</span>
-            </div>
-          </label>
-
-          <label class="rule-item">
-            <input type="checkbox" id="ruleCurrency" checked />
-            <div>
-              <strong>Clean Currency &amp; Numbers</strong>
-              <span>Strip ₹, $, €, commas → pure numbers</span>
-            </div>
-          </label>
-
-          <label class="rule-item">
-            <input type="checkbox" id="ruleEmail" checked />
-            <div>
-              <strong>Normalize Emails</strong>
-              <span>Lowercase &amp; trim email addresses</span>
-            </div>
-          </label>
-
-          <label class="rule-item">
-            <input type="checkbox" id="ruleTitleCase" />
-            <div>
-              <strong>Title Case Names / Text</strong>
-              <span>"rahul sharma" → "Rahul Sharma"</span>
-            </div>
-          </label>
         </div>
 
-        <button id="cleanBtn" class="btn btn-primary btn-full" type="button" disabled>
-          ✨ Auto-Clean Data
-        </button>
+        <div class="stats-bar" style="margin-top: 16px;">
+          <div class="stat-card"><span class="stat-label">Only in Sheet A (Missing)</span><strong class="stat-value danger" id="cmpStatMissing">—</strong></div>
+          <div class="stat-card"><span class="stat-label">Only in Sheet B (New)</span><strong class="stat-value accent" id="cmpStatNew">—</strong></div>
+          <div class="stat-card"><span class="stat-label">Changed Values</span><strong class="stat-value warn" id="cmpStatChanged">—</strong></div>
+          <div class="stat-card"><span class="stat-label">Unchanged Matches</span><strong class="stat-value" id="cmpStatSame">—</strong></div>
+        </div>
+
+        <div class="card preview-card" style="margin-top: 16px;">
+          <div class="preview-toolbar">
+            <div class="tabs" id="compareFilterTabs">
+              <button class="tab active" data-filter="all" type="button">All Differences</button>
+              <button class="tab" data-filter="missing" type="button">Only in A</button>
+              <button class="tab" data-filter="new" type="button">Only in B</button>
+              <button class="tab" data-filter="changed" type="button">Changed</button>
+              <button class="tab" data-filter="same" type="button">Matched</button>
+            </div>
+            <div class="export-actions">
+              <button id="cmpCsvBtn" class="btn btn-secondary" type="button" disabled>⬇ Export Report .CSV</button>
+              <button id="cmpXlsxBtn" class="btn btn-primary" type="button" disabled>⬇ Export Report .XLSX</button>
+            </div>
+          </div>
+          <div id="compareTableContainer" class="table-container">
+            <div class="empty-state">
+              <div class="empty-icon">🔍</div>
+              <h3>Upload Sheet A &amp; Sheet B to compare</h3>
+              <p>Or click <strong>Load Sample Comparison</strong> above to see missing, new, and changed invoices instantly.</p>
+            </div>
+          </div>
+        </div>
       </section>
-    </aside>
 
-    <!-- Right Workspace: Stats + Preview + Export -->
-    <section class="workspace">
-      <div class="stats-bar" id="statsBar">
-        <div class="stat-card">
-          <span class="stat-label">Rows</span>
-          <strong class="stat-value" id="statRows">—</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Duplicates Removed</span>
-          <strong class="stat-value" id="statDups">—</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Empty Rows Dropped</span>
-          <strong class="stat-value" id="statEmpty">—</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Cells Fixed</span>
-          <strong class="stat-value accent" id="statFixed">—</strong>
-        </div>
-      </div>
-
-      <div class="card preview-card">
-        <div class="preview-toolbar">
-          <div class="tabs" role="tablist">
-            <button id="tabCleaned" class="tab active" type="button" role="tab" aria-selected="true">Cleaned Output</button>
-            <button id="tabOriginal" class="tab" type="button" role="tab" aria-selected="false">Original Input</button>
+      <!-- TOOL 4: SPLIT SHEET BY COLUMN -->
+      <section id="tool-split" class="tool-panel">
+        <div class="tool-hero">
+          <div>
+            <h2>✂️ Split Sheet by Column</h2>
+            <p>Break one master spreadsheet into separate Excel tabs or individual CSVs by City, Department, Status, or Sales Rep in 1 click.</p>
           </div>
-
-          <div class="export-actions">
-            <button id="copySheetsBtn" class="btn btn-secondary" type="button" disabled>📋 Copy for Sheets/Excel</button>
-            <button id="downloadCsvBtn" class="btn btn-secondary" type="button" disabled>⬇ .CSV</button>
-            <button id="downloadXlsxBtn" class="btn btn-primary" type="button" disabled>⬇ .XLSX</button>
-          </div>
+          <button id="splitSampleBtn" class="btn btn-secondary" type="button">Load Sample Sheet</button>
         </div>
 
-        <div id="statusToast" class="status-toast hidden" role="status"></div>
+        <div class="main-grid">
+          <aside class="sidebar">
+            <section class="card">
+              <h3>1. Upload Master Sheet</h3>
+              <div id="splitDropZone" class="drop-zone" tabindex="0" role="button">
+                <input id="splitFileInput" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden />
+                <div class="drop-icon">✂️</div>
+                <p class="drop-title">Drop master CSV or Excel file</p>
+                <p class="drop-sub">or <span class="link-text">browse from computer</span></p>
+              </div>
+            </section>
+            <section class="card">
+              <h3>2. Split Column</h3>
+              <div class="sub-control" style="margin: 0;">
+                <label for="splitColSelect">Group rows by:</label>
+                <select id="splitColSelect" disabled>
+                  <option value="">Upload a sheet first...</option>
+                </select>
+              </div>
+              <button id="splitExportWorkbookBtn" class="btn btn-primary btn-full" type="button" style="margin-top: 14px;" disabled>
+                ⬇ Download Multi-Tab .XLSX
+              </button>
+              <p class="helper-note">Creates 1 Excel file where every group has its own clean worksheet tab.</p>
+            </section>
+          </aside>
 
-        <div id="tableContainer" class="table-container">
-          <div class="empty-state">
-            <div class="empty-icon">🧹</div>
-            <h3>No data loaded yet</h3>
-            <p>Drop a messy CSV/Excel file on the left, paste table data, or click <strong>Load Messy Sample</strong> to test it in 2 seconds.</p>
-          </div>
+          <section class="workspace">
+            <div class="card preview-card">
+              <div class="preview-toolbar">
+                <strong class="toolbar-title" id="splitSummaryTitle">Groups Preview</strong>
+              </div>
+              <div id="splitGroupsContainer" class="split-groups-grid">
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                  <div class="empty-icon">✂️</div>
+                  <h3>No sheet loaded yet</h3>
+                  <p>Upload a master sheet or click <strong>Load Sample Sheet</strong> to split by Region or Status.</p>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <!-- TOOL 5: FORMAT CONVERTER -->
+      <section id="tool-convert" class="tool-panel">
+        <div class="tool-hero">
+          <div>
+            <h2>🔄 CSV ↔ Excel ↔ JSON Converter</h2>
+            <p>Drop a CSV, Excel workbook, or JSON array and convert it cleanly to any format with zero data sent to a server.</p>
+          </div>
+          <button id="convertSampleBtn" class="btn btn-secondary" type="button">Load Sample JSON</button>
+        </div>
+
+        <div class="main-grid">
+          <aside class="sidebar">
+            <section class="card">
+              <h3>1. Input File or Paste</h3>
+              <div id="convertDropZone" class="drop-zone" tabindex="0" role="button">
+                <input id="convertFileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.json,.txt" hidden />
+                <div class="drop-icon">🔄</div>
+                <p class="drop-title">Drop CSV, Excel, or JSON</p>
+                <p class="drop-sub">or <span class="link-text">browse from computer</span></p>
+              </div>
+              <div class="paste-wrap">
+                <label for="convertPasteInput">Or paste CSV / JSON array:</label>
+                <textarea id="convertPasteInput" rows="5" placeholder='[{"id": 1, "name": "Zafar", "plan": "Free"}]'></textarea>
+                <button id="convertParseBtn" class="btn btn-secondary btn-full" type="button">Load Pasted Data</button>
+              </div>
+            </section>
+          </aside>
+
+          <section class="workspace">
+            <div class="card preview-card">
+              <div class="preview-toolbar">
+                <strong class="toolbar-title" id="convertStatusTitle">Converted Preview</strong>
+                <div class="export-actions">
+                  <button id="convCopyJsonBtn" class="btn btn-secondary" type="button" disabled>📋 Copy JSON</button>
+                  <button id="convCsvBtn" class="btn btn-secondary" type="button" disabled>⬇ .CSV</button>
+                  <button id="convJsonBtn" class="btn btn-secondary" type="button" disabled>⬇ .JSON</button>
+                  <button id="convXlsxBtn" class="btn btn-primary" type="button" disabled>⬇ .XLSX</button>
+                </div>
+              </div>
+              <div id="convertTableContainer" class="table-container">
+                <div class="empty-state">
+                  <div class="empty-icon">🔄</div>
+                  <h3>Ready to convert</h3>
+                  <p>Upload a <code>.csv</code>, <code>.xlsx</code>, or <code>.json</code> file—or click <strong>Load Sample JSON</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== PDF CATEGORY (COMING SOON) ==================== -->
+  <div id="category-pdf" class="category-panel">
+    <main class="container">
+      <section class="coming-soon-card">
+        <div class="cs-badge">Next Up on UnmessKit</div>
+        <h2>📄 Private PDF Tools — Coming Soon</h2>
+        <p>Same rule as our Data tools: <strong>100% free, zero sign-up, and runs locally in your browser</strong> so sensitive invoices and contracts never touch a third-party server.</p>
+        <div class="cs-grid">
+          <div class="cs-item"><strong>📎 Merge &amp; Reorder PDFs</strong><span>Combine invoices or reports in seconds</span></div>
+          <div class="cs-item"><strong>✂️ Split &amp; Extract Pages</strong><span>Pull specific pages out cleanly</span></div>
+          <div class="cs-item"><strong>📉 Compress PDF</strong><span>Shrink file size for email &amp; WhatsApp</span></div>
+          <div class="cs-item"><strong>🧾 PDF Table to Excel</strong><span>Extract tables straight into clean Sheets</span></div>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/byzafar/sheetclean/issues" target="_blank" rel="noopener noreferrer">Vote on Which PDF Tool to Build First →</a>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== IMAGES CATEGORY (COMING SOON) ==================== -->
+  <div id="category-images" class="category-panel">
+    <main class="container">
+      <section class="coming-soon-card">
+        <div class="cs-badge">On the Roadmap</div>
+        <h2>🖼️ Private Image Tools — Coming Soon</h2>
+        <p>Bulk-clean, resize, and convert images directly in your browser without watermarks or upload queues.</p>
+        <div class="cs-grid">
+          <div class="cs-item"><strong>🗜️ Bulk Compress</strong><span>Shrink JPG/PNG/WebP for web &amp; catalogs</span></div>
+          <div class="cs-item"><strong>🔄 Format Converter</strong><span>PNG ↔ JPG ↔ WebP in one batch</span></div>
+          <div class="cs-item"><strong>📐 Bulk Resize</strong><span>Exact dimensions for Amazon, Shopify &amp; socials</span></div>
+          <div class="cs-item"><strong>🧹 Strip EXIF Metadata</strong><span>Remove camera &amp; GPS data before sharing</span></div>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/byzafar/sheetclean/issues" target="_blank" rel="noopener noreferrer">Request an Image Tool →</a>
+      </section>
+    </main>
+  </div>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Built by <a href="https://github.com/byzafar/sheetclean" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600; text-decoration: none;">Zafar</a> — 100% Free, Zero Sign-Up &amp; Private.</span>
-      <span>Tip: Green cells show values automatically fixed by your rules.</span>
+      <span><strong>UnmessKit</strong> (<a href="https://unmesskit.com" target="_blank" rel="noopener noreferrer" class="footer-link">unmesskit.com</a>) — Built by <a href="https://github.com/byzafar" target="_blank" rel="noopener noreferrer" class="footer-link">Zafar</a>. 100% Free, Zero Sign-Up &amp; Private.</span>
+      <span>Bonus: Free <a href="https://github.com/byzafar/sheetclean/tree/main/apps-script" target="_blank" rel="noopener noreferrer" class="footer-link">Google Apps Scripts</a> included.</span>
     </div>
   </footer>
 </body>
