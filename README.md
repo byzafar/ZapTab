@@ -1,39 +1,40 @@
-# ⚡ UnmessKit — Free Instant File & Data Tools
+# ⚡ UnmessKit — Free, Private Browser Tools for Data, PDF & Images
 
-**Stop wasting 30 minutes fighting messy spreadsheets before you can even start your real work.**
+**Every small file tool, in one quiet place.**
 
-I built **UnmessKit** because I kept watching people waste hours every week doing the same repetitive spreadsheet chores: fixing broken CSVs, writing VLOOKUPs to compare two sheets, manually merging monthly reports, and splitting master tables by city or status.
+**UnmessKit** (`unmesskit.com`) is a minimalist, 100% free, zero-signup browser toolbox for everyday **Excel/CSV data**, **PDFs**, and **images**. Every tool runs strictly inside your browser tab — **zero uploads, zero ads, zero paywalls**.
 
-So I made a **100% free, zero-signup browser toolkit** that handles it in seconds—and runs **entirely inside your browser** so **your financial, client, or company files never touch a server**.
-
-👉 **[Open UnmessKit Free in Your Browser](https://byzafar.github.io/unmesskit/)** *(Coming soon on `unmesskit.com` — No login. No file limits. Click any **"Load Sample"** button to test in 2 seconds.)*
+👉 **[Open UnmessKit Free](https://byzafar.github.io/sheetclean/)** *(Press `⌘K` / `Ctrl+K` anywhere to search all 18 tools instantly, or drop a file directly on the home screen.)*
 
 ---
 
-## 📊 Data Hub (Live Now — 5 Free Excel & CSV Tools)
+## 📊 Data & Excel Tools (6)
+- **✨ CSV & Excel Auto-Cleaner** — Fix extra spaces, mixed dates (`YYYY-MM-DD`), currency symbols (`₹`, `$`, `€`, `Rs.`), empty rows/columns, and duplicates with green diff highlighting.
+- **🔗 Merge CSV & Excel Files** — Combine 2–50 sheets into one master file with auto-aligned headers and optional source tracking.
+- **🔍 Compare Two Sheets (No VLOOKUP)** — Find missing rows, new entries, and changed values between two sheets in 1 click.
+- **✂️ Split Sheet by Column** — Split one master sheet by City, Status, or Rep into individual CSVs or a multi-tab `.XLSX` workbook.
+- **🔄 CSV ↔ Excel ↔ JSON Converter** — Convert tables and JSON arrays seamlessly in any direction.
+- **{} JSON Formatter & Validator** — Prettify, minify, sort keys, and validate JSON instantly.
 
-1. **✨ CSV & Excel Auto-Cleaner** — Fix extra spaces, blank rows/columns, duplicate entries, mixed dates (`31/12/2026` → `2026-12-31`), currency symbols (`₹`, `$`, `€`, `Rs.`), and email casing with a green Before/After diff view.
-2. **🔗 Merge Multiple Sheets** — Drop 2 to 50 CSV/Excel files and combine them into one master sheet automatically—even if columns are in different orders—with optional source-file tracking and deduplication.
-3. **🔍 Compare Two Sheets (No VLOOKUP)** — Drop an old sheet and a new sheet, pick your ID/Email column, and instantly see **Missing Rows**, **New Rows**, and **Changed Values** in one exportable report.
-4. **✂️ Split Sheet by Column** — Break one master spreadsheet by City, Department, Status, or Rep and download individual CSVs or a **single multi-tab `.XLSX` workbook**.
-5. **🔄 CSV ↔ Excel ↔ JSON Converter** — Drop or paste any table or JSON array and convert cleanly to `.CSV`, `.XLSX`, or `.JSON` in 1 click.
+## 📄 PDF Tools (6)
+- **📎 Merge PDF** — Combine multiple PDFs in your exact order without uploading.
+- **✂️ Split & Extract PDF Pages** — Pull custom page ranges (e.g. `1-3, 5`) into a clean new PDF.
+- **↻ Rotate PDF Pages** — Fix sideways or upside-down scans (90° / 180° / 270°).
+- **🖼️ Images to PDF** — Turn JPG, PNG, or WebP receipts and scans into a multi-page PDF.
+- **🏷️ Watermark & Page Numbers** — Stamp diagonal watermarks and page numbers on proposals or contracts.
+- **📉 Optimize & Clean PDF** — Strip hidden author metadata and pack object streams privately.
+
+## 🖼️ Image Tools (6)
+- **🗜️ Bulk Image Compressor** — Shrink JPG, PNG, and WebP file sizes with live before/after KB savings.
+- **🔄 Image Format Converter** — Batch convert PNG ↔ JPG ↔ WebP.
+- **📐 Bulk Image Resizer** — Exact pixels + 1-click presets for Instagram, YouTube, Shopify, and Passport photos.
+- **✂️ Rotate, Flip & Square Crop** — Quick rotate, mirror flip, center square-crop, and grayscale.
+- **🛡️ Strip EXIF & GPS Metadata** — Scrub camera, timestamp, and location data before sharing photos.
+- **🧬 Image to Base64** — Generate clean Base64 Data URLs for web and email.
 
 ---
 
-## Why People Trust UnmessKit
-
-- **🔒 100% Browser-Based Privacy:** Zero uploads. Your spreadsheets are processed right inside your browser tab.
-- **⚡ Zero Friction:** No accounts, no paywalls, no watermarks, no "enter your email to download."
-- **📋 Built for Real Work:** Copy straight to Google Sheets / Excel or export clean `.XLSX` and `.CSV` files immediately.
-
----
-
-## 🎁 Free Bonus: Google Sheets Automation Scripts (`/apps-script`)
-
-For teams working inside Google Sheets, I also included two free copy-paste scripts:
-
-1. **[Auto-Clean Inside Google Sheets](./apps-script/auto_clean_sheet.gs)** — Adds a `⚡ UnmessKit` menu inside Google Sheets to trim spaces, clean currency, and highlight duplicates.
-2. **[8 AM Daily Summary Email](./apps-script/daily_summary_email.gs)** — Sends an automatic morning digest of your sheet's row count and total amount.
-
-### 💬 Tell Me What to Build Next
-If **UnmessKit** saved you time today, **give this repo a ⭐** so others can find it—and **[open an issue](https://github.com/byzafar/unmesskit/issues)** to request the next Excel, PDF, or Image tool you want built.
+## Why UnmessKit?
+- **🔒 Files Stay on Your Device:** No server uploads — safe for financial sheets, invoices, contracts, and IDs.
+- **🌗 Minimalist Light & Dark Mode:** Clean, distraction-free interface with instant `⌘K` search and saved favorites.
+- **🎁 Bonus Google Sheets Scripts:** Copy-paste automations included in [`/apps-script`](./apps-script).
