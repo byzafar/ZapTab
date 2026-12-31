@@ -1,6 +1,6 @@
 # ⚡ UnmessKit — Free, Private Browser Tools (Zero Uploads)
 
-**Unmess your files in seconds — 167 free, ad-free browser tools in one calm place.**
+**Unmess your files in seconds — 202 free, ad-free browser tools in one calm place.**
 
 **UnmessKit** replaces dozens of ad-heavy, paywalled utility websites with one minimalist, 100% browser-local toolbox across **9 hubs**. Every file stays strictly on your device — **0 bytes uploaded, zero sign-ups, zero daily limits**.
 
@@ -8,13 +8,13 @@
 
 ---
 
-## 🧰 All 167 Live Browser Tools (9 Hubs)
+## 🧰 All 202 Live Browser Tools (9 Hubs)
 
 ### 📊 Data & Excel (6)
 - **CSV & Excel Auto-Cleaner** · **Merge CSV & Excel Files** · **Compare Two Sheets (No VLOOKUP)** · **Split Sheet by Column (Multi-Tab Excel)** · **CSV ↔ Excel ↔ JSON Converter** · **JSON Formatter & Validator**
 
-### 📄 PDF Studio (29)
-- **Edit PDF (Visual Editor — Text, Whiteout, Redact, Highlight, Draw & Image Stamp)** · **Merge PDF** · **Alternate & Mix PDFs** · **Split & Extract PDF Pages** · **Split PDF in Half** · **Remove PDF Pages** · **Organize & Reorder PDF** · **Compress & Optimize PDF** · **Repair PDF** · **Flatten PDF Forms** · **JPG / Images to PDF** · **Excel & CSV to PDF** · **HTML & Text to PDF** · **PDF to JPG / PNG** · **PDF to Word (.doc)** · **PDF to Excel / CSV** · **PDF to Markdown / Text** · **Rotate PDF Pages** · **Flip / Mirror PDF** · **Crop PDF Margins** · **Resize PDF Pages** · **N-Up PDF (2-up / 4-up)** · **Grayscale PDF** · **Add Watermark & Page Numbers** · **Bates Numbering & Header/Footer** · **Edit PDF Metadata** · **Remove PDF Annotations** · **Sign PDF** · **Compare Two PDFs**
+### 📄 PDF Studio (64)
+- Complete 64-tool browser PDF suite: **Edit PDF (Visual Editor — Text, Whiteout, Redact, Highlight, Draw & Image Stamp)**, **PDF Studio**, **PDF Viewer & Fullscreen Presentation Mode**, **Merge PDF**, **Alternate & Mix PDFs**, **Split / Extract / Delete / Remove Pages by Range**, **Split PDF in Half**, **Organize, Reorder, Duplicate & Reverse Pages**, **Extract Odd/Even Pages**, **PDF Booklet Maker (Saddle-Stitch)**, **Compress & Optimize PDF**, **Repair PDF**, **Flatten PDF Forms**, **JPG/Images, Excel/CSV, HTML, Text & Markdown to PDF**, **PDF to JPG / PNG / WebP / Retina Screenshot / Word (.doc) / Excel / HTML / Markdown / Text**, **Rotate, Flip/Mirror, Crop, Resize, Add Margins, N-Up (2-up/4-up) & Grayscale PDF**, **Watermark, Page Numbers, Header/Footer, Bates Numbering & Add Date**, **Edit & 1-Click Remove Metadata**, **Remove Annotations**, **PDF Annotator & Redact**, **Sign PDF**, **Compare Two PDFs**, and **PDF Inspector Suite (Structure, Version, Size Analyzer, Page Counter, Page Size/Orientation, Font Inspector & Word Counter)**
 
 ### 🖼️ Image Lab (101)
 - Complete 101-tool browser Image suite: **Exact-KB Compressor (20/50/100KB)**, **Passport Photo & A4 Sheet**, **ID Card Front-Back Merger**, **Screenshot Studio & macOS/Windows/Browser/Phone/Laptop Mockups**, **Photo Editor & Filters**, **Emboss / Sobel Edge / Pencil Sketch / Halftone / Film Grain / Colorize / Gamma / Hue Shift / Solarize / Duotone / Vignette / Pixelate / Grayscale / Sepia**, **Dedicated Format Converters (JPG/PNG/WebP/AVIF/BMP/GIF/SVG/ICO)**, **Batch Resize/Convert/Compress/Rotate/Crop-to-Ratio**, **Background & White/Green-Screen Removers**, **Signature Extractor**, **Favicon & App Icon Generators**, **Meme, Caption & Text Overlay**, **Grid Splitter, Vertical/Horizontal Stitcher, Contact Sheet & Sprite Sheet**, **Color Palette Extractor**, **Before/After Compare Slider**, **Noise Texture & CSS Pattern Generators**, **ASCII Art**, **Blur Face / Redact**, **Strip EXIF**, **Base64**, and **Webcam Capture**.
