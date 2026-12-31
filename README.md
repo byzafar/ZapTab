@@ -2,7 +2,7 @@
 
 **Every small file tool, in one quiet place.**
 
-**UnmessKit** (`unmesskit.com`) is a minimalist, 100% free, zero-signup browser toolbox for everyday **Excel/CSV data**, **PDFs**, and **images**. Every tool runs strictly inside your browser tab — **zero uploads, zero ads, zero paywalls**.
+**UnmessKit** is a minimalist, 100% free, zero-signup browser toolbox for everyday **Excel/CSV data**, **PDFs**, and **images**. Every tool runs strictly inside your browser tab — **zero uploads, zero ads, zero paywalls**.
 
 👉 **[Open UnmessKit Free](https://byzafar.github.io/unmesskit/)** *(Press `⌘K` / `Ctrl+K` anywhere to search all 18 tools instantly, or drop a file directly on the home screen.)*
 
