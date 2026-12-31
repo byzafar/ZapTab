@@ -1,6 +1,6 @@
 # ⚡ UnmessKit — Free, Private Browser Tools (Zero Uploads)
 
-**Unmess your files in seconds — 68 free, ad-free browser tools in one calm place.**
+**Unmess your files in seconds — 93 free, ad-free browser tools in one calm place.**
 
 **UnmessKit** replaces dozens of ad-heavy, paywalled utility websites with one minimalist, 100% browser-local toolbox across **8 hubs**. Every file stays strictly on your device — **0 bytes uploaded, zero sign-ups, zero daily limits**.
 
@@ -8,7 +8,7 @@
 
 ---
 
-## 🧰 All 68 Live Browser Tools (8 Hubs)
+## 🧰 All 93 Live Browser Tools (8 Hubs)
 
 ### 📊 Data & Excel (6)
 - **CSV & Excel Auto-Cleaner** · **Merge CSV & Excel Files** · **Compare Two Sheets (No VLOOKUP)** · **Split Sheet by Column (Multi-Tab Excel)** · **CSV ↔ Excel ↔ JSON Converter** · **JSON Formatter & Validator**
@@ -16,8 +16,8 @@
 ### 📄 PDF Studio (29)
 - **Edit PDF (Visual Editor — Text, Whiteout, Redact, Highlight, Draw & Image Stamp)** · **Merge PDF** · **Alternate & Mix PDFs** · **Split & Extract PDF Pages** · **Split PDF in Half** · **Remove PDF Pages** · **Organize & Reorder PDF** · **Compress & Optimize PDF** · **Repair PDF** · **Flatten PDF Forms** · **JPG / Images to PDF** · **Excel & CSV to PDF** · **HTML & Text to PDF** · **PDF to JPG / PNG** · **PDF to Word (.doc)** · **PDF to Excel / CSV** · **PDF to Markdown / Text** · **Rotate PDF Pages** · **Flip / Mirror PDF** · **Crop PDF Margins** · **Resize PDF Pages** · **N-Up PDF (2-up / 4-up)** · **Grayscale PDF** · **Add Watermark & Page Numbers** · **Bates Numbering & Header/Footer** · **Edit PDF Metadata** · **Remove PDF Annotations** · **Sign PDF** · **Compare Two PDFs**
 
-### 🖼️ Image Lab (13)
-- **Bulk Image Compressor** · **Upscale Image (2× / 4×)** · **Remove Background (Transparent PNG)** · **Photo Editor & Filters** · **Meme Generator** · **Image Format Converter (PNG/JPG/WebP)** · **Bulk Image Resizer (Social/Shopify/Passport)** · **Rotate, Flip & Square Crop** · **HTML to Image (PNG)** · **Watermark Image** · **Blur Face & Privacy Redact** · **Strip EXIF & GPS Metadata** · **Image to Base64**
+### 🖼️ Image Lab (38)
+- **Screenshot Studio & Mockup** · **Photo Editor & Filters** · **Bulk Image Compressor** · **Upscale Image (2× / 4×)** · **Remove Background** · **Green Screen / White BG Remover** · **Signature Extractor** · **Meme Generator** · **Image Format Converter & JPG/PNG/WebP** · **Bulk Image Resizer** · **Rotate, Flip & Square Crop** · **Circle Crop (Avatar)** · **Rounded Corners PNG** · **Add Border & Frame** · **Image Splitter (Grid Slicer)** · **Stitch Screenshots (Vertical & Side-by-Side)** · **Contact Sheet Maker** · **Color Palette from Image** · **Image Compare Slider** · **Image Dimensions Inspector** · **Duotone, Invert, Pixelate, Vignette & Color Blindness Simulator** · **Favicon & App Icon Generator** · **Image to ASCII Art** · **SVG to PNG** · **HTML to Image** · **Placeholder & Mesh Gradient Wallpaper Maker** · **Watermark Image** · **Blur Face & Privacy Redact** · **Strip EXIF & GPS** · **Image to Base64** · **Webcam Photo Capture**
 
 ### ✍️ Text & Writing (6)
 - **Word & Character Counter (X/LinkedIn/SEO limits)** · **Case Converter** · **Clean, Dedupe & Sort Lines** · **Text Diff Checker** · **Extract Emails, URLs & Numbers** · **Markdown Live Editor**
