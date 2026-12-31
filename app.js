@@ -418,7 +418,7 @@
         <ul>
           <li><strong>0 Bytes Uploaded:</strong> Every spreadsheet, PDF, photo, and token is processed strictly inside your own browser tab using local JavaScript, HTML5 Canvas, and Web Crypto APIs.</li>
           <li><strong>Zero Friction:</strong> No accounts, no watermarks, no daily limits, and no sponsor ad clutter.</li>
-          <li><strong>Built for Speed:</strong> Press <code>⌘K</code> / <code>Ctrl+K</code> anywhere to jump between all 238 tools, or drop a file directly onto the home screen to pre-load it into the right tool.</li>
+          <li><strong>Built for Speed:</strong> Press <code>⌘K</code> / <code>Ctrl+K</code> anywhere to jump between all 331 tools, or drop a file directly onto the home screen to pre-load it into the right tool.</li>
         </ul>
         <p style="margin-top:20px;"><a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ Support ZapTab with a Coffee</a></p>`
     },
@@ -648,7 +648,8 @@
     breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">ZapTab</button> / <strong>${CAT_NAMES[activeCategory] || pack.all || 'All Tools'}</strong>`;
     breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
 
-    // Update category page color theme & banner
+    // Update whole-page category color theme & banner
+    htmlEl.dataset.cat = activeCategory;
     homeView.dataset.cat = activeCategory;
     const heroBand = document.getElementById('heroBand');
     const catBanner = document.getElementById('categoryBanner');
@@ -751,6 +752,7 @@
     }
     breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">ZapTab</button> / <strong>${p.title}</strong>`;
     breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
+    htmlEl.dataset.cat = 'all';
     if (updateHash) history.replaceState(null, '', `#${pageId}`);
     syncRailActive();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -765,6 +767,7 @@
     homeView.classList.add('hidden');
     pageView.classList.add('hidden');
     workspaceView.classList.remove('hidden');
+    htmlEl.dataset.cat = tool.category;
     workspaceView.dataset.cat = tool.category;
     if (updateHash) history.replaceState(null, '', `#tool/${tool.id}`);
     syncRailActive();
