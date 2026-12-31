@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ZapTab Logo">
+  <defs>
+    <linearGradient id="zaptab-grad" x1="110" y1="108" x2="402" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fdd46b" />
+      <stop offset="52%" stop-color="#fd976d" />
+      <stop offset="100%" stop-color="#c9b1fb" />
+    </linearGradient>
+    <mask id="zaptab-bolt-cut">
+      <rect width="512" height="512" fill="white" />
+      <path d="M294 86 L186 270 H266 L218 426 L338 232 H256 Z" fill="black" />
+    </mask>
+  </defs>
+
+  <g transform="translate(256 256) scale(1.42) translate(-256 -254)" mask="url(#zaptab-bolt-cut)">
+    <path
+      d="M110 148
+         C110 125 128 108 150 108
+         H228
+         C244 108 258 117 265 131
+         L279 160
+         H362
+         C384 160 402 178 402 200
+         V356
+         C402 380 382 400 358 400
+         H154
+         C130 400 110 380 110 356
+         Z"
+      fill="url(#zaptab-grad)"
+    />
+  </g>
+</svg>

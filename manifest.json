@@ -1,0 +1,17 @@
+{
+  "name": "ZapTab — Private Browser Tools",
+  "short_name": "ZapTab",
+  "description": "331 free, ad-free, 100% browser-local tools across 12 categories. 0 bytes uploaded.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f9f6f3",
+  "icons": [
+    {
+      "src": "zaptab-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
