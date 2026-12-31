@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=zaptab4" />
+  <link rel="stylesheet" href="styles.css?v=zaptab5" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
@@ -40,8 +40,9 @@
   <script src="tools-media.js" defer></script>
   <script src="tools-security-social.js" defer></script>
   <script src="tools-mega-suite.js" defer></script>
-  <script src="i18n.js?v=zaptab4" defer></script>
-  <script src="app.js?v=zaptab4" defer></script>
+  <script src="blog-data.js?v=zaptab5" defer></script>
+  <script src="i18n.js?v=zaptab5" defer></script>
+  <script src="app.js?v=zaptab5" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -118,6 +119,7 @@
           ☕ <span data-i18n="coffee">Buy me a coffee</span>
         </a>
         <div class="rail-page-links">
+          <button class="footer-btn" data-page="blog" type="button">Blog</button>
           <button class="footer-btn" data-page="about" type="button" data-i18n="about">About</button>
           <button class="footer-btn" data-page="privacy" type="button" data-i18n="privacy">Privacy</button>
           <button class="footer-btn" data-page="terms" type="button" data-i18n="terms">Terms</button>
@@ -266,6 +268,7 @@
       <footer class="footer">
         <span><strong>ZapTab</strong> — <span data-i18n="footerTag">Free, ad-free &amp; private browser toolbox.</span></span>
         <div class="footer-links">
+          <button class="footer-btn" data-page="blog" type="button">Blog</button>
           <button class="footer-btn" data-page="about" type="button" data-i18n="about">About</button>
           <button class="footer-btn" data-page="privacy" type="button" data-i18n="privacy">Privacy Policy</button>
           <button class="footer-btn" data-page="terms" type="button" data-i18n="terms">Terms of Use</button>

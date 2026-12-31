@@ -482,6 +482,10 @@
           </div>
           <a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
         </div>`
+    },
+    blog: {
+      title: 'Blog & Guides',
+      html: `<div id="blogMount"></div>`
     }
   };
 
@@ -702,8 +706,74 @@
     });
   }
 
-  // ==================== ROUTING ====================
-  function showHome(cat, updateHash = true) {
+  // ==================== CLEAN PATH ROUTING + BLOG ====================
+  const PATH_CATS = ['images', 'pdf', 'data', 'dev', 'text', 'design', 'files', 'utilities', 'business', 'social', 'security', 'media'];
+  const PATH_PAGES = ['blog', 'about', 'privacy', 'terms', 'settings'];
+  const BASE_PATH = (() => {
+    const baseEl = document.querySelector('base');
+    if (baseEl) return new URL('./', document.baseURI).pathname.replace(/\/?$/, '/');
+    let p = location.pathname.replace(/index\.html$/i, '');
+    const segs = p.split('/').filter(Boolean);
+    if (segs.length && (PATH_CATS.includes(segs[segs.length - 1]) || PATH_PAGES.includes(segs[segs.length - 1]))) {
+      segs.pop();
+    }
+    return segs.length ? `/${segs.join('/')}/` : '/';
+  })();
+
+  function setCleanUrl(segment, hash = '') {
+    try {
+      const target = `${BASE_PATH}${segment || ''}${hash || ''}`;
+      if (location.pathname + location.hash !== target) {
+        history.pushState(null, '', target);
+      }
+    } catch {}
+  }
+
+  function renderBlog(slug = null) {
+    const posts = (window.ZapTabBlog && window.ZapTabBlog.POSTS) || [];
+    if (slug) {
+      const post = posts.find((p) => p.slug === slug);
+      if (post) {
+        pageContent.innerHTML = `
+          <div class="blog-article">
+            <button id="blogBackList" class="btn btn-secondary btn-sm" type="button" style="margin-bottom:14px;">← All Blog Articles</button>
+            <div class="blog-meta"><span class="blog-tag">${post.tag}</span><span>${post.date}</span><span>· ${post.readTime}</span></div>
+            <h1 style="margin:10px 0 14px;">${post.title}</h1>
+            ${post.body}
+          </div>`;
+        pageContent.querySelector('#blogBackList')?.addEventListener('click', () => {
+          setCleanUrl('blog');
+          renderBlog(null);
+        });
+        pageContent.querySelectorAll('[data-open-cat]').forEach((b) => b.addEventListener('click', () => showHome(b.dataset.openCat)));
+        pageContent.querySelectorAll('[data-open-tool]').forEach((b) => b.addEventListener('click', () => openTool(b.dataset.openTool)));
+        breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">ZapTab</button> / <button class="crumb-link" id="crumbBlog" type="button">Blog</button> / <strong>${post.title}</strong>`;
+        breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
+        breadcrumb.querySelector('#crumbBlog')?.addEventListener('click', () => { setCleanUrl('blog'); renderBlog(null); });
+        return;
+      }
+    }
+    pageContent.innerHTML = `
+      <span class="hero-lead">Guides, privacy deep dives &amp; honest comparisons</span>
+      <h1 class="stacked-heading" style="margin-bottom:10px !important;">ZapTab Blog</h1>
+      <p style="color:var(--muted);margin-top:0;">10 practical guides comparing 0-upload browser tools against iLovePDF, Smallpdf, iLoveIMG, Sejda &amp; Jellykit.</p>
+      <div class="blog-grid">
+        ${posts.map((post) => `
+          <article class="blog-card" data-slug="${post.slug}" tabindex="0">
+            <div class="blog-meta"><span class="blog-tag">${post.tag}</span><span>${post.readTime}</span></div>
+            <h3>${post.title}</h3>
+            <p>${post.excerpt}</p>
+            <span class="tool-open-label">Read article →</span>
+          </article>`).join('')}
+      </div>`;
+    pageContent.querySelectorAll('.blog-card').forEach((card) => {
+      const go = () => { setCleanUrl('blog', `#${card.dataset.slug}`); renderBlog(card.dataset.slug); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
+
+  function showHome(cat, updateUrl = true) {
     if (cat) activeCategory = cat;
     activeToolId = null;
     activePageId = null;
@@ -711,13 +781,15 @@
     workspaceView.classList.add('hidden');
     pageView.classList.add('hidden');
     homeView.classList.remove('hidden');
-    if (updateHash && location.hash) history.replaceState(null, '', location.pathname);
+    if (updateUrl) {
+      setCleanUrl(PATH_CATS.includes(activeCategory) ? activeCategory : '');
+    }
     syncRailActive();
     renderDirectory();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function openPage(pageId, updateHash = true) {
+  function openPage(pageId, updateUrl = true, blogSlug = null) {
     const p = PAGES[pageId];
     if (!p) return;
     activeToolId = null;
@@ -727,7 +799,9 @@
     workspaceView.classList.add('hidden');
     pageView.classList.remove('hidden');
     pageContent.innerHTML = p.html;
-    if (pageId === 'settings') {
+    if (pageId === 'blog') {
+      renderBlog(blogSlug);
+    } else if (pageId === 'settings') {
       const curPref = localStorage.getItem('zaptab_theme_pref') || localStorage.getItem('zaptab_theme') || 'light';
       pageContent.querySelectorAll('[data-set-theme]').forEach((b) => {
         b.classList.toggle('active', b.dataset.setTheme === curPref);
@@ -750,15 +824,17 @@
         favorites.clear(); recents = []; saveFavs(); renderRecents(); toast('All local data erased.'); openPage('settings', false);
       });
     }
-    breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">ZapTab</button> / <strong>${p.title}</strong>`;
-    breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
+    if (!blogSlug) {
+      breadcrumb.innerHTML = `<button class="crumb-link" id="crumbHome" type="button">ZapTab</button> / <strong>${p.title}</strong>`;
+      breadcrumb.querySelector('#crumbHome')?.addEventListener('click', () => showHome('all'));
+    }
     htmlEl.dataset.cat = 'all';
-    if (updateHash) history.replaceState(null, '', `#${pageId}`);
+    if (updateUrl) setCleanUrl(pageId, blogSlug ? `#${blogSlug}` : '');
     syncRailActive();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function openTool(toolId, handoffFiles = null, updateHash = true) {
+  function openTool(toolId, handoffFiles = null, updateUrl = true) {
     const tool = TOOLS.find((t) => t.id === toolId);
     if (!tool) return;
     activeToolId = tool.id;
@@ -769,7 +845,7 @@
     workspaceView.classList.remove('hidden');
     htmlEl.dataset.cat = tool.category;
     workspaceView.dataset.cat = tool.category;
-    if (updateHash) history.replaceState(null, '', `#tool/${tool.id}`);
+    if (updateUrl) setCleanUrl('', `#tool/${tool.id}`);
     syncRailActive();
     recordRecent(tool.id);
 
@@ -897,14 +973,43 @@
   document.querySelectorAll('[data-page]').forEach((btn) => btn.addEventListener('click', () => openPage(btn.dataset.page)));
   searchInput.addEventListener('input', renderDirectory);
 
-  function handleHash() {
+  let initialRouteUsed = false;
+  function handleRoute() {
+    // Support 404.html SPA redirect if present
+    try {
+      const savedPath = sessionStorage.getItem('zaptab_redirect_path');
+      if (savedPath) {
+        sessionStorage.removeItem('zaptab_redirect_path');
+        history.replaceState(null, '', savedPath);
+      }
+    } catch {}
+
     const h = location.hash.replace(/^#/, '');
-    if (h.startsWith('tool/')) openTool(h.slice(5), null, false);
-    else if (PAGES[h]) openPage(h, false);
-    else if (USE_CASES[h]) showHome(h, false);
-    else showHome(activeCategory, false);
+    let rel = location.pathname;
+    if (rel.startsWith(BASE_PATH)) rel = rel.slice(BASE_PATH.length);
+    else if (BASE_PATH.endsWith('/') && rel === BASE_PATH.slice(0, -1)) rel = '';
+    rel = rel.replace(/index\.html$/i, '').replace(/^\/+|\/+$/g, '');
+    const seg = rel.split('/')[0] || (!initialRouteUsed && window.__INITIAL_ROUTE__ ? window.__INITIAL_ROUTE__ : '');
+    initialRouteUsed = true;
+
+    if (h.startsWith('tool/')) {
+      openTool(h.slice(5), null, false);
+    } else if (seg === 'blog') {
+      openPage('blog', false, h || null);
+    } else if (PAGES[seg]) {
+      openPage(seg, false);
+    } else if (PATH_CATS.includes(seg)) {
+      showHome(seg, false);
+    } else if (PAGES[h]) {
+      openPage(h, false);
+    } else if (USE_CASES[h]) {
+      showHome(h, false);
+    } else {
+      showHome('all', false);
+    }
   }
-  window.addEventListener('hashchange', handleHash);
+  window.addEventListener('popstate', handleRoute);
+  window.addEventListener('hashchange', handleRoute);
 
   // ==================== LANGUAGE SWITCHER ====================
   function applyLang(code) {
@@ -950,5 +1055,5 @@
   updateCounts();
   initLanguage();
   renderRecents();
-  handleHash();
+  handleRoute();
 })();

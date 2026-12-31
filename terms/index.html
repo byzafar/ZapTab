@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <base href="../" />
+  <script>window.__INITIAL_ROUTE__ = "terms";</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — ZapTab</title>
+  <meta name="description" content="Simple, transparent terms of use for ZapTab free browser tools." />
+  <meta property="og:title" content="ZapTab — Calm, Private Browser Tools (Zero Uploads)" />
+  <meta property="og:description" content="Clean spreadsheets, merge/split PDFs, compress images, format JSON, generate invoices & more — 100% inside your browser." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="zaptab-logo.svg" />
+  <link rel="apple-touch-icon" href="zaptab-app-icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f9f6f3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=zaptab5" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="tools-data.js" defer></script>
+  <script src="tools-data-all.js" defer></script>
+  <script src="tools-pdf.js" defer></script>
+  <script src="tools-pdf-pro.js" defer></script>
+  <script src="tools-pdf-editor.js" defer></script>
+  <script src="tools-pdf-sejda.js" defer></script>
+  <script src="tools-pdf-all.js" defer></script>
+  <script src="tools-images.js" defer></script>
+  <script src="tools-images-pro.js" defer></script>
+  <script src="tools-images-studio.js" defer></script>
+  <script src="tools-images-all.js" defer></script>
+  <script src="tools-text.js" defer></script>
+  <script src="tools-dev.js" defer></script>
+  <script src="tools-extra.js?v=zaptab4" defer></script>
+  <script src="tools-trending.js" defer></script>
+  <script src="tools-files.js" defer></script>
+  <script src="tools-media.js" defer></script>
+  <script src="tools-security-social.js" defer></script>
+  <script src="tools-mega-suite.js" defer></script>
+  <script src="blog-data.js?v=zaptab5" defer></script>
+  <script src="i18n.js?v=zaptab5" defer></script>
+  <script src="app.js?v=zaptab5" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== LEFT NAVIGATION RAIL ==================== -->
+    <aside id="sidebarRail" class="nav-rail" aria-label="Primary navigation">
+      <div class="rail-top">
+        <button id="brandHomeBtn" class="brand" type="button" aria-label="ZapTab Home">
+          <img src="zaptab-logo.svg" alt="" class="brand-logo-img" width="32" height="32" />
+          <span class="brand-name">ZapTab</span>
+        </button>
+        <button id="mobileNavClose" class="icon-btn mobile-only" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <button id="openPaletteBtn" class="rail-search-btn" type="button">
+        <span>⌕ Search tools...</span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <nav class="rail-nav">
+        <div class="rail-section-label" data-i18n="secWorkspace">Workspace</div>
+        <button class="rail-item active" data-nav="all" type="button">
+          <span class="rail-ico">⊞</span><span data-i18n="all">All Tools</span><span class="rail-badge" id="cntAll">331</span>
+        </button>
+        <button class="rail-item" data-nav="favorites" type="button">
+          <span class="rail-ico">★</span><span data-i18n="saved">Saved</span><span class="rail-badge" id="cntFav">0</span>
+        </button>
+
+        <div class="rail-section-label" data-i18n="secHubs">Tool Hubs</div>
+        <button class="rail-item" data-nav="images" type="button">
+          <span class="cat-dot dot-images"></span><span data-i18n="catImages">Image Lab</span><span class="rail-badge" id="cntImages">101</span>
+        </button>
+        <button class="rail-item" data-nav="pdf" type="button">
+          <span class="cat-dot dot-pdf"></span><span data-i18n="catPdf">PDF Studio</span><span class="rail-badge" id="cntPdf">64</span>
+        </button>
+        <button class="rail-item" data-nav="data" type="button">
+          <span class="cat-dot dot-data"></span><span data-i18n="catData">Data &amp; Excel</span><span class="rail-badge" id="cntData">42</span>
+        </button>
+        <button class="rail-item" data-nav="dev" type="button">
+          <span class="cat-dot dot-dev"></span><span data-i18n="catDev">Developer</span><span class="rail-badge" id="cntDev">6</span>
+        </button>
+        <button class="rail-item" data-nav="text" type="button">
+          <span class="cat-dot dot-text"></span><span data-i18n="catText">Text &amp; Writing</span><span class="rail-badge" id="cntText">19</span>
+        </button>
+        <button class="rail-item" data-nav="design" type="button">
+          <span class="cat-dot dot-design"></span><span data-i18n="catDesign">Design &amp; Color</span><span class="rail-badge" id="cntDesign">11</span>
+        </button>
+        <button class="rail-item" data-nav="files" type="button">
+          <span class="cat-dot dot-files"></span><span data-i18n="catFiles">Files &amp; ZIP</span><span class="rail-badge" id="cntFiles">11</span>
+        </button>
+        <button class="rail-item" data-nav="utilities" type="button">
+          <span class="cat-dot dot-utilities"></span><span data-i18n="catUtilities">Utilities</span><span class="rail-badge" id="cntUtilities">15</span>
+        </button>
+        <button class="rail-item" data-nav="business" type="button">
+          <span class="cat-dot dot-business"></span><span data-i18n="catBusiness">Business &amp; Calc</span><span class="rail-badge" id="cntBusiness">16</span>
+        </button>
+        <button class="rail-item" data-nav="social" type="button">
+          <span class="cat-dot dot-social"></span><span data-i18n="catSocial">Social Media</span><span class="rail-badge" id="cntSocial">14</span>
+        </button>
+        <button class="rail-item" data-nav="security" type="button">
+          <span class="cat-dot dot-security"></span><span data-i18n="catSecurity">Privacy &amp; Security</span><span class="rail-badge" id="cntSecurity">13</span>
+        </button>
+        <button class="rail-item" data-nav="media" type="button">
+          <span class="cat-dot dot-media"></span><span data-i18n="catMedia">Media &amp; Audio</span><span class="rail-badge" id="cntMedia">19</span>
+        </button>
+
+        <div id="railRecentWrap" class="hidden">
+          <div class="rail-section-label" data-i18n="secRecent">Recent</div>
+          <div id="railRecentList" class="rail-recent-list"></div>
+        </div>
+      </nav>
+
+      <div class="rail-footer">
+        <a id="coffeeRailBtn" class="coffee-btn" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">
+          ☕ <span data-i18n="coffee">Buy me a coffee</span>
+        </a>
+        <div class="rail-page-links">
+          <button class="footer-btn" data-page="blog" type="button">Blog</button>
+          <button class="footer-btn" data-page="about" type="button" data-i18n="about">About</button>
+          <button class="footer-btn" data-page="privacy" type="button" data-i18n="privacy">Privacy</button>
+          <button class="footer-btn" data-page="terms" type="button" data-i18n="terms">Terms</button>
+          <button class="footer-btn" data-page="settings" type="button" data-i18n="settings">Settings</button>
+        </div>
+        <div class="privacy-card">
+          <div class="privacy-row">
+            <span class="privacy-dot"></span>
+            <strong data-i18n="zeroTitle">0 Bytes Uploaded</strong>
+          </div>
+          <p data-i18n="zeroDesc">Runs strictly inside your browser tab. No ads. No daily limits.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="main-stage">
+      <header class="stage-topbar">
+        <div class="stage-topbar-left">
+          <button id="mobileNavOpen" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
+          <div id="breadcrumb" class="breadcrumb">ZapTab / <strong>All Tools</strong></div>
+        </div>
+
+        <div class="stage-topbar-right">
+          <button id="topbarSearchBtn" class="topbar-search-pill" type="button">
+            <span>⌕ <span data-i18n="jump">Jump to any tool</span></span>
+            <kbd>⌘K</kbd>
+          </button>
+          <a class="coffee-pill" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer" title="Support ZapTab">
+            ☕ <span data-i18n="support">Support</span>
+          </a>
+          <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark mode">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <button id="settingsNavBtn" class="icon-btn" type="button" data-page="settings" aria-label="Settings" title="Settings">
+            ⚙️
+          </button>
+          <div class="lang-wrap">
+            <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Language">
+              🌐 <span id="langCode">EN</span> ▾
+            </button>
+            <div id="langMenu" class="lang-menu hidden" role="menu">
+              <div class="lang-menu-title">Language</div>
+              <div id="langList"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="stage-inner">
+        <div id="globalToast" class="toast hidden" role="status"></div>
+
+        <!-- ==================== DIRECTORY HOME VIEW ==================== -->
+        <main id="homeView" class="home-view" data-cat="all">
+          <section id="heroBand" class="hero-compact">
+            <div class="hero-copy">
+              <span class="hero-eyebrow">⚡ 100% PRIVATE · ZERO UPLOADS · FREE FOREVER</span>
+              <span class="hero-lead">Your playful, private browser toolbox</span>
+              <h1 class="stacked-heading">
+                <span class="serif-emphasis" data-i18n="hero">Zap your files in seconds.</span>
+                <svg class="hand-underline" viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 11 Q 68 2, 134 9 T 256 6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                </svg>
+              </h1>
+              <p><strong id="heroCountText">331</strong> <span data-i18n="heroSub">free, ad-free browser tools across 12 categories. Unlimited tasks, zero sign-ups, zero server uploads.</span></p>
+            </div>
+
+            <div id="smartDropZone" class="universal-drop" tabindex="0" role="button" aria-label="Drop any CSV, Excel, PDF, or Image file">
+              <input id="smartFileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.json,.pdf,.png,.jpg,.jpeg,.webp,.zip,.mp3,.wav,.mp4" multiple hidden />
+              <div class="ud-icon">📂</div>
+              <div class="ud-text">
+                <strong data-i18n="drop">Drop any file here</strong>
+                <span data-i18n="dropSub">Auto-detects CSV, Excel, PDF, Image, Audio, Video or ZIP &amp; pre-loads it straight into the tool</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="categoryBanner" class="category-banner hidden">
+            <div class="cb-icon" id="cbIcon">⚡</div>
+            <div class="cb-copy">
+              <span class="cb-lead" id="cbLead">Category Hub</span>
+              <h1 class="cb-title">
+                <span id="cbTitle">PDF Studio</span>
+                <svg class="hand-underline" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 10 Q 58 2, 112 8 T 216 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </h1>
+              <p id="cbDesc">Runs 100% locally inside your browser tab.</p>
+            </div>
+            <div class="cb-badge" id="cbCount">64 tools</div>
+          </section>
+
+          <section id="handoffBar" class="handoff-bar hidden">
+            <div class="handoff-left">
+              <span class="handoff-badge" id="handoffType">FILE</span>
+              <strong id="handoffFileName">file.csv</strong>
+              <span class="handoff-sub">— pick a tool to open it immediately:</span>
+            </div>
+            <div id="handoffActions" class="handoff-actions"></div>
+            <button id="handoffClear" class="icon-btn btn-xs" type="button" title="Clear file">✕</button>
+          </section>
+
+          <section class="directory-band">
+            <div class="directory-controls">
+              <div class="inline-search-wrap">
+                <span class="search-icon">⌕</span>
+                <input
+                  id="globalSearchInput"
+                  type="search"
+                  class="inline-search-input"
+                  placeholder="Search 331 tools (merge pdf, vlookup, compress kb, invoice, jwt, gst, blur...)"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="search-meta" id="searchResultMeta">331 tools ready</div>
+            </div>
+
+            <section id="toolsGrid" class="tools-grid" aria-live="polite"></section>
+          </section>
+        </main>
+
+        <!-- ==================== FOCUSED TOOL WORKSPACE VIEW ==================== -->
+        <main id="workspaceView" class="workspace-view hidden">
+          <div class="workspace-header">
+            <button id="backToAllBtn" class="btn btn-secondary" type="button" data-i18n="backAll">← All Tools</button>
+            <div class="workspace-title-group">
+              <span id="wsCatBadge" class="ws-cat-badge">Data</span>
+              <h2 id="wsTitle">Tool Title</h2>
+              <p id="wsDesc">Tool description</p>
+            </div>
+            <button id="wsFavBtn" class="btn btn-secondary" type="button">☆ Save</button>
+          </div>
+
+          <div id="toolMount" class="tool-mount"></div>
+        </main>
+
+        <!-- ==================== STATIC PAGES (ABOUT / PRIVACY / TERMS) ==================== -->
+        <main id="pageView" class="page-view hidden">
+          <div style="margin-bottom:16px;">
+            <button id="pageBackBtn" class="btn btn-secondary" type="button" data-i18n="backTools">← Back to Tools</button>
+          </div>
+          <article id="pageContent" class="card legal-article"></article>
+        </main>
+      </div>
+
+      <footer class="footer">
+        <span><strong>ZapTab</strong> — <span data-i18n="footerTag">Free, ad-free &amp; private browser toolbox.</span></span>
+        <div class="footer-links">
+          <button class="footer-btn" data-page="blog" type="button">Blog</button>
+          <button class="footer-btn" data-page="about" type="button" data-i18n="about">About</button>
+          <button class="footer-btn" data-page="privacy" type="button" data-i18n="privacy">Privacy Policy</button>
+          <button class="footer-btn" data-page="terms" type="button" data-i18n="terms">Terms of Use</button>
+          <a class="footer-btn" href="https://buymeacoffee.com/zafarspective" target="_blank" rel="noopener noreferrer">☕ <span data-i18n="coffee">Buy me a coffee</span></a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== CMD+K COMMAND PALETTE MODAL ==================== -->
+  <div id="paletteBackdrop" class="palette-backdrop hidden" role="dialog" aria-modal="true" aria-label="Quick tool search">
+    <div class="palette-modal">
+      <div class="palette-input-row">
+        <span class="search-icon-lg">⌕</span>
+        <input id="paletteInput" type="text" placeholder="Type any task (merge pdf, clean csv, invoice, password, blur)..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="paletteResults" class="palette-results"></div>
+      <div class="palette-footer">
+        <span>↑↓ Navigate</span>
+        <span>↵ Open tool</span>
+        <span>ESC Close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

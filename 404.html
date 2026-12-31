@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting — ZapTab</title>
+  <script>
+    (function () {
+      var p = location.pathname + location.search + location.hash;
+      try { sessionStorage.setItem("zaptab_redirect_path", p); } catch (e) {}
+      var base = location.pathname.indexOf("/ZapTap/") === 0 ? "/ZapTap/" : "/";
+      location.replace(base);
+    })();
+  </script>
+</head>
+<body>Redirecting to ZapTab...</body>
+</html>
